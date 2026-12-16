@@ -1,0 +1,29 @@
+{
+  "source": "C:\\Users\\acer\\Downloads\\wingo_history.csv",
+  "source_sha256": "ef3d983b7f12cf8374b4416341ca20bf720bd8944f1d04be9c819ed152f299b4",
+  "database": "C:\\Users\\acer\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\WinGo AI Research\\history.sqlite3",
+  "validated_source_rows": 123,
+  "stored_records": 123,
+  "all_source_result_fields_match_database": true,
+  "collection_timestamp": "2026-12-16T10:57:39.934970+00:00",
+  "collection_time_only_records": 123,
+  "status": {
+    "path": "C:\\Users\\acer\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\WinGo AI Research\\history.sqlite3",
+    "records": 123,
+    "missing_periods": 35,
+    "first_period": "20261216100050916",
+    "last_period": "20261216100051073",
+    "schema_version": 2,
+    "ambiguous_numeric_ids": []
+  },
+  "latest_completed_period": "20261216100051073",
+  "persistent_counts": {
+    "import_runs": 1,
+    "new_records": 123,
+    "duplicates_rejected": 0,
+    "conflicting_records": 0
+  },
+  "verified_backup": "C:\\Users\\acer\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\WinGo AI Research\\backups\\history__060c9a5b__20261216T105740884656Z__manual__0c9a5c14f54d4a7b935bf10b23fca90e.sqlite3",
+  "backup_integrity": "ok",
+  "frozen_default_database_check": "passed:123 records"
+}

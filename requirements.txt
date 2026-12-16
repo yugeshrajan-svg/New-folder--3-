@@ -1,0 +1,10 @@
+# Complete requested stack. Modeling is reserved for a subsequent phase.
+PySide6>=6.8,<7
+tzdata>=2024.1
+numpy>=2,<3
+scipy>=1.12,<2
+pandas>=2.2,<4
+scikit-learn>=1.6,<2
+xgboost>=2.1,<4
+pyinstaller>=6.11,<7
+

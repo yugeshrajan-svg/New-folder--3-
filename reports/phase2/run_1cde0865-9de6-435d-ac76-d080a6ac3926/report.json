@@ -1,0 +1,2867 @@
+{
+  "phase": "Phase 2",
+  "created_at": "2026-12-16T11:25:28.468771+00:00",
+  "database": "C:\\Users\\acer\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\WinGo AI Research\\history.sqlite3",
+  "actual_database_records": 123,
+  "analyzed_records": 123,
+  "latest_completed_period": "20261216100051073",
+  "source": {
+    "original_path": "C:\\Users\\acer\\Desktop\\New folder (3)\\data\\wingo_history.csv",
+    "backup_path": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\source_backups\\wingo_history_ef3d983b7f12cf8374b4416341ca20bf720bd8944f1d04be9c819ed152f299b4.csv",
+    "sha256": "ef3d983b7f12cf8374b4416341ca20bf720bd8944f1d04be9c819ed152f299b4",
+    "bytes": 4039,
+    "validation": {
+      "total_rows": 123,
+      "valid_rows": 123,
+      "invalid_rows": 0,
+      "naive_timestamp_rows": 0,
+      "issues": [],
+      "issues_truncated": false
+    },
+    "columns": {
+      "encoding": "UTF-8 (optional BOM)",
+      "delimiter": ",",
+      "raw_columns": [
+        "period",
+        "number",
+        "colour",
+        "size"
+      ],
+      "canonical_columns": [
+        "period_id",
+        "number",
+        "colour",
+        "size"
+      ],
+      "event_timestamp_present": false
+    },
+    "classifications": {
+      "profile": "standard-0-9",
+      "profile_is_assumed_not_verified_for_source_website": true,
+      "reference": "https://dmplay.kalam.trade/wingo-rules/",
+      "mapping": {
+        "0": {
+          "colour": "red+violet",
+          "size": "small"
+        },
+        "1": {
+          "colour": "green",
+          "size": "small"
+        },
+        "2": {
+          "colour": "red",
+          "size": "small"
+        },
+        "3": {
+          "colour": "green",
+          "size": "small"
+        },
+        "4": {
+          "colour": "red",
+          "size": "small"
+        },
+        "5": {
+          "colour": "green+violet",
+          "size": "big"
+        },
+        "6": {
+          "colour": "red",
+          "size": "big"
+        },
+        "7": {
+          "colour": "green",
+          "size": "big"
+        },
+        "8": {
+          "colour": "red",
+          "size": "big"
+        },
+        "9": {
+          "colour": "green",
+          "size": "big"
+        }
+      },
+      "checked_rows": 123,
+      "mismatched_rows": 0,
+      "issues": []
+    },
+    "period_audit": {
+      "unique_period_ids": 123,
+      "duplicate_rows_within_file": 0,
+      "conflicting_rows_within_file": 0,
+      "conflicting_period_ids": [],
+      "numeric_aliases": [],
+      "missing_periods": 35,
+      "missing_ranges": [
+        {
+          "start": "20261216100050936",
+          "end": "20261216100050954",
+          "count": 19
+        },
+        {
+          "start": "20261216100050985",
+          "end": "20261216100050993",
+          "count": 9
+        },
+        {
+          "start": "20261216100051017",
+          "end": "20261216100051019",
+          "count": 3
+        },
+        {
+          "start": "20261216100051031",
+          "end": "20261216100051034",
+          "count": 4
+        }
+      ],
+      "gap_assumption": "Single consecutive numeric period sequence with step 1; interior gaps only."
+    },
+    "comparison_before_import": {
+      "already_identical": 123,
+      "conflicting_with_database": 0,
+      "new_period_ids": 0
+    },
+    "import_result": {
+      "inserted": 0,
+      "duplicates": 123,
+      "conflicts": 0
+    },
+    "backup_warning": null,
+    "original_file_not_deleted_or_rewritten": true
+  },
+  "database_period_audit": {
+    "unique_period_ids": 123,
+    "duplicate_rows_within_file": 0,
+    "conflicting_rows_within_file": 0,
+    "conflicting_period_ids": [],
+    "numeric_aliases": [],
+    "missing_periods": 35,
+    "missing_ranges": [
+      {
+        "start": "20261216100050936",
+        "end": "20261216100050954",
+        "count": 19
+      },
+      {
+        "start": "20261216100050985",
+        "end": "20261216100050993",
+        "count": 9
+      },
+      {
+        "start": "20261216100051017",
+        "end": "20261216100051019",
+        "count": 3
+      },
+      {
+        "start": "20261216100051031",
+        "end": "20261216100051034",
+        "count": 4
+      }
+    ],
+    "gap_assumption": "Single consecutive numeric period sequence with step 1; interior gaps only."
+  },
+  "stored_classification_mismatches": [],
+  "statistics": {
+    "record_count": 123,
+    "sequence": {
+      "order": "period",
+      "chronology_verified": false,
+      "warnings": [
+        "Numeric period order is an explicit unverified proxy for event chronology. Collection timestamps are not event times; source event order needs verification.",
+        "4 nonconsecutive observed transition(s) split the history; no streak, pattern, transition, or lag crosses these boundaries."
+      ],
+      "segment_count": 5,
+      "missing_periods": 35,
+      "gap_boundaries": 4,
+      "source_boundaries": 0,
+      "contiguous_pairs": 118
+    },
+    "frequencies": {
+      "number": {
+        "0": {
+          "count": 12,
+          "proportion": 0.0975609756097561
+        },
+        "1": {
+          "count": 11,
+          "proportion": 0.08943089430894309
+        },
+        "2": {
+          "count": 11,
+          "proportion": 0.08943089430894309
+        },
+        "3": {
+          "count": 13,
+          "proportion": 0.10569105691056911
+        },
+        "4": {
+          "count": 11,
+          "proportion": 0.08943089430894309
+        },
+        "5": {
+          "count": 13,
+          "proportion": 0.10569105691056911
+        },
+        "6": {
+          "count": 19,
+          "proportion": 0.15447154471544716
+        },
+        "7": {
+          "count": 6,
+          "proportion": 0.04878048780487805
+        },
+        "8": {
+          "count": 18,
+          "proportion": 0.14634146341463414
+        },
+        "9": {
+          "count": 9,
+          "proportion": 0.07317073170731707
+        }
+      },
+      "colour": {
+        "red": {
+          "count": 59,
+          "proportion": 0.4796747967479675
+        },
+        "green": {
+          "count": 39,
+          "proportion": 0.3170731707317073
+        },
+        "violet": {
+          "count": 0,
+          "proportion": 0.0
+        },
+        "red+violet": {
+          "count": 12,
+          "proportion": 0.0975609756097561
+        },
+        "green+violet": {
+          "count": 13,
+          "proportion": 0.10569105691056911
+        }
+      },
+      "colour_membership": {
+        "red": {
+          "count": 71,
+          "proportion": 0.5772357723577236
+        },
+        "green": {
+          "count": 52,
+          "proportion": 0.42276422764227645
+        },
+        "violet": {
+          "count": 25,
+          "proportion": 0.2032520325203252
+        }
+      },
+      "size": {
+        "small": {
+          "count": 58,
+          "proportion": 0.4715447154471545
+        },
+        "big": {
+          "count": 65,
+          "proportion": 0.5284552845528455
+        }
+      },
+      "colour_definition": "Colour-label categories are mutually exclusive. Membership counts include each stated component of combined labels, so membership totals may exceed record count."
+    },
+    "hot_cold": {
+      "hot_numbers": [
+        6
+      ],
+      "hot_count": 19,
+      "cold_numbers": [
+        7
+      ],
+      "cold_count": 6,
+      "definition": "Highest/lowest historical count across all 0–9 labels, retaining all ties; not a forecast."
+    },
+    "streaks": {
+      "number": {
+        "longest": 2,
+        "longest_streaks": [
+          {
+            "value": 8,
+            "length": 2,
+            "start_period": "20261216100050924",
+            "end_period": "20261216100050925",
+            "segment_id": 0
+          },
+          {
+            "value": 8,
+            "length": 2,
+            "start_period": "20261216100050927",
+            "end_period": "20261216100050928",
+            "segment_id": 0
+          },
+          {
+            "value": 4,
+            "length": 2,
+            "start_period": "20261216100050934",
+            "end_period": "20261216100050935",
+            "segment_id": 0
+          },
+          {
+            "value": 9,
+            "length": 2,
+            "start_period": "20261216100050959",
+            "end_period": "20261216100050960",
+            "segment_id": 1
+          },
+          {
+            "value": 8,
+            "length": 2,
+            "start_period": "20261216100050966",
+            "end_period": "20261216100050967",
+            "segment_id": 1
+          },
+          {
+            "value": 6,
+            "length": 2,
+            "start_period": "20261216100050971",
+            "end_period": "20261216100050972",
+            "segment_id": 1
+          },
+          {
+            "value": 4,
+            "length": 2,
+            "start_period": "20261216100050976",
+            "end_period": "20261216100050977",
+            "segment_id": 1
+          },
+          {
+            "value": 6,
+            "length": 2,
+            "start_period": "20261216100051036",
+            "end_period": "20261216100051037",
+            "segment_id": 4
+          }
+        ],
+        "longest_streaks_truncated": false,
+        "streak_count": 115,
+        "length_counts": {
+          "1": 107,
+          "2": 8
+        },
+        "definition": "Maximal equal-label run; a missing period or source boundary ends the run."
+      },
+      "colour": {
+        "longest": 5,
+        "longest_streaks": [
+          {
+            "value": "red",
+            "length": 5,
+            "start_period": "20261216100050924",
+            "end_period": "20261216100050928",
+            "segment_id": 0
+          }
+        ],
+        "longest_streaks_truncated": false,
+        "streak_count": 87,
+        "length_counts": {
+          "1": 61,
+          "2": 18,
+          "3": 7,
+          "5": 1
+        },
+        "definition": "Maximal equal-label run; a missing period or source boundary ends the run."
+      },
+      "size": {
+        "longest": 7,
+        "longest_streaks": [
+          {
+            "value": "big",
+            "length": 7,
+            "start_period": "20261216100050969",
+            "end_period": "20261216100050975",
+            "segment_id": 1
+          }
+        ],
+        "longest_streaks_truncated": false,
+        "streak_count": 67,
+        "length_counts": {
+          "1": 38,
+          "2": 15,
+          "3": 8,
+          "4": 2,
+          "5": 2,
+          "6": 1,
+          "7": 1
+        },
+        "definition": "Maximal equal-label run; a missing period or source boundary ends the run."
+      }
+    },
+    "patterns": {
+      "number": {
+        "four_round_windows": 108,
+        "ABAB": {
+          "count": 2,
+          "examples": [
+            {
+              "values": [
+                3,
+                5,
+                3,
+                5
+              ],
+              "start_period": "20261216100050930",
+              "end_period": "20261216100050933"
+            },
+            {
+              "values": [
+                3,
+                0,
+                3,
+                0
+              ],
+              "start_period": "20261216100051054",
+              "end_period": "20261216100051057"
+            }
+          ]
+        },
+        "AABB": {
+          "count": 0,
+          "examples": []
+        },
+        "AAAA": {
+          "count": 0,
+          "examples": []
+        },
+        "adjacent_equal_pairs": 8,
+        "repeated_ngrams": {
+          "2": {
+            "patterns": [
+              {
+                "values": [
+                  5,
+                  6
+                ],
+                "count": 4
+              },
+              {
+                "values": [
+                  6,
+                  9
+                ],
+                "count": 4
+              },
+              {
+                "values": [
+                  8,
+                  1
+                ],
+                "count": 4
+              },
+              {
+                "values": [
+                  1,
+                  3
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  3,
+                  0
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  3,
+                  5
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  3,
+                  8
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  4,
+                  8
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  5,
+                  3
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  6,
+                  2
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  8,
+                  8
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  0,
+                  1
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  0,
+                  2
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  0,
+                  6
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  0,
+                  9
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  1,
+                  2
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  1,
+                  6
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  2,
+                  0
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  2,
+                  3
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  2,
+                  5
+                ],
+                "count": 2
+              }
+            ],
+            "truncated": true
+          },
+          "3": {
+            "patterns": [
+              {
+                "values": [
+                  3,
+                  8,
+                  0
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  5,
+                  3,
+                  5
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  6,
+                  2,
+                  5
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  8,
+                  1,
+                  2
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  8,
+                  8,
+                  1
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  9,
+                  4,
+                  6
+                ],
+                "count": 2
+              }
+            ],
+            "truncated": false
+          },
+          "4": {
+            "patterns": [],
+            "truncated": false
+          }
+        },
+        "definition": "Four-round windows may overlap. A and B must differ in ABAB/AABB; AAAA is counted separately. N-grams need at least two occurrences. Every window consists of observed consecutive numeric periods within one segment."
+      },
+      "colour": {
+        "four_round_windows": 108,
+        "ABAB": {
+          "count": 8,
+          "examples": [
+            {
+              "values": [
+                "green",
+                "green+violet",
+                "green",
+                "green+violet"
+              ],
+              "start_period": "20261216100050930",
+              "end_period": "20261216100050933"
+            },
+            {
+              "values": [
+                "green",
+                "green+violet",
+                "green",
+                "green+violet"
+              ],
+              "start_period": "20261216100050960",
+              "end_period": "20261216100050963"
+            },
+            {
+              "values": [
+                "red",
+                "green",
+                "red",
+                "green"
+              ],
+              "start_period": "20261216100050967",
+              "end_period": "20261216100050970"
+            },
+            {
+              "values": [
+                "green",
+                "red",
+                "green",
+                "red"
+              ],
+              "start_period": "20261216100050968",
+              "end_period": "20261216100050971"
+            },
+            {
+              "values": [
+                "green",
+                "red",
+                "green",
+                "red"
+              ],
+              "start_period": "20261216100050994",
+              "end_period": "20261216100050997"
+            },
+            {
+              "values": [
+                "green",
+                "red+violet",
+                "green",
+                "red+violet"
+              ],
+              "start_period": "20261216100051054",
+              "end_period": "20261216100051057"
+            },
+            {
+              "values": [
+                "red+violet",
+                "green",
+                "red+violet",
+                "green"
+              ],
+              "start_period": "20261216100051055",
+              "end_period": "20261216100051058"
+            },
+            {
+              "values": [
+                "green",
+                "red",
+                "green",
+                "red"
+              ],
+              "start_period": "20261216100051059",
+              "end_period": "20261216100051062"
+            }
+          ]
+        },
+        "AABB": {
+          "count": 4,
+          "examples": [
+            {
+              "values": [
+                "red",
+                "red",
+                "green",
+                "green"
+              ],
+              "start_period": "20261216100050927",
+              "end_period": "20261216100050930"
+            },
+            {
+              "values": [
+                "green",
+                "green",
+                "red",
+                "red"
+              ],
+              "start_period": "20261216100050981",
+              "end_period": "20261216100050984"
+            },
+            {
+              "values": [
+                "red",
+                "red",
+                "green",
+                "green"
+              ],
+              "start_period": "20261216100050998",
+              "end_period": "20261216100051001"
+            },
+            {
+              "values": [
+                "red",
+                "red",
+                "green",
+                "green"
+              ],
+              "start_period": "20261216100051045",
+              "end_period": "20261216100051048"
+            }
+          ]
+        },
+        "AAAA": {
+          "count": 2,
+          "examples": [
+            {
+              "values": [
+                "red",
+                "red",
+                "red",
+                "red"
+              ],
+              "start_period": "20261216100050924",
+              "end_period": "20261216100050927"
+            },
+            {
+              "values": [
+                "red",
+                "red",
+                "red",
+                "red"
+              ],
+              "start_period": "20261216100050925",
+              "end_period": "20261216100050928"
+            }
+          ]
+        },
+        "adjacent_equal_pairs": 36,
+        "repeated_ngrams": {
+          "2": {
+            "patterns": [
+              {
+                "values": [
+                  "red",
+                  "red"
+                ],
+                "count": 28
+              },
+              {
+                "values": [
+                  "red",
+                  "green"
+                ],
+                "count": 18
+              },
+              {
+                "values": [
+                  "green",
+                  "red"
+                ],
+                "count": 17
+              },
+              {
+                "values": [
+                  "green",
+                  "green"
+                ],
+                "count": 8
+              },
+              {
+                "values": [
+                  "green",
+                  "green+violet"
+                ],
+                "count": 8
+              },
+              {
+                "values": [
+                  "green",
+                  "red+violet"
+                ],
+                "count": 6
+              },
+              {
+                "values": [
+                  "green+violet",
+                  "red"
+                ],
+                "count": 6
+              },
+              {
+                "values": [
+                  "red+violet",
+                  "green"
+                ],
+                "count": 6
+              },
+              {
+                "values": [
+                  "green+violet",
+                  "green"
+                ],
+                "count": 5
+              },
+              {
+                "values": [
+                  "red",
+                  "green+violet"
+                ],
+                "count": 5
+              },
+              {
+                "values": [
+                  "red+violet",
+                  "red"
+                ],
+                "count": 5
+              },
+              {
+                "values": [
+                  "red",
+                  "red+violet"
+                ],
+                "count": 4
+              },
+              {
+                "values": [
+                  "green+violet",
+                  "red+violet"
+                ],
+                "count": 2
+              }
+            ],
+            "truncated": false
+          },
+          "3": {
+            "patterns": [
+              {
+                "values": [
+                  "red",
+                  "red",
+                  "green"
+                ],
+                "count": 10
+              },
+              {
+                "values": [
+                  "green",
+                  "red",
+                  "red"
+                ],
+                "count": 9
+              },
+              {
+                "values": [
+                  "red",
+                  "red",
+                  "red"
+                ],
+                "count": 9
+              },
+              {
+                "values": [
+                  "red",
+                  "green",
+                  "red"
+                ],
+                "count": 8
+              },
+              {
+                "values": [
+                  "green",
+                  "red",
+                  "green"
+                ],
+                "count": 6
+              },
+              {
+                "values": [
+                  "green",
+                  "red+violet",
+                  "green"
+                ],
+                "count": 4
+              },
+              {
+                "values": [
+                  "green+violet",
+                  "red",
+                  "red"
+                ],
+                "count": 4
+              },
+              {
+                "values": [
+                  "red",
+                  "green",
+                  "green"
+                ],
+                "count": 4
+              },
+              {
+                "values": [
+                  "red",
+                  "green",
+                  "green+violet"
+                ],
+                "count": 4
+              },
+              {
+                "values": [
+                  "red",
+                  "red",
+                  "green+violet"
+                ],
+                "count": 4
+              },
+              {
+                "values": [
+                  "green",
+                  "green",
+                  "red"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "green",
+                  "green+violet",
+                  "green"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "green",
+                  "green+violet",
+                  "red"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "red",
+                  "green+violet",
+                  "red"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "red+violet",
+                  "green",
+                  "green"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "red+violet",
+                  "red",
+                  "red"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "green",
+                  "green",
+                  "green+violet"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "green",
+                  "green",
+                  "red+violet"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "green",
+                  "green+violet",
+                  "red+violet"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "green",
+                  "red",
+                  "red+violet"
+                ],
+                "count": 2
+              }
+            ],
+            "truncated": true
+          },
+          "4": {
+            "patterns": [
+              {
+                "values": [
+                  "red",
+                  "green",
+                  "red",
+                  "red"
+                ],
+                "count": 6
+              },
+              {
+                "values": [
+                  "red",
+                  "red",
+                  "red",
+                  "green"
+                ],
+                "count": 5
+              },
+              {
+                "values": [
+                  "red",
+                  "red",
+                  "green",
+                  "red"
+                ],
+                "count": 4
+              },
+              {
+                "values": [
+                  "green",
+                  "green+violet",
+                  "red",
+                  "red"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "green",
+                  "red",
+                  "green",
+                  "red"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "green",
+                  "red",
+                  "red",
+                  "green"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "green",
+                  "red+violet",
+                  "green",
+                  "green"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "red",
+                  "red",
+                  "green",
+                  "green"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "red",
+                  "red",
+                  "green",
+                  "green+violet"
+                ],
+                "count": 3
+              },
+              {
+                "values": [
+                  "green",
+                  "green",
+                  "green+violet",
+                  "green"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "green",
+                  "green",
+                  "red",
+                  "green"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "green",
+                  "green+violet",
+                  "green",
+                  "green+violet"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "green",
+                  "red",
+                  "green",
+                  "red+violet"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "green",
+                  "red",
+                  "red",
+                  "green+violet"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "green",
+                  "red",
+                  "red",
+                  "red"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "green",
+                  "red",
+                  "red+violet",
+                  "red"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "red",
+                  "green",
+                  "green+violet",
+                  "red"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "red",
+                  "green",
+                  "red+violet",
+                  "green"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "red",
+                  "green+violet",
+                  "red",
+                  "green"
+                ],
+                "count": 2
+              },
+              {
+                "values": [
+                  "red",
+                  "red",
+                  "green+violet",
+                  "green"
+                ],
+                "count": 2
+              }
+            ],
+            "truncated": true
+          }
+        },
+        "definition": "Four-round windows may overlap. A and B must differ in ABAB/AABB; AAAA is counted separately. N-grams need at least two occurrences. Every window consists of observed consecutive numeric periods within one segment."
+      },
+      "size": {
+        "four_round_windows": 108,
+        "ABAB": {
+          "count": 13,
+          "examples": [
+            {
+              "values": [
+                "big",
+                "small",
+                "big",
+                "small"
+              ],
+              "start_period": "20261216100050920",
+              "end_period": "20261216100050923"
+            },
+            {
+              "values": [
+                "small",
+                "big",
+                "small",
+                "big"
+              ],
+              "start_period": "20261216100050921",
+              "end_period": "20261216100050924"
+            },
+            {
+              "values": [
+                "small",
+                "big",
+                "small",
+                "big"
+              ],
+              "start_period": "20261216100050930",
+              "end_period": "20261216100050933"
+            },
+            {
+              "values": [
+                "big",
+                "small",
+                "big",
+                "small"
+              ],
+              "start_period": "20261216100050931",
+              "end_period": "20261216100050934"
+            },
+            {
+              "values": [
+                "big",
+                "small",
+                "big",
+                "small"
+              ],
+              "start_period": "20261216100050961",
+              "end_period": "20261216100050964"
+            },
+            {
+              "values": [
+                "small",
+                "big",
+                "small",
+                "big"
+              ],
+              "start_period": "20261216100050962",
+              "end_period": "20261216100050965"
+            },
+            {
+              "values": [
+                "big",
+                "small",
+                "big",
+                "small"
+              ],
+              "start_period": "20261216100051037",
+              "end_period": "20261216100051040"
+            },
+            {
+              "values": [
+                "small",
+                "big",
+                "small",
+                "big"
+              ],
+              "start_period": "20261216100051038",
+              "end_period": "20261216100051041"
+            },
+            {
+              "values": [
+                "big",
+                "small",
+                "big",
+                "small"
+              ],
+              "start_period": "20261216100051039",
+              "end_period": "20261216100051042"
+            },
+            {
+              "values": [
+                "small",
+                "big",
+                "small",
+                "big"
+              ],
+              "start_period": "20261216100051043",
+              "end_period": "20261216100051046"
+            }
+          ]
+        },
+        "AABB": {
+          "count": 8,
+          "examples": [
+            {
+              "values": [
+                "big",
+                "big",
+                "small",
+                "small"
+              ],
+              "start_period": "20261216100050927",
+              "end_period": "20261216100050930"
+            },
+            {
+              "values": [
+                "small",
+                "small",
+                "big",
+                "big"
+              ],
+              "start_period": "20261216100050957",
+              "end_period": "20261216100050960"
+            },
+            {
+              "values": [
+                "big",
+                "big",
+                "small",
+                "small"
+              ],
+              "start_period": "20261216100050974",
+              "end_period": "20261216100050977"
+            },
+            {
+              "values": [
+                "big",
+                "big",
+                "small",
+                "small"
+              ],
+              "start_period": "20261216100050998",
+              "end_period": "20261216100051001"
+            },
+            {
+              "values": [
+                "small",
+                "small",
+                "big",
+                "big"
+              ],
+              "start_period": "20261216100051001",
+              "end_period": "20261216100051004"
+            },
+            {
+              "values": [
+                "big",
+                "big",
+                "small",
+                "small"
+              ],
+              "start_period": "20261216100051011",
+              "end_period": "20261216100051014"
+            },
+            {
+              "values": [
+                "small",
+                "small",
+                "big",
+                "big"
+              ],
+              "start_period": "20261216100051057",
+              "end_period": "20261216100051060"
+            },
+            {
+              "values": [
+                "big",
+                "big",
+                "small",
+                "small"
+              ],
+              "start_period": "20261216100051069",
+              "end_period": "20261216100051072"
+            }
+          ]
+        },
+        "AAAA": {
+          "count": 13,
+          "examples": [
+            {
+              "values": [
+                "big",
+                "big",
+                "big",
+                "big"
+              ],
+              "start_period": "20261216100050917",
+              "end_period": "20261216100050920"
+            },
+            {
+              "values": [
+                "big",
+                "big",
+                "big",
+                "big"
+              ],
+              "start_period": "20261216100050969",
+              "end_period": "20261216100050972"
+            },
+            {
+              "values": [
+                "big",
+                "big",
+                "big",
+                "big"
+              ],
+              "start_period": "20261216100050970",
+              "end_period": "20261216100050973"
+            },
+            {
+              "values": [
+                "big",
+                "big",
+                "big",
+                "big"
+              ],
+              "start_period": "20261216100050971",
+              "end_period": "20261216100050974"
+            },
+            {
+              "values": [
+                "big",
+                "big",
+                "big",
+                "big"
+              ],
+              "start_period": "20261216100050972",
+              "end_period": "20261216100050975"
+            },
+            {
+              "values": [
+                "small",
+                "small",
+                "small",
+                "small"
+              ],
+              "start_period": "20261216100050979",
+              "end_period": "20261216100050982"
+            },
+            {
+              "values": [
+                "small",
+                "small",
+                "small",
+                "small"
+              ],
+              "start_period": "20261216100050980",
+              "end_period": "20261216100050983"
+            },
+            {
+              "values": [
+                "big",
+                "big",
+                "big",
+                "big"
+              ],
+              "start_period": "20261216100051007",
+              "end_period": "20261216100051010"
+            },
+            {
+              "values": [
+                "big",
+                "big",
+                "big",
+                "big"
+              ],
+              "start_period": "20261216100051008",
+              "end_period": "20261216100051011"
+            },
+            {
+              "values": [
+                "big",
+                "big",
+                "big",
+                "big"
+              ],
+              "start_period": "20261216100051009",
+              "end_period": "20261216100051012"
+            }
+          ]
+        },
+        "adjacent_equal_pairs": 56,
+        "repeated_ngrams": {
+          "2": {
+            "patterns": [
+              {
+                "values": [
+                  "big",
+                  "big"
+                ],
+                "count": 32
+              },
+              {
+                "values": [
+                  "big",
+                  "small"
+                ],
+                "count": 31
+              },
+              {
+                "values": [
+                  "small",
+                  "big"
+                ],
+                "count": 31
+              },
+              {
+                "values": [
+                  "small",
+                  "small"
+                ],
+                "count": 24
+              }
+            ],
+            "truncated": false
+          },
+          "3": {
+            "patterns": [
+              {
+                "values": [
+                  "big",
+                  "big",
+                  "big"
+                ],
+                "count": 17
+              },
+              {
+                "values": [
+                  "big",
+                  "small",
+                  "big"
+                ],
+                "count": 16
+              },
+              {
+                "values": [
+                  "big",
+                  "big",
+                  "small"
+                ],
+                "count": 15
+              },
+              {
+                "values": [
+                  "small",
+                  "big",
+                  "small"
+                ],
+                "count": 15
+              },
+              {
+                "values": [
+                  "big",
+                  "small",
+                  "small"
+                ],
+                "count": 14
+              },
+              {
+                "values": [
+                  "small",
+                  "big",
+                  "big"
+                ],
+                "count": 14
+              },
+              {
+                "values": [
+                  "small",
+                  "small",
+                  "big"
+                ],
+                "count": 12
+              },
+              {
+                "values": [
+                  "small",
+                  "small",
+                  "small"
+                ],
+                "count": 10
+              }
+            ],
+            "truncated": false
+          },
+          "4": {
+            "patterns": [
+              {
+                "values": [
+                  "big",
+                  "big",
+                  "small",
+                  "big"
+                ],
+                "count": 10
+              },
+              {
+                "values": [
+                  "big",
+                  "big",
+                  "big",
+                  "big"
+                ],
+                "count": 9
+              },
+              {
+                "values": [
+                  "big",
+                  "small",
+                  "big",
+                  "big"
+                ],
+                "count": 9
+              },
+              {
+                "values": [
+                  "big",
+                  "big",
+                  "big",
+                  "small"
+                ],
+                "count": 8
+              },
+              {
+                "values": [
+                  "small",
+                  "big",
+                  "small",
+                  "small"
+                ],
+                "count": 8
+              },
+              {
+                "values": [
+                  "big",
+                  "small",
+                  "big",
+                  "small"
+                ],
+                "count": 7
+              },
+              {
+                "values": [
+                  "big",
+                  "small",
+                  "small",
+                  "big"
+                ],
+                "count": 7
+              },
+              {
+                "values": [
+                  "small",
+                  "big",
+                  "big",
+                  "big"
+                ],
+                "count": 7
+              },
+              {
+                "values": [
+                  "small",
+                  "big",
+                  "big",
+                  "small"
+                ],
+                "count": 7
+              },
+              {
+                "values": [
+                  "small",
+                  "small",
+                  "big",
+                  "small"
+                ],
+                "count": 7
+              },
+              {
+                "values": [
+                  "big",
+                  "small",
+                  "small",
+                  "small"
+                ],
+                "count": 6
+              },
+              {
+                "values": [
+                  "small",
+                  "big",
+                  "small",
+                  "big"
+                ],
+                "count": 6
+              },
+              {
+                "values": [
+                  "big",
+                  "big",
+                  "small",
+                  "small"
+                ],
+                "count": 5
+              },
+              {
+                "values": [
+                  "small",
+                  "small",
+                  "small",
+                  "big"
+                ],
+                "count": 5
+              },
+              {
+                "values": [
+                  "small",
+                  "small",
+                  "small",
+                  "small"
+                ],
+                "count": 4
+              },
+              {
+                "values": [
+                  "small",
+                  "small",
+                  "big",
+                  "big"
+                ],
+                "count": 3
+              }
+            ],
+            "truncated": false
+          }
+        },
+        "definition": "Four-round windows may overlap. A and B must differ in ABAB/AABB; AAAA is counted separately. N-grams need at least two occurrences. Every window consists of observed consecutive numeric periods within one segment."
+      }
+    },
+    "transitions": {
+      "number": {
+        "labels": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "pair_count": 118,
+        "counts": {
+          "0": {
+            "0": 0,
+            "1": 2,
+            "2": 2,
+            "3": 1,
+            "4": 0,
+            "5": 0,
+            "6": 2,
+            "7": 1,
+            "8": 1,
+            "9": 2
+          },
+          "1": {
+            "0": 1,
+            "1": 0,
+            "2": 2,
+            "3": 3,
+            "4": 1,
+            "5": 1,
+            "6": 2,
+            "7": 1,
+            "8": 0,
+            "9": 0
+          },
+          "2": {
+            "0": 2,
+            "1": 0,
+            "2": 0,
+            "3": 2,
+            "4": 0,
+            "5": 2,
+            "6": 2,
+            "7": 0,
+            "8": 2,
+            "9": 0
+          },
+          "3": {
+            "0": 3,
+            "1": 1,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 3,
+            "6": 1,
+            "7": 0,
+            "8": 3,
+            "9": 1
+          },
+          "4": {
+            "0": 0,
+            "1": 1,
+            "2": 0,
+            "3": 0,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 0,
+            "8": 3,
+            "9": 0
+          },
+          "5": {
+            "0": 2,
+            "1": 1,
+            "2": 0,
+            "3": 3,
+            "4": 1,
+            "5": 0,
+            "6": 4,
+            "7": 1,
+            "8": 1,
+            "9": 0
+          },
+          "6": {
+            "0": 0,
+            "1": 2,
+            "2": 3,
+            "3": 0,
+            "4": 2,
+            "5": 1,
+            "6": 2,
+            "7": 1,
+            "8": 2,
+            "9": 4
+          },
+          "7": {
+            "0": 1,
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "5": 2,
+            "6": 0,
+            "7": 0,
+            "8": 2,
+            "9": 0
+          },
+          "8": {
+            "0": 2,
+            "1": 4,
+            "2": 2,
+            "3": 2,
+            "4": 1,
+            "5": 0,
+            "6": 2,
+            "7": 1,
+            "8": 3,
+            "9": 1
+          },
+          "9": {
+            "0": 1,
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 2,
+            "5": 2,
+            "6": 2,
+            "7": 0,
+            "8": 0,
+            "9": 1
+          }
+        },
+        "source_support": {
+          "0": 11,
+          "1": 11,
+          "2": 10,
+          "3": 13,
+          "4": 10,
+          "5": 13,
+          "6": 17,
+          "7": 6,
+          "8": 18,
+          "9": 9
+        },
+        "empirical_conditional_proportions": {
+          "0": {
+            "0": 0.0,
+            "1": 0.18181818181818182,
+            "2": 0.18181818181818182,
+            "3": 0.09090909090909091,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.18181818181818182,
+            "7": 0.09090909090909091,
+            "8": 0.09090909090909091,
+            "9": 0.18181818181818182
+          },
+          "1": {
+            "0": 0.09090909090909091,
+            "1": 0.0,
+            "2": 0.18181818181818182,
+            "3": 0.2727272727272727,
+            "4": 0.09090909090909091,
+            "5": 0.09090909090909091,
+            "6": 0.18181818181818182,
+            "7": 0.09090909090909091,
+            "8": 0.0,
+            "9": 0.0
+          },
+          "2": {
+            "0": 0.2,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.2,
+            "4": 0.0,
+            "5": 0.2,
+            "6": 0.2,
+            "7": 0.0,
+            "8": 0.2,
+            "9": 0.0
+          },
+          "3": {
+            "0": 0.23076923076923078,
+            "1": 0.07692307692307693,
+            "2": 0.07692307692307693,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.23076923076923078,
+            "6": 0.07692307692307693,
+            "7": 0.0,
+            "8": 0.23076923076923078,
+            "9": 0.07692307692307693
+          },
+          "4": {
+            "0": 0.0,
+            "1": 0.1,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.2,
+            "5": 0.2,
+            "6": 0.2,
+            "7": 0.0,
+            "8": 0.3,
+            "9": 0.0
+          },
+          "5": {
+            "0": 0.15384615384615385,
+            "1": 0.07692307692307693,
+            "2": 0.0,
+            "3": 0.23076923076923078,
+            "4": 0.07692307692307693,
+            "5": 0.0,
+            "6": 0.3076923076923077,
+            "7": 0.07692307692307693,
+            "8": 0.07692307692307693,
+            "9": 0.0
+          },
+          "6": {
+            "0": 0.0,
+            "1": 0.11764705882352941,
+            "2": 0.17647058823529413,
+            "3": 0.0,
+            "4": 0.11764705882352941,
+            "5": 0.058823529411764705,
+            "6": 0.11764705882352941,
+            "7": 0.058823529411764705,
+            "8": 0.11764705882352941,
+            "9": 0.23529411764705882
+          },
+          "7": {
+            "0": 0.16666666666666666,
+            "1": 0.0,
+            "2": 0.16666666666666666,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.3333333333333333,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.3333333333333333,
+            "9": 0.0
+          },
+          "8": {
+            "0": 0.1111111111111111,
+            "1": 0.2222222222222222,
+            "2": 0.1111111111111111,
+            "3": 0.1111111111111111,
+            "4": 0.05555555555555555,
+            "5": 0.0,
+            "6": 0.1111111111111111,
+            "7": 0.05555555555555555,
+            "8": 0.16666666666666666,
+            "9": 0.05555555555555555
+          },
+          "9": {
+            "0": 0.1111111111111111,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.1111111111111111,
+            "4": 0.2222222222222222,
+            "5": 0.2222222222222222,
+            "6": 0.2222222222222222,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.1111111111111111
+          }
+        },
+        "interpretation": "Observed next-label relative frequencies within contiguous segments. These are retrospective estimates, not calibrated or verified future probabilities. A row without observed outgoing transitions contains null values."
+      },
+      "colour": {
+        "labels": [
+          "red",
+          "green",
+          "violet",
+          "red+violet",
+          "green+violet"
+        ],
+        "pair_count": 118,
+        "counts": {
+          "red": {
+            "red": 28,
+            "green": 18,
+            "violet": 0,
+            "red+violet": 4,
+            "green+violet": 5
+          },
+          "green": {
+            "red": 17,
+            "green": 8,
+            "violet": 0,
+            "red+violet": 6,
+            "green+violet": 8
+          },
+          "violet": {
+            "red": 0,
+            "green": 0,
+            "violet": 0,
+            "red+violet": 0,
+            "green+violet": 0
+          },
+          "red+violet": {
+            "red": 5,
+            "green": 6,
+            "violet": 0,
+            "red+violet": 0,
+            "green+violet": 0
+          },
+          "green+violet": {
+            "red": 6,
+            "green": 5,
+            "violet": 0,
+            "red+violet": 2,
+            "green+violet": 0
+          }
+        },
+        "source_support": {
+          "red": 55,
+          "green": 39,
+          "violet": 0,
+          "red+violet": 11,
+          "green+violet": 13
+        },
+        "empirical_conditional_proportions": {
+          "red": {
+            "red": 0.509090909090909,
+            "green": 0.32727272727272727,
+            "violet": 0.0,
+            "red+violet": 0.07272727272727272,
+            "green+violet": 0.09090909090909091
+          },
+          "green": {
+            "red": 0.4358974358974359,
+            "green": 0.20512820512820512,
+            "violet": 0.0,
+            "red+violet": 0.15384615384615385,
+            "green+violet": 0.20512820512820512
+          },
+          "violet": {
+            "red": null,
+            "green": null,
+            "violet": null,
+            "red+violet": null,
+            "green+violet": null
+          },
+          "red+violet": {
+            "red": 0.45454545454545453,
+            "green": 0.5454545454545454,
+            "violet": 0.0,
+            "red+violet": 0.0,
+            "green+violet": 0.0
+          },
+          "green+violet": {
+            "red": 0.46153846153846156,
+            "green": 0.38461538461538464,
+            "violet": 0.0,
+            "red+violet": 0.15384615384615385,
+            "green+violet": 0.0
+          }
+        },
+        "interpretation": "Observed next-label relative frequencies within contiguous segments. These are retrospective estimates, not calibrated or verified future probabilities. A row without observed outgoing transitions contains null values."
+      },
+      "size": {
+        "labels": [
+          "small",
+          "big"
+        ],
+        "pair_count": 118,
+        "counts": {
+          "small": {
+            "small": 24,
+            "big": 31
+          },
+          "big": {
+            "small": 31,
+            "big": 32
+          }
+        },
+        "source_support": {
+          "small": 55,
+          "big": 63
+        },
+        "empirical_conditional_proportions": {
+          "small": {
+            "small": 0.43636363636363634,
+            "big": 0.5636363636363636
+          },
+          "big": {
+            "small": 0.49206349206349204,
+            "big": 0.5079365079365079
+          }
+        },
+        "interpretation": "Observed next-label relative frequencies within contiguous segments. These are retrospective estimates, not calibrated or verified future probabilities. A row without observed outgoing transitions contains null values."
+      }
+    },
+    "randomness_tests": {
+      "significance": 0.05,
+      "multiple_testing": "Holm family-wise adjustment across the performed tests only.",
+      "tests": [
+        {
+          "id": "number_uniform_chi_square",
+          "name": "Number uniformity chi-square test",
+          "sample_size": 123,
+          "degrees_of_freedom": 9,
+          "null_hypothesis": "Observed numbers are independent draws from a uniform 0–9 distribution.",
+          "expected_count_per_number": 12.3,
+          "reference": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chisquare.html",
+          "status": "performed",
+          "statistic": 10.902439024390244,
+          "p_value": 0.2824556006339454,
+          "holm_adjusted_p_value": 0.8473668019018363,
+          "reject_null_after_holm": false,
+          "conclusion": "Insufficient evidence to reject this specified null; randomness is not established."
+        },
+        {
+          "id": "size_fair_binomial",
+          "name": "Big/Small exact binomial test",
+          "sample_size": 123,
+          "big_count": 65,
+          "null_big_probability": 0.5,
+          "null_hypothesis": "Observed size labels are independent Bernoulli draws with P(Big)=0.5.",
+          "reference": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html",
+          "status": "performed",
+          "statistic": 0.5284552845528455,
+          "p_value": 0.588688063091152,
+          "holm_adjusted_p_value": 1.0,
+          "reject_null_after_holm": false,
+          "conclusion": "Insufficient evidence to reject this specified null; randomness is not established."
+        },
+        {
+          "id": "segmented_size_runs",
+          "name": "Gap-aware conditional binary runs test",
+          "null_hypothesis": "Within each observed contiguous segment, Big/Small labels have random ordering conditional on that segment's Big/Small counts; segments are permuted independently.",
+          "observed_runs": 67,
+          "expected_runs": 65.16794365055235,
+          "conditional_variance": 28.136366614462062,
+          "segments": 5,
+          "sample_size": 123,
+          "statistic": 0.3453860719895128,
+          "statistic_name": "standardized runs deviation (descriptive; p-value is exact)",
+          "reference": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35d.htm",
+          "status": "performed",
+          "p_value": 0.7776812330672442,
+          "method": "Exact per-segment binary-run distributions, convolved across segments. Two-sided tail uses absolute deviation from the conditional expected total runs.",
+          "holm_adjusted_p_value": 1.0,
+          "reject_null_after_holm": false,
+          "conclusion": "Insufficient evidence to reject this specified null; randomness is not established."
+        }
+      ],
+      "limitations": [
+        "Specified fair/uniform null distributions are research assumptions; they are not verified game rules.",
+        "A p-value is not a probability that the game is random, fair, or predictable.",
+        "Failure to reject a null does not verify randomness or validate future prediction scores.",
+        "Small, selected historical samples and nonrandom missing periods can bias inference.",
+        "The three tests address limited marginal/order properties, not every form of dependence."
+      ]
+    },
+    "seed": 1729,
+    "seed_usage": "Current tests are deterministic exact/asymptotic calculations; no Monte Carlo draw is used.",
+    "interpretation": "Historical descriptions only. Transition proportions and hot/cold labels do not establish a prediction edge, calibrated probabilities, or any future accuracy.",
+    "references": {
+      "chi_square": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chisquare.html",
+      "binomial": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.binomtest.html",
+      "runs": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35d.htm"
+    }
+  },
+  "feature_preparation": {
+    "eligible_rows": 98,
+    "excluded_warmup_rows": 25,
+    "feature_count": 38,
+    "feature_names": [
+      "lag_1_number",
+      "lag_1_colour",
+      "lag_1_size",
+      "lag_2_number",
+      "lag_2_colour",
+      "lag_2_size",
+      "lag_3_number",
+      "lag_3_colour",
+      "lag_3_size",
+      "rolling_number_mean",
+      "rolling_number_std",
+      "rolling_number_0_count",
+      "rolling_number_1_count",
+      "rolling_number_2_count",
+      "rolling_number_3_count",
+      "rolling_number_4_count",
+      "rolling_number_5_count",
+      "rolling_number_6_count",
+      "rolling_number_7_count",
+      "rolling_number_8_count",
+      "rolling_number_9_count",
+      "rolling_number_0_frequency",
+      "rolling_number_1_frequency",
+      "rolling_number_2_frequency",
+      "rolling_number_3_frequency",
+      "rolling_number_4_frequency",
+      "rolling_number_5_frequency",
+      "rolling_number_6_frequency",
+      "rolling_number_7_frequency",
+      "rolling_number_8_frequency",
+      "rolling_number_9_frequency",
+      "rolling_colour_green_count",
+      "rolling_colour_green+violet_count",
+      "rolling_colour_red_count",
+      "rolling_colour_red+violet_count",
+      "rolling_colour_violet_count",
+      "rolling_size_big_count",
+      "rolling_size_small_count"
+    ],
+    "lags": 3,
+    "rolling_window": 5,
+    "ordering_basis": "period",
+    "chronology_verified": false,
+    "warnings": [
+      "Numeric period order is an explicit unverified proxy for event chronology. Collection timestamps are not event times; source event order needs verification.",
+      "4 nonconsecutive observed transition(s) split the history; no streak, pattern, transition, or lag crosses these boundaries.",
+      "Predictor columns exclude target outcomes and ordering metadata. Fit encoders, scalers, calibration, and model selection only on each training fold.",
+      "Features assume one-step evaluation: an earlier completed test result may become past context for the next test round; this is not a multi-step forecast."
+    ],
+    "walk_forward_min_train_rows": 20,
+    "walk_forward_folds": [
+      {
+        "train_start": 0,
+        "train_stop": 20,
+        "test_start": 20,
+        "test_stop": 21
+      },
+      {
+        "train_start": 0,
+        "train_stop": 21,
+        "test_start": 21,
+        "test_stop": 22
+      },
+      {
+        "train_start": 0,
+        "train_stop": 22,
+        "test_start": 22,
+        "test_stop": 23
+      },
+      {
+        "train_start": 0,
+        "train_stop": 23,
+        "test_start": 23,
+        "test_stop": 24
+      },
+      {
+        "train_start": 0,
+        "train_stop": 24,
+        "test_start": 24,
+        "test_stop": 25
+      },
+      {
+        "train_start": 0,
+        "train_stop": 25,
+        "test_start": 25,
+        "test_stop": 26
+      },
+      {
+        "train_start": 0,
+        "train_stop": 26,
+        "test_start": 26,
+        "test_stop": 27
+      },
+      {
+        "train_start": 0,
+        "train_stop": 27,
+        "test_start": 27,
+        "test_stop": 28
+      },
+      {
+        "train_start": 0,
+        "train_stop": 28,
+        "test_start": 28,
+        "test_stop": 29
+      },
+      {
+        "train_start": 0,
+        "train_stop": 29,
+        "test_start": 29,
+        "test_stop": 30
+      },
+      {
+        "train_start": 0,
+        "train_stop": 30,
+        "test_start": 30,
+        "test_stop": 31
+      },
+      {
+        "train_start": 0,
+        "train_stop": 31,
+        "test_start": 31,
+        "test_stop": 32
+      },
+      {
+        "train_start": 0,
+        "train_stop": 32,
+        "test_start": 32,
+        "test_stop": 33
+      },
+      {
+        "train_start": 0,
+        "train_stop": 33,
+        "test_start": 33,
+        "test_stop": 34
+      },
+      {
+        "train_start": 0,
+        "train_stop": 34,
+        "test_start": 34,
+        "test_stop": 35
+      },
+      {
+        "train_start": 0,
+        "train_stop": 35,
+        "test_start": 35,
+        "test_stop": 36
+      },
+      {
+        "train_start": 0,
+        "train_stop": 36,
+        "test_start": 36,
+        "test_stop": 37
+      },
+      {
+        "train_start": 0,
+        "train_stop": 37,
+        "test_start": 37,
+        "test_stop": 38
+      },
+      {
+        "train_start": 0,
+        "train_stop": 38,
+        "test_start": 38,
+        "test_stop": 39
+      },
+      {
+        "train_start": 0,
+        "train_stop": 39,
+        "test_start": 39,
+        "test_stop": 40
+      },
+      {
+        "train_start": 0,
+        "train_stop": 40,
+        "test_start": 40,
+        "test_stop": 41
+      },
+      {
+        "train_start": 0,
+        "train_stop": 41,
+        "test_start": 41,
+        "test_stop": 42
+      },
+      {
+        "train_start": 0,
+        "train_stop": 42,
+        "test_start": 42,
+        "test_stop": 43
+      },
+      {
+        "train_start": 0,
+        "train_stop": 43,
+        "test_start": 43,
+        "test_stop": 44
+      },
+      {
+        "train_start": 0,
+        "train_stop": 44,
+        "test_start": 44,
+        "test_stop": 45
+      },
+      {
+        "train_start": 0,
+        "train_stop": 45,
+        "test_start": 45,
+        "test_stop": 46
+      },
+      {
+        "train_start": 0,
+        "train_stop": 46,
+        "test_start": 46,
+        "test_stop": 47
+      },
+      {
+        "train_start": 0,
+        "train_stop": 47,
+        "test_start": 47,
+        "test_stop": 48
+      },
+      {
+        "train_start": 0,
+        "train_stop": 48,
+        "test_start": 48,
+        "test_stop": 49
+      },
+      {
+        "train_start": 0,
+        "train_stop": 49,
+        "test_start": 49,
+        "test_stop": 50
+      },
+      {
+        "train_start": 0,
+        "train_stop": 50,
+        "test_start": 50,
+        "test_stop": 51
+      },
+      {
+        "train_start": 0,
+        "train_stop": 51,
+        "test_start": 51,
+        "test_stop": 52
+      },
+      {
+        "train_start": 0,
+        "train_stop": 52,
+        "test_start": 52,
+        "test_stop": 53
+      },
+      {
+        "train_start": 0,
+        "train_stop": 53,
+        "test_start": 53,
+        "test_stop": 54
+      },
+      {
+        "train_start": 0,
+        "train_stop": 54,
+        "test_start": 54,
+        "test_stop": 55
+      },
+      {
+        "train_start": 0,
+        "train_stop": 55,
+        "test_start": 55,
+        "test_stop": 56
+      },
+      {
+        "train_start": 0,
+        "train_stop": 56,
+        "test_start": 56,
+        "test_stop": 57
+      },
+      {
+        "train_start": 0,
+        "train_stop": 57,
+        "test_start": 57,
+        "test_stop": 58
+      },
+      {
+        "train_start": 0,
+        "train_stop": 58,
+        "test_start": 58,
+        "test_stop": 59
+      },
+      {
+        "train_start": 0,
+        "train_stop": 59,
+        "test_start": 59,
+        "test_stop": 60
+      },
+      {
+        "train_start": 0,
+        "train_stop": 60,
+        "test_start": 60,
+        "test_stop": 61
+      },
+      {
+        "train_start": 0,
+        "train_stop": 61,
+        "test_start": 61,
+        "test_stop": 62
+      },
+      {
+        "train_start": 0,
+        "train_stop": 62,
+        "test_start": 62,
+        "test_stop": 63
+      },
+      {
+        "train_start": 0,
+        "train_stop": 63,
+        "test_start": 63,
+        "test_stop": 64
+      },
+      {
+        "train_start": 0,
+        "train_stop": 64,
+        "test_start": 64,
+        "test_stop": 65
+      },
+      {
+        "train_start": 0,
+        "train_stop": 65,
+        "test_start": 65,
+        "test_stop": 66
+      },
+      {
+        "train_start": 0,
+        "train_stop": 66,
+        "test_start": 66,
+        "test_stop": 67
+      },
+      {
+        "train_start": 0,
+        "train_stop": 67,
+        "test_start": 67,
+        "test_stop": 68
+      },
+      {
+        "train_start": 0,
+        "train_stop": 68,
+        "test_start": 68,
+        "test_stop": 69
+      },
+      {
+        "train_start": 0,
+        "train_stop": 69,
+        "test_start": 69,
+        "test_stop": 70
+      },
+      {
+        "train_start": 0,
+        "train_stop": 70,
+        "test_start": 70,
+        "test_stop": 71
+      },
+      {
+        "train_start": 0,
+        "train_stop": 71,
+        "test_start": 71,
+        "test_stop": 72
+      },
+      {
+        "train_start": 0,
+        "train_stop": 72,
+        "test_start": 72,
+        "test_stop": 73
+      },
+      {
+        "train_start": 0,
+        "train_stop": 73,
+        "test_start": 73,
+        "test_stop": 74
+      },
+      {
+        "train_start": 0,
+        "train_stop": 74,
+        "test_start": 74,
+        "test_stop": 75
+      },
+      {
+        "train_start": 0,
+        "train_stop": 75,
+        "test_start": 75,
+        "test_stop": 76
+      },
+      {
+        "train_start": 0,
+        "train_stop": 76,
+        "test_start": 76,
+        "test_stop": 77
+      },
+      {
+        "train_start": 0,
+        "train_stop": 77,
+        "test_start": 77,
+        "test_stop": 78
+      },
+      {
+        "train_start": 0,
+        "train_stop": 78,
+        "test_start": 78,
+        "test_stop": 79
+      },
+      {
+        "train_start": 0,
+        "train_stop": 79,
+        "test_start": 79,
+        "test_stop": 80
+      },
+      {
+        "train_start": 0,
+        "train_stop": 80,
+        "test_start": 80,
+        "test_stop": 81
+      },
+      {
+        "train_start": 0,
+        "train_stop": 81,
+        "test_start": 81,
+        "test_stop": 82
+      },
+      {
+        "train_start": 0,
+        "train_stop": 82,
+        "test_start": 82,
+        "test_stop": 83
+      },
+      {
+        "train_start": 0,
+        "train_stop": 83,
+        "test_start": 83,
+        "test_stop": 84
+      },
+      {
+        "train_start": 0,
+        "train_stop": 84,
+        "test_start": 84,
+        "test_stop": 85
+      },
+      {
+        "train_start": 0,
+        "train_stop": 85,
+        "test_start": 85,
+        "test_stop": 86
+      },
+      {
+        "train_start": 0,
+        "train_stop": 86,
+        "test_start": 86,
+        "test_stop": 87
+      },
+      {
+        "train_start": 0,
+        "train_stop": 87,
+        "test_start": 87,
+        "test_stop": 88
+      },
+      {
+        "train_start": 0,
+        "train_stop": 88,
+        "test_start": 88,
+        "test_stop": 89
+      },
+      {
+        "train_start": 0,
+        "train_stop": 89,
+        "test_start": 89,
+        "test_stop": 90
+      },
+      {
+        "train_start": 0,
+        "train_stop": 90,
+        "test_start": 90,
+        "test_stop": 91
+      },
+      {
+        "train_start": 0,
+        "train_stop": 91,
+        "test_start": 91,
+        "test_stop": 92
+      },
+      {
+        "train_start": 0,
+        "train_stop": 92,
+        "test_start": 92,
+        "test_stop": 93
+      },
+      {
+        "train_start": 0,
+        "train_stop": 93,
+        "test_start": 93,
+        "test_stop": 94
+      },
+      {
+        "train_start": 0,
+        "train_stop": 94,
+        "test_start": 94,
+        "test_stop": 95
+      },
+      {
+        "train_start": 0,
+        "train_stop": 95,
+        "test_start": 95,
+        "test_stop": 96
+      },
+      {
+        "train_start": 0,
+        "train_stop": 96,
+        "test_start": 96,
+        "test_stop": 97
+      },
+      {
+        "train_start": 0,
+        "train_stop": 97,
+        "test_start": 97,
+        "test_stop": 98
+      }
+    ],
+    "folds_fit_no_model_or_preprocessor": true,
+    "target_and_metadata_columns_are_not_predictors": true
+  },
+  "random_baseline": {
+    "model_name": "uniform_random",
+    "run_id": "1cde0865-9de6-435d-ac76-d080a6ac3926",
+    "seed": 1729,
+    "source_fingerprint": "9617b631e142c76afc866fd782913045c9da3ec6b67572cbe6a3f08fa877827e",
+    "class_spaces_fixed_before_predictions": {
+      "number": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "colour": [
+        "red",
+        "green",
+        "red+violet",
+        "green+violet"
+      ],
+      "size": [
+        "small",
+        "big"
+      ]
+    },
+    "context_window": 5,
+    "eligible_target_periods": 98,
+    "stored_predictions": 294,
+    "observed_results_from_ledger": {
+      "number": {
+        "total": 98,
+        "correct": 8,
+        "incorrect": 90,
+        "accuracy": 0.08163265306122448
+      },
+      "colour": {
+        "total": 98,
+        "correct": 21,
+        "incorrect": 77,
+        "accuracy": 0.21428571428571427
+      },
+      "size": {
+        "total": 98,
+        "correct": 49,
+        "incorrect": 49,
+        "accuracy": 0.5
+      }
+    },
+    "interpretation": "Seeded uniform-label reference on known history; every correct/incorrect outcome is stored. Accuracy is the realized retrospective fraction, not a model score, verified future probability, or evidence of predictive skill."
+  },
+  "remaining_issues": [
+    "No trained prediction model has been developed; Phase 3 has not started.",
+    "Tests of selected null hypotheses cannot establish randomness or future predictability.",
+    "The supplied sample may be incomplete or selected; findings describe observed history.",
+    "Verified event chronology is unavailable. Numeric periods are an explicit proxy; collection timestamps were not treated as event times.",
+    "35 interior numeric periods are missing; none were imputed."
+  ],
+  "artifacts": {
+    "report_json": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\report.json",
+    "report_markdown": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\report.md",
+    "ordered_history_csv": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\ordered_history.csv",
+    "features_csv": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\features.csv",
+    "targets_csv": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\targets.csv",
+    "predictions_csv": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\random_predictions.csv"
+  }
+}

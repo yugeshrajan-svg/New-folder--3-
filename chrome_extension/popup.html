@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WinGo displayed history</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Displayed history</h1>
+  <p>Read visible completed rows from this page into your local research database.</p>
+  <label>Desktop bridge address<input id="endpoint" value="http://127.0.0.1:8765" autocomplete="off"></label>
+  <label>Session token from desktop<input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+  <label>Visible history table CSS selector<input id="selector" value="table" spellcheck="false"></label>
+  <label class="permission"><input id="authorized" type="checkbox">I have permission to collect the displayed history from this page.</label>
+  <div class="buttons"><button id="start">Start displayed collection</button><button id="stop">Stop</button></div>
+  <p id="status" role="status">Not started</p>
+  <p class="note">Reads every 10 seconds while the authorized tab is visible. No clicks, pagination, website requests, or hidden data access.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

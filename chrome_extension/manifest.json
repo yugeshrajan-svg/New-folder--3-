@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "WinGo AI Research — Displayed History",
+  "version": "0.2.0",
+  "description": "Read visible historical table rows from a page you explicitly authorize and save locally.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "WinGo displayed history", "default_popup": "popup.html"},
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src http://127.0.0.1:*"
+  }
+}
