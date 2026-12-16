@@ -85,6 +85,56 @@ def main() -> int:
         extension = executable.parent / "_internal" / "chrome_extension" / "manifest.json"
         if not extension.is_file():
             raise RuntimeError("Packaged Chrome extension is missing")
+        research_source = Path(temp) / "research.csv"
+        with research_source.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["period", "number", "colour", "size"])
+            for period in range(60):
+                number = period % 10
+                colour = (
+                    "red+violet"
+                    if number == 0
+                    else "green+violet"
+                    if number == 5
+                    else "red"
+                    if number % 2 == 0
+                    else "green"
+                )
+                writer.writerow(
+                    [str(1000 + period), number, colour, "small" if number < 5 else "big"]
+                )
+        research_db = Path(temp) / "research.sqlite3"
+        research_output = Path(temp) / "reports"
+        result = subprocess.run(
+            [
+                str(executable),
+                "research-csv",
+                str(research_source),
+                "--db",
+                str(research_db),
+                "--order",
+                "period",
+                "--output-dir",
+                str(research_output),
+            ],
+            env=environment,
+            capture_output=True,
+            timeout=45,
+            creationflags=creation_flags,
+        )
+        reports = list(research_output.glob("run_*/report.json"))
+        if result.returncode or len(reports) != 1:
+            raise RuntimeError("Frozen research workflow failed")
+        research_report = json.loads(reports[0].read_text(encoding="utf-8"))
+        if research_report["actual_database_records"] != 60:
+            raise RuntimeError("Frozen research count is incorrect")
+        if research_report["random_baseline"]["stored_predictions"] != 165:
+            raise RuntimeError("Frozen prediction ledger count is incorrect")
+        if not all(
+            test["status"] == "performed"
+            for test in research_report["statistics"]["randomness_tests"]["tests"]
+        ):
+            raise RuntimeError("Frozen statistical tests unavailable; verify SciPy/NumPy packaging")
         gui_database = Path(temp) / "gui.sqlite3"
         process = subprocess.Popen(
             [str(executable), "gui", "--db", str(gui_database)],
@@ -99,7 +149,7 @@ def main() -> int:
                 if _record_count(gui_database) == 0:
                     print(
                         "PASS: frozen CSV/JSON import, export, backup, "
-                        "timezone, extension, GUI startup"
+                        "timezone, extension, statistical research, prediction ledger, GUI startup"
                     )
                     return 0
                 time.sleep(0.1)

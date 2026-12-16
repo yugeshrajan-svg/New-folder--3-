@@ -1,0 +1,23 @@
+{
+  "phase_2_complete": true,
+  "phase_3_started": false,
+  "version": "0.2.1",
+  "python_tests": {
+    "passed": 359,
+    "seconds": 28.35
+  },
+  "javascript_tests": {
+    "passed": 14
+  },
+  "ruff": "passed",
+  "pip_check": "passed",
+  "windows_build": "passed",
+  "frozen_smoke": "passed:imports,exports,backups,statistical_tests,prediction_ledger,GUI",
+  "source_sha256": "ef3d983b7f12cf8374b4416341ca20bf720bd8944f1d04be9c819ed152f299b4",
+  "source_bytes": 4039,
+  "source_original_project_and_backup_match": true,
+  "actual_database_records": 123,
+  "database_path": "C:\\Users\\acer\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\WinGo AI Research\\history.sqlite3",
+  "verified_sqlite_backup": "C:\\Users\\acer\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\WinGo AI Research\\backups\\history__060c9a5b__20261216T112528436009Z__post-evaluation__a34ea83b573a4b5582aafbbb0329f181.sqlite3",
+  "backup_predictions": 294
+}

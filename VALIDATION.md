@@ -1,5 +1,36 @@
 # Phase 1 and Phase 2 validation
 
+## Phase 2 research completion — version 0.2.1
+
+Completed on Windows 11 x64, Python 3.13.14, 2026-12-16. **Phase 2 is complete; Phase 3 has not started.** Existing Phase 1/2 interfaces and their tests remain intact.
+
+| Check | Actual result |
+| --- | --- |
+| `python -m pytest -q` | **359 passed**, 28.35 seconds. |
+| `node --test chrome_extension\tests\*.test.js` | **14 passed**. |
+| Ruff lint / format | Passed; 52 Python files formatted. |
+| `python -m pip check` | No broken requirements. |
+| Windows PyInstaller build | Passed with NumPy/SciPy statistical runtime included. |
+| `python scripts/check_frozen.py` | Passed: CSV/JSON, export, backup, timezone, extension, full statistical research, prediction ledger, and GUI startup. |
+
+The expanded frozen test uses a separate temporary 60-row synthetic dataset: all three statistical tests actually execute, 55 eligible targets produce 165 saved random-reference predictions, and reports/features are written. It does not touch production history. PyInstaller emitted a hidden-import warning for `scipy.special._cdflib`, which is absent in this installed SciPy version; the tested chi-square, exact binomial, and exact runs paths all completed successfully in the frozen executable.
+
+The source temporarily disappeared from Downloads during this task. After the user re-downloaded it, it was copied with native PowerShell into [data/wingo_history.csv](data/wingo_history.csv). The Downloads original, project copy, and preserved backup have identical SHA-256 **`ef3d983b7f12cf8374b4416341ca20bf720bd8944f1d04be9c819ed152f299b4`** and size **4,039 bytes**. The original was not deleted or rewritten. Paths and checksum are recorded in [data/source_manifest.json](data/source_manifest.json).
+
+Validation found 123 valid rows, no malformed period IDs/numbers, no in-file duplicate or conflicting rows, and no colour/size mismatch under the declared `standard-0-9` profile. Comparison to SQLite found all 123 results identical. This completion import inserted **0 new rows**, rejected **123 existing rows as duplicates**, and preserved the actual database count **123**. This is separate from the initial import's 123 insertions recorded below.
+
+The database remains at the Store-Python path documented below. It has 35 missing interior numeric periods in four ranges, yielding five segments of lengths **20, 30, 23, 11, 39**. Only **118 observed consecutive pairs** contribute to transitions. No missing rounds are synthesized or joined across a gap. Event timestamps remain unavailable, and period order is explicitly marked as an unverified chronology proxy.
+
+Analysis results: number counts 0–9 are **12, 11, 11, 13, 11, 13, 19, 6, 18, 9**; most frequent 6 (19), least frequent 7 (6). Labels: Red 59, Green 39, Red+Violet 12, Green+Violet 13. Size: Big 65, Small 58. Longest exact colour streak is Red 5; longest size streak is Big 7. Colour ABAB=8, AABB=4, AAAA=2 in 108 overlapping four-round windows.
+
+Number-uniformity chi-square p=0.2824556006 (Holm-adjusted 0.8473668019), fair-size exact binomial p=0.5886880631 (adjusted 1), gap-aware conditional runs p=0.7776812331 (adjusted 1). None reject their limited specified nulls at 0.05. This does not prove randomness, fairness, or future predictability; the sample is small and incomplete, and the null distributions are research assumptions.
+
+Feature preparation creates **98 rows and 38 predictors** after excluding 25 segment warm-up rows. Features contain strictly past lag/rolling information; labels and period/time metadata are exported separately. There are **78 ordered one-step folds** with minimum 20 training rows. Tests verify that future target changes cannot alter earlier predictors/reference guesses and that no lag/window crosses a gap. No estimator, transformer, calibration, or learned ensemble is fitted in Phase 2.
+
+Actual uniform-label baselines (seed 1729) are saved as run `1cde0865-9de6-435d-ac76-d080a6ac3926`: Number **8/98** correct, Colour **21/98**, Size **49/98**. The ledger contains **294 predictions: 78 correct and 216 incorrect**. Labels, context periods, actual outcomes, seed, chronology basis, and source fingerprint are persisted. These observed reference fractions are not trained-model accuracy or verified future probabilities.
+
+See [FINAL_REPORT.md](reports/phase2/FINAL_REPORT.md), its [full JSON](reports/phase2/run_1cde0865-9de6-435d-ac76-d080a6ac3926/report.json), and the [analysis UI preview](docs/phase2-research.png). The report folder contains predictors, targets, ordered history, transition counts/proportions, and all random-reference outcomes. No live website or Chrome profile was accessed; the earlier OCR/Chrome and clean-machine limitations below still apply. Source website rules and true event chronology remain unverified; these are documented data limitations, not fabricated values.
+
 ## Phase 2
 
 Validated on Windows 11 x64, Python 3.13.14, 2026-12-16. Package version: 0.2.0. Phase 1's original 121 tests are retained and pass.

@@ -127,7 +127,8 @@
       "conflicts": 0
     },
     "backup_warning": null,
-    "original_file_not_deleted_or_rewritten": true
+    "original_file_not_deleted_or_rewritten": true,
+    "original_download_manifest": "C:\\Users\\acer\\Desktop\\New folder (3)\\data\\source_manifest.json"
   },
   "database_period_audit": {
     "unique_period_ids": 123,
@@ -2862,6 +2863,18 @@
     "ordered_history_csv": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\ordered_history.csv",
     "features_csv": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\features.csv",
     "targets_csv": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\targets.csv",
-    "predictions_csv": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\random_predictions.csv"
+    "predictions_csv": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\random_predictions.csv",
+    "transitions_csv": "C:\\Users\\acer\\Desktop\\New folder (3)\\reports\\phase2\\run_1cde0865-9de6-435d-ac76-d080a6ac3926\\transitions.csv"
+  },
+  "verification": {
+    "python_tests_passed": 359,
+    "javascript_tests_passed": 14,
+    "ruff_check": "passed",
+    "ruff_format": "52 files formatted",
+    "pip_check": "passed",
+    "windows_build": "passed",
+    "frozen_smoke": "passed",
+    "sqlite_backup_integrity": "ok",
+    "source_original_project_backup_sha256_match": true
   }
 }

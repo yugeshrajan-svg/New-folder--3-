@@ -1,12 +1,37 @@
 # WinGo AI Research
 
-A Windows desktop application for **local historical-data research**. Phase 2 adds CSV/JSON/HTML imports, reviewed screenshots, read-only Chrome collection, source/collection timestamps, conflict audits, automatic backups, and CSV exports. The original Phase 1 interfaces and regression tests are retained.
+A Windows desktop application for **local historical-data research**. Phase 2 adds multi-format imports, reviewed screenshots, read-only Chrome collection, source/collection timestamps, backups, historical statistics, gap-aware features, and persisted random-reference evaluation. The original Phase 1 interfaces and regression tests are retained.
 
-Model training, predictions, and accuracy metrics remain for later phases. The application has no betting, payment, website-login automation, or security-bypass functionality. Storage, OCR, and exports are local, without a paid API. Chrome reads displayed history only on an explicitly authorized page. Installing dependencies initially requires internet access or previously downloaded wheels.
+Trained prediction models remain for Phase 3. Actual seeded random-reference outcomes are recorded for offline evaluation; they are not forecasts or claimed model performance. The application has no betting, payment, website-login automation, or security-bypass functionality. Storage, OCR, and analysis are local, without a paid API. Chrome reads displayed history only on an explicitly authorized page. Installing dependencies initially requires internet access or previously downloaded wheels.
+
+## Phase 2 research completion
+
+The re-downloaded CSV was copied byte-for-byte into [data/wingo_history.csv](data/wingo_history.csv), with a checksum-verified backup under `data/source_backups`. Its SHA-256 is `ef3d983b7f12cf8374b4416341ca20bf720bd8944f1d04be9c819ed152f299b4`. The Downloads original was not deleted or rewritten. [source_manifest.json](data/source_manifest.json) records all locations and the checksum.
+
+All **123 rows** passed format, period ID, number 0–9, and explicit classification checks. The `standard-0-9` research profile uses Small=0–4, Big=5–9, even digits Red, odd digits Green, with 0 Red+Violet and 5 Green+Violet. This is a declared consistency profile, not independent verification of the source website's rules. Ordinary Phase 1/2 imports remain rule-independent. The original file has no duplicate rows or conflicting results. This repeated import rejected **123 records already in SQLite**, added **0**, and kept the actual database total at **123**.
+
+The history has **35 missing interior periods across four gaps**, forming five observed contiguous segments. No missing outcomes are fabricated. The **Historical analysis** tab displays number/colour/size distributions, hot/cold counts, streaks, ABAB/AABB patterns, empirical transition proportions, and limited statistical checks. **Analyze & save random baseline** also exports features/targets separately and records every actual correct/incorrect seeded random-reference result.
+
+For this dataset: 6 is most frequent (19), 7 least frequent (6); Big=65, Small=58. Marginal uniformity, fair-size binomial, and gap-aware conditional runs tests did not reject their specific nulls after Holm correction. This does not establish randomness, fairness, or prediction ability. Full counts, assumptions, p-values, transitions, and saved baseline outcomes are in the [final report](reports/phase2/FINAL_REPORT.md).
+
+```powershell
+.\.venv\Scripts\python.exe -m wingo_ai_research research-csv .\data\wingo_history.csv --order period --output-dir .\reports\phase2
+.\.venv\Scripts\python.exe -m wingo_ai_research analyze-db --order period --output-dir .\reports\database
+```
+
+`research-csv` preserves exact source bytes before parsing its snapshot, checks the declared profile, imports valid rows, and analyzes the resulting database. Invalid or inconsistent classifications are reported and excluded, never silently relabeled. Conflicting stored results are preserved. If import succeeds but a later analysis fails, a separate `import_saved_analysis_incomplete.json` accurately records that history was saved.
+
+Both commands default to `--order event`, requiring known, distinct event timestamps. **This CSV has none**, so `--order period` is an explicit, unverified chronology proxy. Capture times are never substituted for event times. Numeric aliases are rejected for sequential analysis; missing periods and source boundaries reset streaks, transitions, lag windows, and warm-up.
+
+Preparation produces **98 eligible rows**, **38 predictor columns**, and **78 ordered one-step walk-forward folds** (minimum 20 training rows). The first five observed rows of each of five segments are warm-up exclusions. `features.csv` contains predictors only; `targets.csv` contains labels and ordering metadata. Lag and rolling values use only earlier completed records; no model, encoder, scaler, or calibration is fitted in Phase 2. Future model work must fit these inside each training fold. Earlier completed test outcomes may become past context for the next one-step test, but this does not permit a multi-step forecast to read unrevealed results.
+
+The baseline uses fixed label spaces declared before evaluation and seed 1729. All **294 predictions** (98 periods × number/colour/size) are saved in `research_evaluation_runs` and `research_evaluation_predictions`, including actual labels and correctness flags. Observed results are Number=8/98, Colour=21/98, Size=49/98. These are reproducible random-reference fractions, not trained-model accuracy or verified future probabilities. Every run is append-only and bound to a validated source fingerprint. The core database schema remains version 2.
+
+Each `reports/phase2/run_<UUID>` folder contains JSON/Markdown reports, ordered history, predictors, targets, transitions, and random-prediction CSVs. Unsupported transition rows have null proportions, not invented values. Transition proportions describe observed adjacent pairs only. [VALIDATION.md](VALIDATION.md) records the completed automated checks and remaining data limitations. **Phase 3 has not started.**
 
 ## Phase 2 collection guide
 
-The supplied `C:\Users\acer\Downloads\wingo_history.csv` was imported: **123 new records, 0 duplicates, 0 conflicts, 35 interior period gaps**. The latest stored period is **20261216100051073**. This file has no event times; records are labeled as collection-time-only rather than assigned invented event times.
+The first import added 123 records. The completion re-import described above added none and skipped 123 existing records. Latest stored period: **20261216100051073**. This file has no event times; records are labeled as collection-time-only rather than assigned invented event times.
 
 Launch `dist\phase2\WinGoAIResearch\WinGoAIResearch.exe`, keeping its `_internal` folder beside it. The original Phase 1 build is retained under `dist\WinGoAIResearch`. The active database path appears in the workspace; see [VALIDATION.md](VALIDATION.md) for this machine's actual location.
 
@@ -51,7 +76,7 @@ python -m venv .venv
 
 Calling the virtual environment's Python directly avoids PowerShell activation-policy changes. For a smaller Phase 1 runtime installation, install `-e .` without the requirements files; modeling libraries and developer tools are optional until their phases.
 
-`requirements.txt` contains the full requested stack: PySide6, NumPy, Pandas, Scikit-learn, XGBoost, and PyInstaller. SQLite is included with Python. `requirements-dev.txt` adds pytest, pytest-qt, and Ruff. The CSV/database modules use the standard library so they do not need to load the modeling libraries.
+`requirements.txt` contains PySide6, NumPy, SciPy, Pandas, Scikit-learn, XGBoost, and PyInstaller. SQLite is included with Python. `requirements-dev.txt` adds pytest, pytest-qt, and Ruff. The desktop runtime includes NumPy/SciPy for the statistical tests; data imports remain independent of modeling libraries.
 
 `requirements-lock.txt` records the exact packages used for this Windows/Python 3.13 validation. Use it in place of `requirements-dev.txt` to reproduce that environment. The version ranges in the other files allow installation on other supported Python versions.
 
@@ -134,7 +159,7 @@ Build on Windows in the environment above:
 
 The Phase 2 desktop entry point is `dist\phase2\WinGoAIResearch\WinGoAIResearch.exe`. Distribute the **entire** `WinGoAIResearch` folder, including `_internal`. This is a windowed directory build; use Python for command-line JSON output. SQLite history stays in the writable user data directory. Close the app before manually replacing its database; use the backup command for an online snapshot.
 
-The spec includes Qt/timezone data and the Chrome extension, and excludes unused modeling libraries. Update these exclusions when model execution is implemented. PyInstaller builds are platform-specific; see its [official manual](https://www.pyinstaller.org/en/stable/).
+The spec includes Qt/timezone data, NumPy/SciPy statistics, and the Chrome extension. Unused Pandas/Scikit-learn/XGBoost modules are excluded from the frozen Phase 2 executable; basic feature export uses the standard library, while optional feature DataFrame helpers work in the full source environment. Update exclusions when model execution is implemented. PyInstaller builds are platform-specific; see its [official manual](https://www.pyinstaller.org/en/stable/).
 
 After a build, run the packaged application's import/startup smoke check:
 
@@ -161,11 +186,11 @@ examples/                # Synthetic demonstration data
 WinGoAIResearch.spec      # Windows desktop packaging
 ```
 
-SQLite schema 2 keeps Phase 1's `results` fields and adds `result_provenance`, `import_runs`, and `conflict_records` tables. Phase 2 modules include `importers.py`, `screenshot_import.py`, `collection.py`, `backup.py`, `export.py`, and the `chrome_extension` folder. Connections belong to each operation; data work runs outside the UI thread. Unsupported schemas are refused. Files are local and are not encrypted by the application.
+SQLite schema 2 keeps Phase 1's `results` fields and adds provenance/import/conflict tables. Independent `research_evaluation_*` tables hold offline runs without changing the core schema. Research modules are `dataset_audit.py`, `research_sequence.py`, `statistics.py`, `features.py`, `evaluation.py`, and `research.py`; collection modules and the `chrome_extension` folder remain intact. Connections belong to each operation; data work runs outside the UI thread. Unsupported schemas are refused. Files are local and are not encrypted by the application.
 
 ## Subsequent phases
 
-Phase 1 and Phase 2 regression tests must pass before further modeling work:
+Phase 1 and Phase 2 regression tests must pass before further modeling work. Phase 2 now includes descriptive frequency/pattern analysis, leakage checks, past-only feature preparation, and a durable random-reference ledger:
 
 | Phase | Planned scope and acceptance criteria |
 | --- | --- |
