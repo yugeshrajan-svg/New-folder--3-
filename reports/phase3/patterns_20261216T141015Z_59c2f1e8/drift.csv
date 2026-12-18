@@ -1,0 +1,22 @@
+field,comparison,recent_records,earlier_records,share_difference,change_period,p_value,adjusted_p_value,verdict,reason
+number,latest 5 vs earlier,5,118,,,,,not enough data,needs a window of 20 or more
+number,latest 10 vs earlier,10,113,,,,,not enough data,needs a window of 20 or more
+number,latest 20 vs earlier,20,103,0.2087378640776699,,0.8492,1.0,consistent with chance,
+number,latest 50 vs earlier,50,73,0.19534246575342468,,0.6284,1.0,consistent with chance,
+number,latest 100 vs earlier,100,23,0.40608695652173904,,0.1382,1.0,consistent with chance,
+number,latest 500 vs earlier,123,0,,,,,not enough data,incomplete (123 of 500)
+number,strongest change point,102,21,,20261216100050956,0.4352,1.0,consistent with chance,
+colour,latest 5 vs earlier,5,118,,,,,not enough data,needs a window of 20 or more
+colour,latest 10 vs earlier,10,113,,,,,not enough data,needs a window of 20 or more
+colour,latest 20 vs earlier,20,103,0.1616504854368932,,0.4378,1.0,consistent with chance,
+colour,latest 50 vs earlier,50,73,0.11013698630136985,,0.1824,1.0,consistent with chance,
+colour,latest 100 vs earlier,100,23,0.08217391304347826,,0.7866,1.0,consistent with chance,
+colour,latest 500 vs earlier,123,0,,,,,not enough data,incomplete (123 of 500)
+colour,strongest change point,34,89,,20261216100051040,0.3802,1.0,consistent with chance,
+size,latest 5 vs earlier,5,118,,,,,not enough data,needs a window of 20 or more
+size,latest 10 vs earlier,10,113,,,,,not enough data,needs a window of 20 or more
+size,latest 20 vs earlier,20,103,0.09368932038834951,,0.4792,1.0,consistent with chance,
+size,latest 50 vs earlier,50,73,0.11534246575342466,,0.2702,1.0,consistent with chance,
+size,latest 100 vs earlier,100,23,0.008260869565217432,,1.0,1.0,consistent with chance,
+size,latest 500 vs earlier,123,0,,,,,not enough data,incomplete (123 of 500)
+size,strongest change point,82,41,,20261216100050976,0.568,1.0,consistent with chance,

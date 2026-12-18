@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulated WinGo history</title>
+<style>
+body { margin: 2rem auto; padding: 0 1rem; max-width: 62rem; font: 16px system-ui, sans-serif; color: #182e3a; background: #f3f7fa; }
+table { width: 100%; border-collapse: collapse; background: white; text-align: left; }
+th, td { padding: .35rem 1rem; border-bottom: 1px solid #d1dfe8; }
+.released, .restarted { display: none; }
+#reveal-completed:checked ~ table .released,
+#reveal-after-restart:checked ~ table .restarted { display: table-row-group; }
+label { font-weight: 650; }
+thead { position: sticky; top: 0; background: #e5edf3; }
+caption { text-align: left; font-weight: 700; padding: .75rem 0; }
+</style>
+</head>
+<body>
+<h1>Simulated WinGo history</h1>
+<p>Local fixture with synthetic results for the read-only collector.</p>
+<input id="reveal-completed" type="checkbox">
+<label for="reveal-completed">Reveal newly completed history</label>
+<input id="reveal-after-restart" type="checkbox">
+<label for="reveal-after-restart">Reveal a second batch</label>
+<table class="history">
+  <caption>30-second history</caption>
+  <thead><tr><th>Period ID</th><th>Number</th><th>Colour</th><th>Big/Small</th><th>Status</th><th>Game ID</th></tr></thead>
+  <tbody>
+    <tr><td>000106</td><td>8</td><td>Red</td><td>Big</td><td>Pending</td><td>demo-wingo-30s</td></tr>
+    <tr><td>000105</td><td>5</td><td>Green + Violet</td><td>Big</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+    <tr><td>000104</td><td>2</td><td>Red</td><td>Small</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+    <tr><td>000104</td><td>2</td><td>Red</td><td>Small</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+    <tr><td>000103</td><td>4</td><td>Unknown</td><td>Small</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+    <tr><td>000101</td><td>7</td><td>Green</td><td>Big</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+    <tr hidden><td>000100</td><td>6</td><td>Red</td><td>Big</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+  </tbody>
+  <tbody class="released">
+    <tr><td>000107</td><td>9</td><td>Green</td><td>Big</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+    <tr><td>000106</td><td>8</td><td>Red</td><td>Big</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+    <tr><td>000102</td><td>4</td><td>Red</td><td>Small</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+  </tbody>
+  <tbody class="restarted">
+    <tr><td>000109</td><td>1</td><td>Green</td><td>Small</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+    <tr><td>000108</td><td>0</td><td>Red + Violet</td><td>Small</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+    <tr><td>000103</td><td>3</td><td>Green</td><td>Small</td><td>Completed</td><td>demo-wingo-30s</td></tr>
+  </tbody>
+</table>
+</body>
+</html>

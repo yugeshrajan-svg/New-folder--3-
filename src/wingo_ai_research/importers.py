@@ -11,6 +11,8 @@ import io
 import json
 from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime, tzinfo
+from hashlib import sha256
+from hmac import compare_digest
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -68,7 +70,7 @@ def _check_limits(**limits: int) -> None:
             raise ValueError(f"{name} must be a positive integer")
 
 
-def _read_text(path: Path, max_bytes: int) -> str:
+def _read_text(path: Path, max_bytes: int, *, expected_sha256: str | None = None) -> str:
     try:
         if path.stat().st_size > max_bytes:
             raise CSVImportError(f"Import exceeds the {max_bytes:,}-byte limit")
@@ -76,6 +78,10 @@ def _read_text(path: Path, max_bytes: int) -> str:
             raw = handle.read(max_bytes + 1)
         if len(raw) > max_bytes:
             raise CSVImportError(f"Import exceeds the {max_bytes:,}-byte limit")
+        if expected_sha256 is not None and not compare_digest(
+            sha256(raw).hexdigest(), expected_sha256
+        ):
+            raise CSVImportError("The file SHA-256 does not match the provenance manifest")
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError as exc:
         raise CSVImportError("Import must use UTF-8 encoding") from exc
@@ -311,6 +317,39 @@ def _csv_rows(text: str) -> Iterable[tuple[int, dict, str | None]]:
         raise CSVImportError(
             f"Invalid CSV near line {reader.line_num + header_index}: {exc}"
         ) from exc
+
+
+def parse_authorized_csv(
+    path: Path,
+    *,
+    expected_sha256: str,
+    source_url: str,
+    source_name: str,
+    game_id: str,
+    collected_at: datetime,
+    naive_timezone: str,
+) -> CSVValidationReport:
+    """Validate the same bytes whose file digest was recorded by the operator."""
+    text = _read_text(path, MAX_BYTES, expected_sha256=expected_sha256)
+
+    def rows():
+        for line, row, error in _csv_rows(text):
+            if error is None:
+                if row.get("game_id", "").strip() not in {"", game_id}:
+                    error = "Row game ID does not match the provenance manifest"
+                elif row.get("data_source", "").strip() not in {"", source_url, source_name}:
+                    error = "Row data source does not match the provenance manifest"
+                row["data_source"] = source_name
+            yield line, row, error
+
+    return _report_from_rows(
+        rows(),
+        source_name=source_name,
+        naive_timezone=naive_timezone,
+        collection_timestamp=collected_at,
+        max_rows=MAX_ROWS,
+        max_issues=MAX_ISSUES,
+    )
 
 
 def _unique_json_object(pairs: list[tuple[str, object]]) -> dict:

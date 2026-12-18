@@ -2,6 +2,7 @@ import http.client
 import json
 import threading
 import time
+from contextlib import closing
 from urllib.parse import urlsplit
 
 import pytest
@@ -39,7 +40,7 @@ def request(bridge, *, payload=None, method="POST", path="/collect", headers=Non
     connection = http.client.HTTPConnection(address.hostname, address.port, timeout=5)
     request_headers = {
         "Origin": ORIGIN,
-        "Authorization": f"Bearer {TOKEN}",
+        "Authorization": f"Bearer {bridge.token}",
         "Content-Type": "application/json",
         **(headers or {}),
     }
@@ -287,3 +288,355 @@ def test_illegal_or_out_of_range_collection_timestamps_rejected(bridge, stamp):
         == 400
     )
     assert not bridge.calls
+
+
+def test_versioned_batch_is_replayed_after_a_new_pairing_without_duplicate_imports(tmp_path):
+    from datetime import datetime
+
+    from wingo_ai_research.database import HistoryRepository
+    from wingo_ai_research.integration import HistoryBatch, HistoryReceiver, SourceAuthorization
+
+    path = tmp_path / "history.sqlite3"
+    payload = {
+        "version": 1,
+        "game_id": "game-1",
+        "source_id": "chrome-table",
+        "batch_id": "sync-0001",
+        "source_url": PAGE,
+        "collected_at": "2026-12-16T09:00:00+05:30",
+        "rows": [ROW, {**ROW, "period_id": "000124", "completed": False}],
+    }
+
+    def start():
+        repo = HistoryRepository(path)
+        receiver = HistoryReceiver(
+            repo, SourceAuthorization("chrome-table", sanitize_source_url(PAGE), True, "game-1")
+        )
+        receiver.check_connection()
+
+        def receive(_page, rows, collected_at, envelope):
+            outcome = receiver.receive(
+                HistoryBatch(
+                    rows,
+                    datetime.fromisoformat(collected_at),
+                    envelope["game_id"],
+                    envelope["source_id"],
+                    envelope["batch_id"],
+                )
+            )
+            return {
+                "inserted": outcome.insertion.inserted,
+                "invalid_rows": outcome.validation.invalid_rows,
+                "replayed": outcome.replayed,
+            }
+
+        return CollectionBridge(
+            lambda *_: {},
+            PAGE,
+            port=0,
+            on_envelope=receive,
+            game_id="game-1",
+            source_id="chrome-table",
+            status_provider=receiver.sync_status,
+        ).start(), repo
+
+    first, repository = start()
+    try:
+        code, _, health = request(first, method="GET", path="/health")
+        assert code == 200 and health["database_count"] == 0
+        assert health["latest_completed_period"] is None
+        assert health["last_successful_sync"] is None
+        code, _, data = request(first, payload=payload)
+        assert code == 200 and not data["replayed"]
+        assert data["counts"] == {"inserted": 1, "invalid_rows": 1}
+        saved_sync = repository.integration_status("000123")
+        assert saved_sync["latest_origin"] == {"source_id": "chrome-table", "game_id": "game-1"}
+        assert saved_sync["last_error"]["kind"] == "partial"
+        code, _, health = request(first, path="/health", payload={"version": 1})
+        assert code == 200 and health["database_count"] == 1
+        assert health["latest_completed_period"] == "000123"
+        assert health["last_successful_sync"] == saved_sync["last_sync"]["synchronized_at"]
+        assert health["missing_periods"] == 0
+        assert health["sync_error"] == saved_sync["last_error"]["message"]
+        assert (
+            request(first, payload=payload, headers={"Origin": "chrome-extension://" + "b" * 32})[0]
+            == 403
+        )
+    finally:
+        first.stop()
+
+    resumed, repository = start()
+    try:
+        assert first.token != resumed.token
+        code, _, health = request(resumed, path="/health", payload={"version": 1})
+        assert code == 200 and health["database_count"] == 1
+        assert health["last_successful_sync"] == saved_sync["last_sync"]["synchronized_at"]
+        assert (
+            request(resumed, payload=payload, headers={"Authorization": f"Bearer {first.token}"})[0]
+            == 401
+        )
+        code, _, data = request(resumed, payload=payload)
+        assert code == 200 and data["replayed"]
+        assert repository.count_records() == 1 and repository.metrics().import_runs == 1
+        assert repository.integration_status()["last_sync"] == saved_sync["last_sync"]
+        backup_path = next((path.parent / "backups").glob("*__post-import__*.sqlite3"))
+        backup = HistoryRepository(backup_path)
+        assert backup.count_records() == 1
+        assert backup.integration_status()["last_sync"] == saved_sync["last_sync"]
+        altered = {**payload, "rows": [{**ROW, "number": "7"}]}
+        assert request(resumed, payload=altered)[0] == 409
+        assert repository.fetch_records()[0].number == 5
+        assert repository.integration_status()["last_error"]["kind"] == "identity"
+    finally:
+        resumed.stop()
+
+
+def test_sync_status_uses_exact_period_strings_and_paired_source_errors(tmp_path, monkeypatch):
+    from datetime import UTC, datetime
+
+    from wingo_ai_research.database import HistoryRepository
+    from wingo_ai_research.integration import HistoryBatch, HistoryReceiver, SourceAuthorization
+
+    repository = HistoryRepository(tmp_path / "history.sqlite3")
+    receiver = HistoryReceiver(
+        repository, SourceAuthorization("paired", "Paired source", True, "game-a")
+    )
+    other = HistoryReceiver(
+        repository, SourceAuthorization("other", "Other source", True, "game-a")
+    )
+    receiver.check_connection()
+    final = "10000000000000000001"
+    other.receive(
+        HistoryBatch(
+            [{**ROW, "period_id": "00001"}, {**ROW, "period_id": final}],
+            datetime(2026, 12, 17, tzinfo=UTC),
+        )
+    )
+    other.record_error("transport")
+    status = receiver.sync_status()
+    assert status == {
+        "database_count": 2,
+        "latest_completed_period": final,
+        "last_successful_sync": None,
+        "missing_periods": "9999999999999999999",
+        "sync_error": None,
+    }
+
+    def unexpected_rescan():
+        pytest.fail("An error without new history should not rescan period gaps")
+
+    monkeypatch.setattr(repository, "status", unexpected_rescan)
+    receiver.record_error("transport")
+    assert receiver.sync_status()["sync_error"] == (
+        "A local connection request was rejected. Check the pairing and payload."
+    )
+
+
+def test_health_provider_is_called_only_after_authorization_and_filters_private_fields():
+    calls = []
+
+    def health():
+        calls.append(True)
+        return {"database_count": 7, "private_path": "/local-only", "running": False}
+
+    instance = CollectionBridge(lambda *_: {}, PAGE, port=0, status_provider=health).start()
+    try:
+        assert "database_count" not in instance.status
+        code, _, _ = request(instance, method="GET", path="/health", headers={"Authorization": ""})
+        assert code == 401
+        assert request(instance, method="GET", path="/health", headers={"Origin": "null"})[0] == 403
+        assert not calls
+        code, _, data = request(instance, method="GET", path="/health")
+        assert code == 200 and data["running"] and data["database_count"] == 7
+        assert "private_path" not in data
+        assert calls == [True]
+    finally:
+        instance.stop()
+
+
+def test_retryable_collection_errors_clear_on_success(bridge):
+    def fail(*_):
+        raise ConnectionError("temporary local storage interruption")
+
+    bridge._on_batch = fail
+    assert request(bridge)[0] == 503
+    code, _, health = request(bridge, path="/health", payload={"version": 1})
+    assert code == 200 and health["retryable_error"]
+    bridge._on_batch = lambda *_: {"inserted": 1}
+    assert request(bridge)[0] == 200
+    assert bridge.status["last_error"] is None
+    assert not bridge.status["retryable_error"]
+
+
+def test_receiver_updates_gap_conflict_and_research_counts_from_multiple_sources(tmp_path):
+    from datetime import UTC, datetime
+
+    from wingo_ai_research.database import HistoryRepository
+    from wingo_ai_research.feature_store import FeatureStore
+    from wingo_ai_research.integration import (
+        HistoryBatch,
+        HistoryReceiver,
+        SourceAuthorization,
+        dashboard_state,
+    )
+
+    repo = HistoryRepository(tmp_path / "research.sqlite3")
+    stamp = datetime(2026, 12, 16, tzinfo=UTC)
+    receiver = HistoryReceiver(repo, SourceAuthorization("a", "First source", True, "game-1"))
+    result = receiver.receive(
+        HistoryBatch(
+            [{**ROW, "period_id": "0001"}, {**ROW, "period_id": "0003"}],
+            stamp,
+        )
+    )
+    assert result.feature_update.feature_count == 618
+    assert repo.detect_missing_periods().total_missing == 1
+    second = HistoryReceiver(repo, SourceAuthorization("b", "Second source", True, "game-1"))
+    result = second.receive(
+        HistoryBatch(
+            [
+                {**ROW, "period_id": "0002"},
+                {**ROW, "period_id": "0001"},
+                {**ROW, "period_id": "0003", "number": "8"},
+            ],
+            stamp,
+        )
+    )
+    assert (result.insertion.inserted, result.insertion.duplicates, result.insertion.conflicts) == (
+        1,
+        1,
+        1,
+    )
+    status = dashboard_state(repo)
+    assert (status.record_count, status.latest_period, status.missing_periods) == (3, "0003", 0)
+    assert status.latest_result["number"] == 5
+    assert (status.duplicates_rejected, status.conflicting_records) == (1, 1)
+    assert FeatureStore(repo).log()[0]["distributions"]["number"]["5"] == 3
+    assert repo.fetch_conflicts()[0]["period_id"] == "0003"
+
+    wrong_game = HistoryReceiver(repo, SourceAuthorization("c", "Other game", True, "game-2"))
+    with pytest.raises(ValueError, match="different game"):
+        wrong_game.receive(HistoryBatch([{**ROW, "period_id": "0004"}], stamp))
+    assert repo.count_records() == 3
+
+
+def test_receiver_starts_eligible_training_with_collected_history(tmp_path):
+    from datetime import UTC, datetime
+    from random import Random
+
+    from pattern_helpers import history
+
+    from wingo_ai_research.database import HistoryRepository
+    from wingo_ai_research.integration import HistoryBatch, HistoryReceiver, SourceAuthorization
+    from wingo_ai_research.learning_store import LearningStore
+    from wingo_ai_research.training_jobs import TrainingFile
+
+    repo = HistoryRepository(tmp_path / "training.sqlite3")
+    rows = [
+        {"period_id": row.period_id, "number": row.number, "colour": row.colour, "size": row.size}
+        for row in history(Random(42).choices(range(10), k=200))
+    ]
+    receiver = HistoryReceiver(repo, SourceAuthorization("test-feed", "Test feed", True, "game-1"))
+    accepted = receiver.receive(HistoryBatch(rows, datetime(2026, 12, 16, tzinfo=UTC)))
+    assert accepted.insertion.inserted == 200 and accepted.feature_update.feature_count == 618
+    assert accepted.learning_update.status == "retained"
+    assert len(LearningStore(repo).reports()) == 1
+    assert TrainingFile(repo.path).latest()["state"] == "finished"
+
+
+def test_retry_recovers_features_after_interrupted_post_commit_refresh(tmp_path, monkeypatch):
+    from datetime import UTC, datetime
+
+    from wingo_ai_research.database import HistoryRepository
+    from wingo_ai_research.feature_store import FeatureStore
+    from wingo_ai_research.integration import HistoryBatch, HistoryReceiver, SourceAuthorization
+    from wingo_ai_research.training_controller import TrainingController
+
+    repo = HistoryRepository(tmp_path / "recover.sqlite3")
+    authorization = SourceAuthorization("test-feed", "Test feed", True, "game-1")
+    batch = HistoryBatch([ROW], datetime(2026, 12, 16, tzinfo=UTC), batch_id="batch-1")
+
+    def interrupted(*args, **kwargs):
+        raise RuntimeError("Derived refresh interrupted")
+
+    with monkeypatch.context() as patched:
+        patched.setattr(TrainingController, "refresh", interrupted)
+        first = HistoryReceiver(repo, authorization).receive(batch)
+    assert first.insertion.inserted == 1 and "Import saved" in first.feature_warning
+    assert repo.integration_status()["last_error"]["kind"] == "analysis"
+
+    recovered = HistoryReceiver(HistoryRepository(repo.path), authorization).receive(batch)
+    assert recovered.replayed and recovered.feature_update.feature_count == 618
+    assert FeatureStore(repo).is_current()
+    assert repo.metrics().import_runs == 1
+
+
+def test_receiver_detects_missing_provenance_before_listening(tmp_path):
+    import sqlite3
+
+    from wingo_ai_research.database import DatabaseError, HistoryRepository
+    from wingo_ai_research.integration import HistoryReceiver, SourceAuthorization
+
+    repo = HistoryRepository(tmp_path / "integrity.sqlite3")
+    repo.initialize()
+    with sqlite3.connect(repo.path) as connection:
+        connection.execute(
+            "INSERT INTO results VALUES ('1', 5, 'green+violet', 'big', "
+            "'2026-12-16T00:00:00+00:00', '2026-12-16T00:00:00+00:00', 'test')"
+        )
+    receiver = HistoryReceiver(repo, SourceAuthorization("test-feed", "Test feed", True))
+    with pytest.raises(DatabaseError, match="integrity check"):
+        receiver.check_connection()
+    assert repo.integration_status()["last_error"]["kind"] == "integrity"
+    assert repo.count_records() == 1
+
+
+def test_demo_page_and_health_are_scoped_to_the_synthetic_loopback_listener():
+    import hashlib
+
+    with pytest.raises(ValueError, match="external page"):
+        CollectionBridge(
+            lambda *_: {},
+            allowed_url=PAGE,
+            demo_html=b"<p>Simulated history</p>",
+            game_id="fixture",
+            source_id="demo",
+        )
+    instance = CollectionBridge(
+        lambda *_: {},
+        allowed_url=None,
+        port=0,
+        demo_html=b"<p>Simulated history</p>",
+        game_id="fixture",
+        source_id="demo",
+    ).start()
+    try:
+        assert instance.allowed_url == instance.address + "/phase5a-demo.html"
+        address = urlsplit(instance.address)
+        with closing(
+            http.client.HTTPConnection(address.hostname, address.port, timeout=5)
+        ) as connection:
+            connection.request("GET", "/phase5a-demo.html")
+            result = connection.getresponse()
+            assert result.status == 200
+            assert result.read() == b"<p>Simulated history</p>"
+            assert "default-src 'none'" in result.getheader("Content-Security-Policy")
+        code, _, health = request(instance, method="GET", path="/health")
+        assert code == 200 and health["demo"]
+        assert health["page_sha256"] == hashlib.sha256(instance.allowed_url.encode()).hexdigest()
+        code, _, probe = request(instance, path="/health", payload={"version": 1})
+        assert code == 200 and probe["batches"] == 0 and probe["protocol_version"] == 1
+        assert (
+            request(
+                instance,
+                path="/health",
+                payload={"version": 1},
+                headers={"Origin": "http://127.0.0.1"},
+            )[0]
+            == 403
+        )
+        assert (
+            request(instance, method="GET", path="/health", headers={"Authorization": ""})[0] == 401
+        )
+    finally:
+        instance.stop()

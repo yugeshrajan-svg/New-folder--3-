@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Synthetic test page: rows without a header row, with separators between the values. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Synthetic rows without a header</title>
+  <style>
+    body { margin: 0; font: 14px sans-serif; }
+    .feed { margin: 12px; width: 520px; }
+    .entry { display: flex; gap: 6px; padding: 3px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+    .is-red { background: #e5484d; } .is-green { background: #30a46c; } .is-purple { background: #8e4ec6; }
+  </style>
+</head>
+<body>
+  <div class="feed">
+    <div class="entry"><span class="v">7001</span><span class="sep">|</span><span class="v">6</span>
+      <span class="sep">|</span><span class="v">Big</span><span class="sep">|</span><span class="v"><span class="dot is-red"></span></span></div>
+    <div class="entry"><span class="v">7002</span><span class="sep">|</span><span class="v">5</span>
+      <span class="sep">|</span><span class="v">Big</span><span class="sep">|</span><span class="v"><span class="dot is-green"></span><span class="dot is-purple"></span></span></div>
+    <div class="entry"><span class="v">7004</span><span class="sep">|</span><span class="v">1</span>
+      <span class="sep">|</span><span class="v">Small</span><span class="sep">|</span><span class="v"><span class="dot is-green"></span></span></div>
+  </div>
+  <script src="../../extraction.js"></script>
+  <script src="harness.js"></script>
+</body>
+</html>

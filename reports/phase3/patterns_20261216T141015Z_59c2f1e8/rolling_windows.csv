@@ -1,0 +1,739 @@
+window,end_period,start_period,records,complete,spans_missing_periods,missing_periods,breaks,source_changes,label,hot_numbers,cold_numbers,number_0,number_1,number_2,number_3,number_4,number_5,number_6,number_7,number_8,number_9,colour_red,colour_green,colour_red_violet,colour_green_violet,size_small,size_big
+5,20261216100050916,20261216100050916,1,False,False,0,0,0,INCOMPLETE · 1 of 5 records · no missing periods,4,0 1 2 3 5 6 7 8 9,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0
+5,20261216100050917,20261216100050916,2,False,False,0,0,0,INCOMPLETE · 2 of 5 records · no missing periods,4 8,0 1 2 3 5 6 7 9,0,0,0,0,1,0,0,0,1,0,2,0,0,0,1,1
+5,20261216100050918,20261216100050916,3,False,False,0,0,0,INCOMPLETE · 3 of 5 records · no missing periods,4 6 8,0 1 2 3 5 7 9,0,0,0,0,1,0,1,0,1,0,3,0,0,0,1,2
+5,20261216100050919,20261216100050916,4,False,False,0,0,0,INCOMPLETE · 4 of 5 records · no missing periods,4 6 7 8,0 1 2 3 5 9,0,0,0,0,1,0,1,1,1,0,3,1,0,0,1,3
+5,20261216100050920,20261216100050916,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,4 5 6 7 8,0 1 2 3 9,0,0,0,0,1,1,1,1,1,0,3,1,0,1,1,4
+5,20261216100050921,20261216100050917,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,3 5 6 7 8,0 1 2 4 9,0,0,0,1,0,1,1,1,1,0,2,2,0,1,1,4
+5,20261216100050922,20261216100050918,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,3 5 6 7 8,0 1 2 4 9,0,0,0,1,0,1,1,1,1,0,2,2,0,1,1,4
+5,20261216100050923,20261216100050919,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 3 5 7 8,1 2 4 6 9,1,0,0,1,0,1,0,1,1,0,1,2,1,1,2,3
+5,20261216100050924,20261216100050920,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,1 2 4 6 7 9,1,0,0,1,0,1,0,0,2,0,2,1,1,1,2,3
+5,20261216100050925,20261216100050921,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,1 2 4 5 6 7 9,1,0,0,1,0,0,0,0,3,0,3,1,1,0,2,3
+5,20261216100050926,20261216100050922,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,1 2 3 5 6 7 9,1,0,0,0,1,0,0,0,3,0,4,0,1,0,2,3
+5,20261216100050927,20261216100050923,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,1 2 3 5 6 7 9,1,0,0,0,1,0,0,0,3,0,4,0,1,0,2,3
+5,20261216100050928,20261216100050924,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,0 1 2 3 5 6 7 9,0,0,0,0,1,0,0,0,4,0,5,0,0,0,1,4
+5,20261216100050929,20261216100050925,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,0 2 3 5 6 7 9,0,1,0,0,1,0,0,0,3,0,4,1,0,0,2,3
+5,20261216100050930,20261216100050926,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,0 2 5 6 7 9,0,1,0,1,1,0,0,0,2,0,3,2,0,0,3,2
+5,20261216100050931,20261216100050927,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,0 2 4 6 7 9,0,1,0,1,0,1,0,0,2,0,2,2,0,1,2,3
+5,20261216100050932,20261216100050928,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,3,0 2 4 6 7 9,0,1,0,2,0,1,0,0,1,0,1,3,0,1,3,2
+5,20261216100050933,20261216100050929,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,3 5,0 2 4 6 7 8 9,0,1,0,2,0,2,0,0,0,0,0,3,0,2,3,2
+5,20261216100050934,20261216100050930,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,3 5,0 1 2 6 7 8 9,0,0,0,2,1,2,0,0,0,0,1,2,0,2,3,2
+5,20261216100050935,20261216100050931,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,4 5,0 1 2 6 7 8 9,0,0,0,1,2,2,0,0,0,0,2,1,0,2,3,2
+5,20261216100050955,20261216100050932,5,True,True,19,1,0,Complete · 5 of 5 records · SPANS 19 MISSING PERIODS in 1 break,4,0 1 2 6 8 9,0,0,0,1,2,1,0,1,0,0,2,2,0,1,3,2
+5,20261216100050956,20261216100050933,5,True,True,19,1,0,Complete · 5 of 5 records · SPANS 19 MISSING PERIODS in 1 break,4,0 1 3 6 8 9,0,0,1,0,2,1,0,1,0,0,3,1,0,1,3,2
+5,20261216100050957,20261216100050934,5,True,True,19,1,0,Complete · 5 of 5 records · SPANS 19 MISSING PERIODS in 1 break,4,0 1 5 6 8 9,0,0,1,1,2,0,0,1,0,0,3,2,0,0,4,1
+5,20261216100050958,20261216100050935,5,True,True,19,1,0,Complete · 5 of 5 records · SPANS 19 MISSING PERIODS in 1 break,0 2 3 4 7,1 5 6 8 9,1,0,1,1,1,0,0,1,0,0,2,2,1,0,4,1
+5,20261216100050959,20261216100050955,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 2 3 7 9,1 4 5 6 8,1,0,1,1,0,0,0,1,0,1,1,3,1,0,3,2
+5,20261216100050960,20261216100050956,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,9,1 4 5 6 7 8,1,0,1,1,0,0,0,0,0,2,1,3,1,0,3,2
+5,20261216100050961,20261216100050957,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,9,1 2 4 6 7 8,1,0,0,1,0,1,0,0,0,2,0,3,1,1,2,3
+5,20261216100050962,20261216100050958,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,9,1 2 4 6 7 8,1,0,0,1,0,1,0,0,0,2,0,3,1,1,2,3
+5,20261216100050963,20261216100050959,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,5 9,0 1 2 4 6 7 8,0,0,0,1,0,2,0,0,0,2,0,3,0,2,1,4
+5,20261216100050964,20261216100050960,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,5,1 2 4 6 7 8,1,0,0,1,0,2,0,0,0,1,0,2,1,2,2,3
+5,20261216100050965,20261216100050961,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,5,1 2 4 6 8 9,1,0,0,1,0,2,0,1,0,0,0,2,1,2,2,3
+5,20261216100050966,20261216100050962,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 3 5 7 8,1 2 4 6 9,1,0,0,1,0,1,0,1,1,0,1,2,1,1,2,3
+5,20261216100050967,20261216100050963,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,1 2 3 4 6 9,1,0,0,0,0,1,0,1,2,0,2,1,1,1,1,4
+5,20261216100050968,20261216100050964,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,2 3 4 5 6 9,1,1,0,0,0,0,0,1,2,0,2,2,1,0,2,3
+5,20261216100050969,20261216100050965,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,0 2 3 4 5 9,0,1,0,0,0,0,1,1,2,0,3,2,0,0,1,4
+5,20261216100050970,20261216100050966,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,0 2 3 4 5 7,0,1,0,0,0,0,1,0,2,1,3,2,0,0,1,4
+5,20261216100050971,20261216100050967,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 2 3 4 5 7,0,1,0,0,0,0,2,0,1,1,3,2,0,0,1,4
+5,20261216100050972,20261216100050968,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 2 3 4 5 7 8,0,1,0,0,0,0,3,0,0,1,3,2,0,0,1,4
+5,20261216100050973,20261216100050969,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 1 2 3 4 5 7 8,0,0,0,0,0,0,3,0,0,2,3,2,0,0,0,5
+5,20261216100050974,20261216100050970,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6 9,0 1 2 3 4 7 8,0,0,0,0,0,1,2,0,0,2,2,2,0,1,0,5
+5,20261216100050975,20261216100050971,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 1 2 3 4 7 8,0,0,0,0,0,1,3,0,0,1,3,1,0,1,0,5
+5,20261216100050976,20261216100050972,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 1 2 3 7 8,0,0,0,0,1,1,2,0,0,1,3,1,0,1,1,4
+5,20261216100050977,20261216100050973,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,4,0 1 2 3 7 8,0,0,0,0,2,1,1,0,0,1,3,1,0,1,2,3
+5,20261216100050978,20261216100050974,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,4 5,0 1 2 3 7 8 9,0,0,0,0,2,2,1,0,0,0,3,0,0,2,2,3
+5,20261216100050979,20261216100050975,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,4,0 2 3 7 8 9,0,1,0,0,2,1,1,0,0,0,3,1,0,1,3,2
+5,20261216100050980,20261216100050976,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,4,0 2 3 6 7 8 9,0,1,0,0,3,1,0,0,0,0,3,1,0,1,4,1
+5,20261216100050981,20261216100050977,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,1 4,0 2 3 6 7 8 9,0,2,0,0,2,1,0,0,0,0,2,2,0,1,4,1
+5,20261216100050982,20261216100050978,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,1,0 2 6 7 8 9,0,2,0,1,1,1,0,0,0,0,1,3,0,1,4,1
+5,20261216100050983,20261216100050979,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,1,0 5 6 7 8 9,0,2,1,1,1,0,0,0,0,0,2,3,0,0,5,0
+5,20261216100050984,20261216100050980,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,1 2 3 4 6,0 5 7 8 9,0,1,1,1,1,0,1,0,0,0,3,2,0,0,4,1
+5,20261216100050994,20261216100050981,5,True,True,9,1,0,Complete · 5 of 5 records · SPANS 9 MISSING PERIODS in 1 break,3,0 4 5 7 8 9,0,1,1,2,0,0,1,0,0,0,2,3,0,0,4,1
+5,20261216100050995,20261216100050982,5,True,True,9,1,0,Complete · 5 of 5 records · SPANS 9 MISSING PERIODS in 1 break,3 6,0 1 4 5 7 8 9,0,0,1,2,0,0,2,0,0,0,3,2,0,0,3,2
+5,20261216100050996,20261216100050983,5,True,True,9,1,0,Complete · 5 of 5 records · SPANS 9 MISSING PERIODS in 1 break,6,0 1 4 5 7 8,0,0,1,1,0,0,2,0,0,1,3,2,0,0,2,3
+5,20261216100050997,20261216100050984,5,True,True,9,1,0,Complete · 5 of 5 records · SPANS 9 MISSING PERIODS in 1 break,6,0 1 2 5 7 8,0,0,0,1,1,0,2,0,0,1,3,2,0,0,2,3
+5,20261216100050998,20261216100050994,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 1 2 5 7 8,0,0,0,1,1,0,2,0,0,1,3,2,0,0,2,3
+5,20261216100050999,20261216100050995,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 1 2 3 5 7,0,0,0,0,1,0,2,0,1,1,4,1,0,0,1,4
+5,20261216100051000,20261216100050996,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,3 4 6 8 9,0 1 2 5 7,0,0,0,1,1,0,1,0,1,1,3,2,0,0,2,3
+5,20261216100051001,20261216100050997,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,1 3 4 6 8,0 2 5 7 9,0,1,0,1,1,0,1,0,1,0,3,2,0,0,3,2
+5,20261216100051002,20261216100050998,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 1 3 6 8,2 4 5 7 9,1,1,0,1,0,0,1,0,1,0,2,2,1,0,3,2
+5,20261216100051003,20261216100050999,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 1 3 6 8,2 4 5 7 9,1,1,0,1,0,0,1,0,1,0,2,2,1,0,3,2
+5,20261216100051004,20261216100051000,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 1 3 5 6,2 4 7 8 9,1,1,0,1,0,1,1,0,0,0,1,2,1,1,3,2
+5,20261216100051005,20261216100051001,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,2 3 4 7 8 9,1,1,0,0,0,1,2,0,0,0,2,1,1,1,2,3
+5,20261216100051006,20261216100051002,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,1 3 4 7 8 9,1,0,1,0,0,1,2,0,0,0,3,0,1,1,2,3
+5,20261216100051007,20261216100051003,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,5 6,0 1 3 4 7 8 9,0,0,1,0,0,2,2,0,0,0,3,0,0,2,1,4
+5,20261216100051008,20261216100051004,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,5,0 1 3 4 7 9,0,0,1,0,0,2,1,0,1,0,3,0,0,2,1,4
+5,20261216100051009,20261216100051005,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,2 5 6 7 8,0 1 3 4 9,0,0,1,0,0,1,1,1,1,0,3,1,0,1,1,4
+5,20261216100051010,20261216100051006,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,5,0 1 3 4 6 9,0,0,1,0,0,2,0,1,1,0,2,1,0,2,1,4
+5,20261216100051011,20261216100051007,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,5,0 1 2 3 4 9,0,0,0,0,0,2,1,1,1,0,2,1,0,2,0,5
+5,20261216100051012,20261216100051008,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,0 1 2 3 4 9,0,0,0,0,0,1,1,1,2,0,3,1,0,1,0,5
+5,20261216100051013,20261216100051009,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,1 5 6 7 8,0 2 3 4 9,0,1,0,0,0,1,1,1,1,0,2,2,0,1,1,4
+5,20261216100051014,20261216100051010,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,1 2 5 6 8,0 3 4 7 9,0,1,1,0,0,1,1,0,1,0,3,1,0,1,2,3
+5,20261216100051015,20261216100051011,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,0 3 4 5 7 9,0,1,1,0,0,0,1,0,2,0,4,1,0,0,2,3
+5,20261216100051016,20261216100051012,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,2 8,0 3 4 5 6 7 9,0,1,2,0,0,0,0,0,2,0,4,1,0,0,3,2
+5,20261216100051020,20261216100051013,5,True,True,3,1,0,Complete · 5 of 5 records · SPANS 3 MISSING PERIODS in 1 break,2,0 3 5 6 7 9,0,1,2,0,1,0,0,0,1,0,4,1,0,0,4,1
+5,20261216100051021,20261216100051014,5,True,True,3,1,0,Complete · 5 of 5 records · SPANS 3 MISSING PERIODS in 1 break,2 8,0 1 3 5 6 7 9,0,0,2,0,1,0,0,0,2,0,5,0,0,0,3,2
+5,20261216100051022,20261216100051015,5,True,True,3,1,0,Complete · 5 of 5 records · SPANS 3 MISSING PERIODS in 1 break,2 8,0 1 3 5 6 7 9,0,0,2,0,1,0,0,0,2,0,5,0,0,0,3,2
+5,20261216100051023,20261216100051016,5,True,True,3,1,0,Complete · 5 of 5 records · SPANS 3 MISSING PERIODS in 1 break,2,0 1 5 6 7 9,0,0,2,1,1,0,0,0,1,0,4,1,0,0,4,1
+5,20261216100051024,20261216100051020,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,0 1 5 6 7 9,0,0,1,1,1,0,0,0,2,0,4,1,0,0,3,2
+5,20261216100051025,20261216100051021,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,1 4 5 6 7 9,1,0,1,1,0,0,0,0,2,0,3,1,1,0,3,2
+5,20261216100051026,20261216100051022,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,2,1 4 5 6 7 9,1,0,2,1,0,0,0,0,1,0,3,1,1,0,4,1
+5,20261216100051027,20261216100051023,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,1 4 5 6 7 9,1,0,1,1,0,0,0,0,2,0,3,1,1,0,3,2
+5,20261216100051028,20261216100051024,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,8,3 4 5 6 7 9,1,1,1,0,0,0,0,0,2,0,3,1,1,0,3,2
+5,20261216100051029,20261216100051025,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,2,3 4 5 6 7 9,1,1,2,0,0,0,0,0,1,0,3,1,1,0,4,1
+5,20261216100051030,20261216100051026,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,2,0 3 4 5 7 9,0,1,2,0,0,0,1,0,1,0,4,1,0,0,3,2
+5,20261216100051035,20261216100051027,5,True,True,4,1,0,Complete · 5 of 5 records · SPANS 4 MISSING PERIODS in 1 break,8,0 3 4 5 7 9,0,1,1,0,0,0,1,0,2,0,4,1,0,0,2,3
+5,20261216100051036,20261216100051028,5,True,True,4,1,0,Complete · 5 of 5 records · SPANS 4 MISSING PERIODS in 1 break,6,0 3 4 5 7 9,0,1,1,0,0,0,2,0,1,0,4,1,0,0,2,3
+5,20261216100051037,20261216100051029,5,True,True,4,1,0,Complete · 5 of 5 records · SPANS 4 MISSING PERIODS in 1 break,6,0 1 3 4 5 7 9,0,0,1,0,0,0,3,0,1,0,5,0,0,0,1,4
+5,20261216100051038,20261216100051030,5,True,True,4,1,0,Complete · 5 of 5 records · SPANS 4 MISSING PERIODS in 1 break,6,0 2 3 4 5 7 9,0,1,0,0,0,0,3,0,1,0,4,1,0,0,1,4
+5,20261216100051039,20261216100051035,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 2 3 4 7 9,0,1,0,0,0,1,2,0,1,0,3,1,0,1,1,4
+5,20261216100051040,20261216100051036,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,2 3 4 7 8 9,1,1,0,0,0,1,2,0,0,0,2,1,1,1,2,3
+5,20261216100051041,20261216100051037,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,2 3 4 7 8 9,1,1,0,0,0,1,2,0,0,0,2,1,1,1,2,3
+5,20261216100051042,20261216100051038,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 1 2 5 6,3 4 7 8 9,1,1,1,0,0,1,1,0,0,0,2,1,1,1,3,2
+5,20261216100051043,20261216100051039,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0,1 3 4 7 8 9,2,0,1,0,0,1,1,0,0,0,2,0,2,1,3,2
+5,20261216100051044,20261216100051040,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0,1 3 4 5 7 8,2,0,1,0,0,0,1,0,0,1,2,1,2,0,3,2
+5,20261216100051045,20261216100051041,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 2 4 6 9,1 3 5 7 8,1,0,1,0,1,0,1,0,0,1,3,1,1,0,3,2
+5,20261216100051046,20261216100051042,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 2 4 6 9,1 3 5 7 8,1,0,1,0,1,0,1,0,0,1,3,1,1,0,3,2
+5,20261216100051047,20261216100051043,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,9,1 2 3 5 7 8,1,0,0,0,1,0,1,0,0,2,2,2,1,0,2,3
+5,20261216100051048,20261216100051044,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,9,0 1 2 5 7 8,0,0,0,1,1,0,1,0,0,2,2,3,0,0,2,3
+5,20261216100051049,20261216100051045,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,9,0 1 2 5 7 8,0,0,0,1,1,0,1,0,0,2,2,3,0,0,2,3
+5,20261216100051050,20261216100051046,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,9,1 2 4 5 7 8,1,0,0,1,0,0,1,0,0,2,1,3,1,0,2,3
+5,20261216100051051,20261216100051047,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,9,2 4 5 6 7 8,1,1,0,1,0,0,0,0,0,2,0,4,1,0,3,2
+5,20261216100051052,20261216100051048,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,3,2 4 5 6 7 8,1,1,0,2,0,0,0,0,0,1,0,4,1,0,4,1
+5,20261216100051053,20261216100051049,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 1 3 8 9,2 4 5 6 7,1,1,0,1,0,0,0,0,1,1,1,3,1,0,3,2
+5,20261216100051054,20261216100051050,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,3,2 4 5 6 7 9,1,1,0,2,0,0,0,0,1,0,1,3,1,0,4,1
+5,20261216100051055,20261216100051051,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,3,2 4 5 6 7 9,1,1,0,2,0,0,0,0,1,0,1,3,1,0,4,1
+5,20261216100051056,20261216100051052,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,3,1 2 4 5 6 7 9,1,0,0,3,0,0,0,0,1,0,1,3,1,0,4,1
+5,20261216100051057,20261216100051053,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 3,1 2 4 5 6 7 9,2,0,0,2,0,0,0,0,1,0,1,2,2,0,4,1
+5,20261216100051058,20261216100051054,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 3,2 4 5 6 7 8 9,2,1,0,2,0,0,0,0,0,0,0,3,2,0,5,0
+5,20261216100051059,20261216100051055,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0,2 4 5 6 8 9,2,1,0,1,0,0,0,1,0,0,0,3,2,0,4,1
+5,20261216100051060,20261216100051056,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 1 3 7 8,2 4 5 6 9,1,1,0,1,0,0,0,1,1,0,1,3,1,0,3,2
+5,20261216100051061,20261216100051057,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 1 7 8 9,2 3 4 5 6,1,1,0,0,0,0,0,1,1,1,1,3,1,0,2,3
+5,20261216100051062,20261216100051058,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,1 6 7 8 9,0 2 3 4 5,0,1,0,0,0,0,1,1,1,1,2,3,0,0,1,4
+5,20261216100051063,20261216100051059,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,2 6 7 8 9,0 1 3 4 5,0,0,1,0,0,0,1,1,1,1,3,2,0,0,1,4
+5,20261216100051064,20261216100051060,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,2 5 6 8 9,0 1 3 4 7,0,0,1,0,0,1,1,0,1,1,3,1,0,1,1,4
+5,20261216100051065,20261216100051061,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 1 3 4 7 8,0,0,1,0,0,1,2,0,0,1,3,1,0,1,1,4
+5,20261216100051066,20261216100051062,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 3 4 7 8 9,0,1,1,0,0,1,2,0,0,0,3,1,0,1,2,3
+5,20261216100051067,20261216100051063,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 3 4 7 8 9,0,1,1,0,0,1,2,0,0,0,3,1,0,1,2,3
+5,20261216100051068,20261216100051064,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 2 3 7 8 9,0,1,0,0,1,1,2,0,0,0,3,1,0,1,2,3
+5,20261216100051069,20261216100051065,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,6,0 2 3 7 8 9,0,1,0,0,1,1,2,0,0,0,3,1,0,1,2,3
+5,20261216100051070,20261216100051066,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,1 4 5 6 7,0 2 3 8 9,0,1,0,0,1,1,1,1,0,0,2,2,0,1,2,3
+5,20261216100051071,20261216100051067,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 4 5 6 7,1 2 3 8 9,1,0,0,0,1,1,1,1,0,0,2,1,1,1,2,3
+5,20261216100051072,20261216100051068,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0 2 4 5 7,1 3 6 8 9,1,0,1,0,1,1,0,1,0,0,2,1,1,1,3,2
+5,20261216100051073,20261216100051069,5,True,False,0,0,0,Complete · 5 of 5 records · no missing periods,0,1 3 4 6 8 9,2,0,1,0,0,1,0,1,0,0,1,1,2,1,3,2
+10,20261216100050916,20261216100050916,1,False,False,0,0,0,INCOMPLETE · 1 of 10 records · no missing periods,4,0 1 2 3 5 6 7 8 9,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0
+10,20261216100050917,20261216100050916,2,False,False,0,0,0,INCOMPLETE · 2 of 10 records · no missing periods,4 8,0 1 2 3 5 6 7 9,0,0,0,0,1,0,0,0,1,0,2,0,0,0,1,1
+10,20261216100050918,20261216100050916,3,False,False,0,0,0,INCOMPLETE · 3 of 10 records · no missing periods,4 6 8,0 1 2 3 5 7 9,0,0,0,0,1,0,1,0,1,0,3,0,0,0,1,2
+10,20261216100050919,20261216100050916,4,False,False,0,0,0,INCOMPLETE · 4 of 10 records · no missing periods,4 6 7 8,0 1 2 3 5 9,0,0,0,0,1,0,1,1,1,0,3,1,0,0,1,3
+10,20261216100050920,20261216100050916,5,False,False,0,0,0,INCOMPLETE · 5 of 10 records · no missing periods,4 5 6 7 8,0 1 2 3 9,0,0,0,0,1,1,1,1,1,0,3,1,0,1,1,4
+10,20261216100050921,20261216100050916,6,False,False,0,0,0,INCOMPLETE · 6 of 10 records · no missing periods,3 4 5 6 7 8,0 1 2 9,0,0,0,1,1,1,1,1,1,0,3,2,0,1,2,4
+10,20261216100050922,20261216100050916,7,False,False,0,0,0,INCOMPLETE · 7 of 10 records · no missing periods,8,0 1 2 9,0,0,0,1,1,1,1,1,2,0,4,2,0,1,2,5
+10,20261216100050923,20261216100050916,8,False,False,0,0,0,INCOMPLETE · 8 of 10 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,2,0,4,2,1,1,3,5
+10,20261216100050924,20261216100050916,9,False,False,0,0,0,INCOMPLETE · 9 of 10 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,3,0,5,2,1,1,3,6
+10,20261216100050925,20261216100050916,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,4,0,6,2,1,1,3,7
+10,20261216100050926,20261216100050917,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,4,0,6,2,1,1,3,7
+10,20261216100050927,20261216100050918,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,4,0,6,2,1,1,3,7
+10,20261216100050928,20261216100050919,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,1 2 6 9,1,0,0,1,1,1,0,1,5,0,6,2,1,1,3,7
+10,20261216100050929,20261216100050920,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,2 6 7 9,1,1,0,1,1,1,0,0,5,0,6,2,1,1,4,6
+10,20261216100050930,20261216100050921,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,2 5 6 7 9,1,1,0,2,1,0,0,0,5,0,6,3,1,0,5,5
+10,20261216100050931,20261216100050922,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,2 6 7 9,1,1,0,1,1,1,0,0,5,0,6,2,1,1,4,6
+10,20261216100050932,20261216100050923,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,2 6 7 9,1,1,0,2,1,1,0,0,4,0,5,3,1,1,5,5
+10,20261216100050933,20261216100050924,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,0 2 6 7 9,0,1,0,2,1,2,0,0,4,0,5,3,0,2,4,6
+10,20261216100050934,20261216100050925,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,0 2 6 7 9,0,1,0,2,2,2,0,0,3,0,5,3,0,2,5,5
+10,20261216100050935,20261216100050926,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,4,0 2 6 7 9,0,1,0,2,3,2,0,0,2,0,5,3,0,2,6,4
+10,20261216100050955,20261216100050927,10,True,True,19,1,0,Complete · 10 of 10 records · SPANS 19 MISSING PERIODS in 1 break,3 4 5 8,0 2 6 9,0,1,0,2,2,2,0,1,2,0,4,4,0,2,5,5
+10,20261216100050956,20261216100050928,10,True,True,19,1,0,Complete · 10 of 10 records · SPANS 19 MISSING PERIODS in 1 break,3 4 5,0 6 9,0,1,1,2,2,2,0,1,1,0,4,4,0,2,6,4
+10,20261216100050957,20261216100050929,10,True,True,19,1,0,Complete · 10 of 10 records · SPANS 19 MISSING PERIODS in 1 break,3,0 6 8 9,0,1,1,3,2,2,0,1,0,0,3,5,0,2,7,3
+10,20261216100050958,20261216100050930,10,True,True,19,1,0,Complete · 10 of 10 records · SPANS 19 MISSING PERIODS in 1 break,3,1 6 8 9,1,0,1,3,2,2,0,1,0,0,3,4,1,2,7,3
+10,20261216100050959,20261216100050931,10,True,True,19,1,0,Complete · 10 of 10 records · SPANS 19 MISSING PERIODS in 1 break,3 4 5,1 6 8,1,0,1,2,2,2,0,1,0,1,3,4,1,2,6,4
+10,20261216100050960,20261216100050932,10,True,True,19,1,0,Complete · 10 of 10 records · SPANS 19 MISSING PERIODS in 1 break,3 4 9,1 6 8,1,0,1,2,2,1,0,1,0,2,3,5,1,1,6,4
+10,20261216100050961,20261216100050933,10,True,True,19,1,0,Complete · 10 of 10 records · SPANS 19 MISSING PERIODS in 1 break,4 5 9,1 6 8,1,0,1,1,2,2,0,1,0,2,3,4,1,2,5,5
+10,20261216100050962,20261216100050934,10,True,True,19,1,0,Complete · 10 of 10 records · SPANS 19 MISSING PERIODS in 1 break,3 4 9,1 6 8,1,0,1,2,2,1,0,1,0,2,3,5,1,1,6,4
+10,20261216100050963,20261216100050935,10,True,True,19,1,0,Complete · 10 of 10 records · SPANS 19 MISSING PERIODS in 1 break,3 5 9,1 6 8,1,0,1,2,1,2,0,1,0,2,2,5,1,2,5,5
+10,20261216100050964,20261216100050955,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0 3 5 9,1 4 6 8,2,0,1,2,0,2,0,1,0,2,1,5,2,2,5,5
+10,20261216100050965,20261216100050956,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0 3 5 9,1 4 6 8,2,0,1,2,0,2,0,1,0,2,1,5,2,2,5,5
+10,20261216100050966,20261216100050957,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0 3 5 9,1 2 4 6,2,0,0,2,0,2,0,1,1,2,1,5,2,2,4,6
+10,20261216100050967,20261216100050958,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0 5 8 9,1 2 4 6,2,0,0,1,0,2,0,1,2,2,2,4,2,2,3,7
+10,20261216100050968,20261216100050959,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,5 8 9,2 4 6,1,1,0,1,0,2,0,1,2,2,2,5,1,2,3,7
+10,20261216100050969,20261216100050960,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,5 8,2 4,1,1,0,1,0,2,1,1,2,1,3,4,1,2,3,7
+10,20261216100050970,20261216100050961,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,5 8,2 4,1,1,0,1,0,2,1,1,2,1,3,4,1,2,3,7
+10,20261216100050971,20261216100050962,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6 8,2 4,1,1,0,1,0,1,2,1,2,1,4,4,1,1,3,7
+10,20261216100050972,20261216100050963,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,2 3 4,1,1,0,0,0,1,3,1,2,1,5,3,1,1,2,8
+10,20261216100050973,20261216100050964,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,2 3 4 5,1,1,0,0,0,0,3,1,2,2,5,4,1,0,2,8
+10,20261216100050974,20261216100050965,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,0 2 3 4,0,1,0,0,0,1,3,1,2,2,5,4,0,1,1,9
+10,20261216100050975,20261216100050966,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,0 2 3 4 7,0,1,0,0,0,1,4,0,2,2,6,3,0,1,1,9
+10,20261216100050976,20261216100050967,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,0 2 3 7,0,1,0,0,1,1,4,0,1,2,6,3,0,1,2,8
+10,20261216100050977,20261216100050968,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,0 2 3 7 8,0,1,0,0,2,1,4,0,0,2,6,3,0,1,3,7
+10,20261216100050978,20261216100050969,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,0 1 2 3 7 8,0,0,0,0,2,2,4,0,0,2,6,2,0,2,2,8
+10,20261216100050979,20261216100050970,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,0 2 3 7 8,0,1,0,0,2,2,3,0,0,2,5,3,0,2,3,7
+10,20261216100050980,20261216100050971,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,4 6,0 2 3 7 8,0,1,0,0,3,2,3,0,0,1,6,2,0,2,4,6
+10,20261216100050981,20261216100050972,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,4,0 2 3 7 8,0,2,0,0,3,2,2,0,0,1,5,3,0,2,5,5
+10,20261216100050982,20261216100050973,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,4,0 2 7 8,0,2,0,1,3,2,1,0,0,1,4,4,0,2,6,4
+10,20261216100050983,20261216100050974,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,4,0 7 8 9,0,2,1,1,3,2,1,0,0,0,5,3,0,2,7,3
+10,20261216100050984,20261216100050975,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,4,0 7 8 9,0,2,1,1,3,1,2,0,0,0,6,3,0,1,7,3
+10,20261216100050994,20261216100050976,10,True,True,9,1,0,Complete · 10 of 10 records · SPANS 9 MISSING PERIODS in 1 break,4,0 7 8 9,0,2,1,2,3,1,1,0,0,0,5,4,0,1,8,2
+10,20261216100050995,20261216100050977,10,True,True,9,1,0,Complete · 10 of 10 records · SPANS 9 MISSING PERIODS in 1 break,1 3 4 6,0 7 8 9,0,2,1,2,2,1,2,0,0,0,5,4,0,1,7,3
+10,20261216100050996,20261216100050978,10,True,True,9,1,0,Complete · 10 of 10 records · SPANS 9 MISSING PERIODS in 1 break,1 3 6,0 7 8,0,2,1,2,1,1,2,0,0,1,4,5,0,1,6,4
+10,20261216100050997,20261216100050979,10,True,True,9,1,0,Complete · 10 of 10 records · SPANS 9 MISSING PERIODS in 1 break,1 3 4 6,0 5 7 8,0,2,1,2,2,0,2,0,0,1,5,5,0,0,7,3
+10,20261216100050998,20261216100050980,10,True,True,9,1,0,Complete · 10 of 10 records · SPANS 9 MISSING PERIODS in 1 break,6,0 5 7 8,0,1,1,2,2,0,3,0,0,1,6,4,0,0,6,4
+10,20261216100050999,20261216100050981,10,True,True,9,1,0,Complete · 10 of 10 records · SPANS 9 MISSING PERIODS in 1 break,6,0 5 7,0,1,1,2,1,0,3,0,1,1,6,4,0,0,5,5
+10,20261216100051000,20261216100050982,10,True,True,9,1,0,Complete · 10 of 10 records · SPANS 9 MISSING PERIODS in 1 break,3 6,0 1 5 7,0,0,1,3,1,0,3,0,1,1,6,4,0,0,5,5
+10,20261216100051001,20261216100050983,10,True,True,9,1,0,Complete · 10 of 10 records · SPANS 9 MISSING PERIODS in 1 break,6,0 5 7,0,1,1,2,1,0,3,0,1,1,6,4,0,0,5,5
+10,20261216100051002,20261216100050984,10,True,True,9,1,0,Complete · 10 of 10 records · SPANS 9 MISSING PERIODS in 1 break,6,2 5 7,1,1,0,2,1,0,3,0,1,1,5,4,1,0,5,5
+10,20261216100051003,20261216100050994,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,2 5 7,1,1,0,2,1,0,3,0,1,1,5,4,1,0,5,5
+10,20261216100051004,20261216100050995,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,2 7,1,1,0,1,1,1,3,0,1,1,5,3,1,1,4,6
+10,20261216100051005,20261216100050996,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,2 7,1,1,0,1,1,1,3,0,1,1,5,3,1,1,4,6
+10,20261216100051006,20261216100050997,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,7 9,1,1,1,1,1,1,3,0,1,0,6,2,1,1,5,5
+10,20261216100051007,20261216100050998,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,4 7 9,1,1,1,1,0,2,3,0,1,0,5,2,1,2,4,6
+10,20261216100051008,20261216100050999,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,5 6 8,4 7 9,1,1,1,1,0,2,2,0,2,0,5,2,1,2,4,6
+10,20261216100051009,20261216100051000,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,5 6,4 9,1,1,1,1,0,2,2,1,1,0,4,3,1,2,4,6
+10,20261216100051010,20261216100051001,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,5,3 4 9,1,1,1,0,0,3,2,1,1,0,4,2,1,3,3,7
+10,20261216100051011,20261216100051002,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,5 6,1 3 4 9,1,0,1,0,0,3,3,1,1,0,5,1,1,3,2,8
+10,20261216100051012,20261216100051003,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,5 6,0 1 3 4 9,0,0,1,0,0,3,3,1,2,0,6,1,0,3,1,9
+10,20261216100051013,20261216100051004,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,5,0 3 4 9,0,1,1,0,0,3,2,1,2,0,5,2,0,3,2,8
+10,20261216100051014,20261216100051005,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,2 5 6 8,0 3 4 9,0,1,2,0,0,2,2,1,2,0,6,2,0,2,3,7
+10,20261216100051015,20261216100051006,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,0 3 4 9,0,1,2,0,0,2,1,1,3,0,6,2,0,2,3,7
+10,20261216100051016,20261216100051007,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,8,0 3 4 9,0,1,2,0,0,2,1,1,3,0,6,2,0,2,3,7
+10,20261216100051020,20261216100051008,10,True,True,3,1,0,Complete · 10 of 10 records · SPANS 3 MISSING PERIODS in 1 break,8,0 3 9,0,1,2,0,1,1,1,1,3,0,7,2,0,1,4,6
+10,20261216100051021,20261216100051009,10,True,True,3,1,0,Complete · 10 of 10 records · SPANS 3 MISSING PERIODS in 1 break,8,0 3 9,0,1,2,0,1,1,1,1,3,0,7,2,0,1,4,6
+10,20261216100051022,20261216100051010,10,True,True,3,1,0,Complete · 10 of 10 records · SPANS 3 MISSING PERIODS in 1 break,2 8,0 3 7 9,0,1,3,0,1,1,1,0,3,0,8,1,0,1,5,5
+10,20261216100051023,20261216100051011,10,True,True,3,1,0,Complete · 10 of 10 records · SPANS 3 MISSING PERIODS in 1 break,2 8,0 5 7 9,0,1,3,1,1,0,1,0,3,0,8,2,0,0,6,4
+10,20261216100051024,20261216100051012,10,True,True,3,1,0,Complete · 10 of 10 records · SPANS 3 MISSING PERIODS in 1 break,8,0 5 6 7 9,0,1,3,1,1,0,0,0,4,0,8,2,0,0,6,4
+10,20261216100051025,20261216100051013,10,True,True,3,1,0,Complete · 10 of 10 records · SPANS 3 MISSING PERIODS in 1 break,2 8,5 6 7 9,1,1,3,1,1,0,0,0,3,0,7,2,1,0,7,3
+10,20261216100051026,20261216100051014,10,True,True,3,1,0,Complete · 10 of 10 records · SPANS 3 MISSING PERIODS in 1 break,2,1 5 6 7 9,1,0,4,1,1,0,0,0,3,0,8,1,1,0,7,3
+10,20261216100051027,20261216100051015,10,True,True,3,1,0,Complete · 10 of 10 records · SPANS 3 MISSING PERIODS in 1 break,8,1 5 6 7 9,1,0,3,1,1,0,0,0,4,0,8,1,1,0,6,4
+10,20261216100051028,20261216100051016,10,True,True,3,1,0,Complete · 10 of 10 records · SPANS 3 MISSING PERIODS in 1 break,2 8,5 6 7 9,1,1,3,1,1,0,0,0,3,0,7,2,1,0,7,3
+10,20261216100051029,20261216100051020,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,2 8,5 6 7 9,1,1,3,1,1,0,0,0,3,0,7,2,1,0,7,3
+10,20261216100051030,20261216100051021,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,2 8,4 5 7 9,1,1,3,1,0,0,1,0,3,0,7,2,1,0,6,4
+10,20261216100051035,20261216100051022,10,True,True,4,1,0,Complete · 10 of 10 records · SPANS 4 MISSING PERIODS in 1 break,2 8,4 5 7 9,1,1,3,1,0,0,1,0,3,0,7,2,1,0,6,4
+10,20261216100051036,20261216100051023,10,True,True,4,1,0,Complete · 10 of 10 records · SPANS 4 MISSING PERIODS in 1 break,8,4 5 7 9,1,1,2,1,0,0,2,0,3,0,7,2,1,0,5,5
+10,20261216100051037,20261216100051024,10,True,True,4,1,0,Complete · 10 of 10 records · SPANS 4 MISSING PERIODS in 1 break,6 8,3 4 5 7 9,1,1,2,0,0,0,3,0,3,0,8,1,1,0,4,6
+10,20261216100051038,20261216100051025,10,True,True,4,1,0,Complete · 10 of 10 records · SPANS 4 MISSING PERIODS in 1 break,6,3 4 5 7 9,1,2,2,0,0,0,3,0,2,0,7,2,1,0,5,5
+10,20261216100051039,20261216100051026,10,True,True,4,1,0,Complete · 10 of 10 records · SPANS 4 MISSING PERIODS in 1 break,6,0 3 4 7 9,0,2,2,0,0,1,3,0,2,0,7,2,0,1,4,6
+10,20261216100051040,20261216100051027,10,True,True,4,1,0,Complete · 10 of 10 records · SPANS 4 MISSING PERIODS in 1 break,6,3 4 7 9,1,2,1,0,0,1,3,0,2,0,6,2,1,1,4,6
+10,20261216100051041,20261216100051028,10,True,True,4,1,0,Complete · 10 of 10 records · SPANS 4 MISSING PERIODS in 1 break,6,3 4 7 9,1,2,1,0,0,1,4,0,1,0,6,2,1,1,4,6
+10,20261216100051042,20261216100051029,10,True,True,4,1,0,Complete · 10 of 10 records · SPANS 4 MISSING PERIODS in 1 break,6,3 4 7 9,1,1,2,0,0,1,4,0,1,0,7,1,1,1,4,6
+10,20261216100051043,20261216100051030,10,True,True,4,1,0,Complete · 10 of 10 records · SPANS 4 MISSING PERIODS in 1 break,6,3 4 7 9,2,1,1,0,0,1,4,0,1,0,6,1,2,1,4,6
+10,20261216100051044,20261216100051035,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,3 4 7,2,1,1,0,0,1,3,0,1,1,5,2,2,1,4,6
+10,20261216100051045,20261216100051036,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,3 7 8,2,1,1,0,1,1,3,0,0,1,5,2,2,1,5,5
+10,20261216100051046,20261216100051037,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,3 7 8,2,1,1,0,1,1,3,0,0,1,5,2,2,1,5,5
+10,20261216100051047,20261216100051038,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0 6 9,3 7 8,2,1,1,0,1,1,2,0,0,2,4,3,2,1,5,5
+10,20261216100051048,20261216100051039,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0 6 9,1 7 8,2,0,1,1,1,1,2,0,0,2,4,3,2,1,5,5
+10,20261216100051049,20261216100051040,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,9,1 5 7 8,2,0,1,1,1,0,2,0,0,3,4,4,2,0,5,5
+10,20261216100051050,20261216100051041,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,9,1 5 7 8,2,0,1,1,1,0,2,0,0,3,4,4,2,0,5,5
+10,20261216100051051,20261216100051042,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,9,5 7 8,2,1,1,1,1,0,1,0,0,3,3,5,2,0,6,4
+10,20261216100051052,20261216100051043,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,9,2 5 7 8,2,1,0,2,1,0,1,0,0,3,2,6,2,0,6,4
+10,20261216100051053,20261216100051044,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,9,2 5 7,1,1,0,2,1,0,1,0,1,3,3,6,1,0,5,5
+10,20261216100051054,20261216100051045,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,3,2 5 7,1,1,0,3,1,0,1,0,1,2,3,6,1,0,6,4
+10,20261216100051055,20261216100051046,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,3,2 4 5 7,2,1,0,3,0,0,1,0,1,2,2,6,2,0,6,4
+10,20261216100051056,20261216100051047,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,3,2 4 5 6 7,2,1,0,4,0,0,0,0,1,2,1,7,2,0,7,3
+10,20261216100051057,20261216100051048,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,3,2 4 5 6 7,3,1,0,4,0,0,0,0,1,1,1,6,3,0,8,2
+10,20261216100051058,20261216100051049,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0 3,2 4 5 6 7,3,2,0,3,0,0,0,0,1,1,1,6,3,0,8,2
+10,20261216100051059,20261216100051050,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0 3,2 4 5 6 9,3,2,0,3,0,0,0,1,1,0,1,6,3,0,8,2
+10,20261216100051060,20261216100051051,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,3,2 4 5 6 9,2,2,0,3,0,0,0,1,2,0,2,6,2,0,7,3
+10,20261216100051061,20261216100051052,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,3,2 4 5 6,2,1,0,3,0,0,0,1,2,1,2,6,2,0,6,4
+10,20261216100051062,20261216100051053,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0 3 8,2 4 5,2,1,0,2,0,0,1,1,2,1,3,5,2,0,5,5
+10,20261216100051063,20261216100051054,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0 3,4 5,2,1,1,2,0,0,1,1,1,1,3,5,2,0,6,4
+10,20261216100051064,20261216100051055,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0,4,2,1,1,1,0,1,1,1,1,1,3,4,2,1,5,5
+10,20261216100051065,20261216100051056,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,4,1,1,1,1,0,1,2,1,1,1,4,4,1,1,4,6
+10,20261216100051066,20261216100051057,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,1 6,3 4,1,2,1,0,0,1,2,1,1,1,4,4,1,1,4,6
+10,20261216100051067,20261216100051058,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,0 3 4,0,2,1,0,0,1,3,1,1,1,5,4,0,1,3,7
+10,20261216100051068,20261216100051059,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,0 3,0,1,1,0,1,1,3,1,1,1,6,3,0,1,3,7
+10,20261216100051069,20261216100051060,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,0 3 7,0,1,1,0,1,2,3,0,1,1,6,2,0,2,3,7
+10,20261216100051070,20261216100051061,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,0 3 8,0,1,1,0,1,2,3,1,0,1,5,3,0,2,3,7
+10,20261216100051071,20261216100051062,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,6,3 8 9,1,1,1,0,1,2,3,1,0,0,5,2,1,2,4,6
+10,20261216100051072,20261216100051063,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,2 5 6,3 8 9,1,1,2,0,1,2,2,1,0,0,5,2,1,2,5,5
+10,20261216100051073,20261216100051064,10,True,False,0,0,0,Complete · 10 of 10 records · no missing periods,0 5 6,3 8 9,2,1,1,0,1,2,2,1,0,0,4,2,2,2,5,5
+20,20261216100050916,20261216100050916,1,False,False,0,0,0,INCOMPLETE · 1 of 20 records · no missing periods,4,0 1 2 3 5 6 7 8 9,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0
+20,20261216100050917,20261216100050916,2,False,False,0,0,0,INCOMPLETE · 2 of 20 records · no missing periods,4 8,0 1 2 3 5 6 7 9,0,0,0,0,1,0,0,0,1,0,2,0,0,0,1,1
+20,20261216100050918,20261216100050916,3,False,False,0,0,0,INCOMPLETE · 3 of 20 records · no missing periods,4 6 8,0 1 2 3 5 7 9,0,0,0,0,1,0,1,0,1,0,3,0,0,0,1,2
+20,20261216100050919,20261216100050916,4,False,False,0,0,0,INCOMPLETE · 4 of 20 records · no missing periods,4 6 7 8,0 1 2 3 5 9,0,0,0,0,1,0,1,1,1,0,3,1,0,0,1,3
+20,20261216100050920,20261216100050916,5,False,False,0,0,0,INCOMPLETE · 5 of 20 records · no missing periods,4 5 6 7 8,0 1 2 3 9,0,0,0,0,1,1,1,1,1,0,3,1,0,1,1,4
+20,20261216100050921,20261216100050916,6,False,False,0,0,0,INCOMPLETE · 6 of 20 records · no missing periods,3 4 5 6 7 8,0 1 2 9,0,0,0,1,1,1,1,1,1,0,3,2,0,1,2,4
+20,20261216100050922,20261216100050916,7,False,False,0,0,0,INCOMPLETE · 7 of 20 records · no missing periods,8,0 1 2 9,0,0,0,1,1,1,1,1,2,0,4,2,0,1,2,5
+20,20261216100050923,20261216100050916,8,False,False,0,0,0,INCOMPLETE · 8 of 20 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,2,0,4,2,1,1,3,5
+20,20261216100050924,20261216100050916,9,False,False,0,0,0,INCOMPLETE · 9 of 20 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,3,0,5,2,1,1,3,6
+20,20261216100050925,20261216100050916,10,False,False,0,0,0,INCOMPLETE · 10 of 20 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,4,0,6,2,1,1,3,7
+20,20261216100050926,20261216100050916,11,False,False,0,0,0,INCOMPLETE · 11 of 20 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,4,0,7,2,1,1,4,7
+20,20261216100050927,20261216100050916,12,False,False,0,0,0,INCOMPLETE · 12 of 20 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,5,0,8,2,1,1,4,8
+20,20261216100050928,20261216100050916,13,False,False,0,0,0,INCOMPLETE · 13 of 20 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,6,0,9,2,1,1,4,9
+20,20261216100050929,20261216100050916,14,False,False,0,0,0,INCOMPLETE · 14 of 20 records · no missing periods,8,2 9,1,1,0,1,2,1,1,1,6,0,9,3,1,1,5,9
+20,20261216100050930,20261216100050916,15,False,False,0,0,0,INCOMPLETE · 15 of 20 records · no missing periods,8,2 9,1,1,0,2,2,1,1,1,6,0,9,4,1,1,6,9
+20,20261216100050931,20261216100050916,16,False,False,0,0,0,INCOMPLETE · 16 of 20 records · no missing periods,8,2 9,1,1,0,2,2,2,1,1,6,0,9,4,1,2,6,10
+20,20261216100050932,20261216100050916,17,False,False,0,0,0,INCOMPLETE · 17 of 20 records · no missing periods,8,2 9,1,1,0,3,2,2,1,1,6,0,9,5,1,2,7,10
+20,20261216100050933,20261216100050916,18,False,False,0,0,0,INCOMPLETE · 18 of 20 records · no missing periods,8,2 9,1,1,0,3,2,3,1,1,6,0,9,5,1,3,7,11
+20,20261216100050934,20261216100050916,19,False,False,0,0,0,INCOMPLETE · 19 of 20 records · no missing periods,8,2 9,1,1,0,3,3,3,1,1,6,0,10,5,1,3,8,11
+20,20261216100050935,20261216100050916,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,8,2 9,1,1,0,3,4,3,1,1,6,0,11,5,1,3,9,11
+20,20261216100050955,20261216100050917,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,8,2 9,1,1,0,3,3,3,1,2,6,0,10,6,1,3,8,12
+20,20261216100050956,20261216100050918,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,8,9,1,1,1,3,3,3,1,2,5,0,10,6,1,3,9,11
+20,20261216100050957,20261216100050919,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,8,6 9,1,1,1,4,3,3,0,2,5,0,9,7,1,3,10,10
+20,20261216100050958,20261216100050920,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,8,6 9,2,1,1,4,3,3,0,1,5,0,9,6,2,3,11,9
+20,20261216100050959,20261216100050921,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,8,6,2,1,1,4,3,2,0,1,5,1,9,7,2,2,11,9
+20,20261216100050960,20261216100050922,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,8,6,2,1,1,3,3,2,0,1,5,2,9,7,2,2,10,10
+20,20261216100050961,20261216100050923,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,8,6,2,1,1,3,3,3,0,1,4,2,8,7,2,3,10,10
+20,20261216100050962,20261216100050924,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,3 8,6,1,1,1,4,3,3,0,1,4,2,8,8,1,3,10,10
+20,20261216100050963,20261216100050925,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,3 5,6,1,1,1,4,3,4,0,1,3,2,7,8,1,4,10,10
+20,20261216100050964,20261216100050926,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,3 5,6,2,1,1,4,3,4,0,1,2,2,6,8,2,4,11,9
+20,20261216100050965,20261216100050927,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,3 5,6,2,1,1,4,2,4,0,2,2,2,5,9,2,4,10,10
+20,20261216100050966,20261216100050928,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,3 5,6,2,1,1,4,2,4,0,2,2,2,5,9,2,4,10,10
+20,20261216100050967,20261216100050929,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,3 5,6,2,1,1,4,2,4,0,2,2,2,5,9,2,4,10,10
+20,20261216100050968,20261216100050930,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,3 5,6,2,1,1,4,2,4,0,2,2,2,5,9,2,4,10,10
+20,20261216100050969,20261216100050931,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,5,1 2 6,2,1,1,3,2,4,1,2,2,2,6,8,2,4,9,11
+20,20261216100050970,20261216100050932,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,3 5 9,1 2 6,2,1,1,3,2,3,1,2,2,3,6,9,2,3,9,11
+20,20261216100050971,20261216100050933,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,5 9,1 2,2,1,1,2,2,3,2,2,2,3,7,8,2,3,8,12
+20,20261216100050972,20261216100050934,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,6 9,1 2,2,1,1,2,2,2,3,2,2,3,8,8,2,2,8,12
+20,20261216100050973,20261216100050935,20,True,True,19,1,0,Complete · 20 of 20 records · SPANS 19 MISSING PERIODS in 1 break,9,1 2 4,2,1,1,2,1,2,3,2,2,4,7,9,2,2,7,13
+20,20261216100050974,20261216100050955,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,9,4,2,1,1,2,0,3,3,2,2,4,6,9,2,3,6,14
+20,20261216100050975,20261216100050956,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6 9,4,2,1,1,2,0,3,4,1,2,4,7,8,2,3,6,14
+20,20261216100050976,20261216100050957,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6 9,2,2,1,0,2,1,3,4,1,2,4,7,8,2,3,6,14
+20,20261216100050977,20261216100050958,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6 9,2,2,1,0,1,2,3,4,1,2,4,8,7,2,3,6,14
+20,20261216100050978,20261216100050959,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,5 6 9,2,1,1,0,1,2,4,4,1,2,4,8,7,1,4,5,15
+20,20261216100050979,20261216100050960,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,5 6,2,1,2,0,1,2,4,4,1,2,3,8,7,1,4,6,14
+20,20261216100050980,20261216100050961,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,5 6,2,1,2,0,1,3,4,4,1,2,2,9,6,1,4,7,13
+20,20261216100050981,20261216100050962,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6,2,1,3,0,1,3,3,4,1,2,2,9,7,1,3,8,12
+20,20261216100050982,20261216100050963,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6,2,1,3,0,1,3,3,4,1,2,2,9,7,1,3,8,12
+20,20261216100050983,20261216100050964,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6,0 2 3 7,1,3,1,1,3,2,4,1,2,2,10,7,1,2,9,11
+20,20261216100050984,20261216100050965,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6,0,0,3,1,1,3,2,5,1,2,2,11,7,0,2,8,12
+20,20261216100050994,20261216100050966,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,0 7,0,3,1,2,3,2,5,0,2,2,11,7,0,2,9,11
+20,20261216100050995,20261216100050967,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,0 7,0,3,1,2,3,2,6,0,1,2,11,7,0,2,9,11
+20,20261216100050996,20261216100050968,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,0 7 8,0,3,1,2,3,2,6,0,0,3,10,8,0,2,9,11
+20,20261216100050997,20261216100050969,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,0 7 8,0,2,1,2,4,2,6,0,0,3,11,7,0,2,9,11
+20,20261216100050998,20261216100050970,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,0 7 8,0,2,1,2,4,2,6,0,0,3,11,7,0,2,9,11
+20,20261216100050999,20261216100050971,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,0 7,0,2,1,2,4,2,6,0,1,2,12,6,0,2,9,11
+20,20261216100051000,20261216100050972,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,0 7,0,2,1,3,4,2,5,0,1,2,11,7,0,2,10,10
+20,20261216100051001,20261216100050973,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,4 6,0 7,0,3,1,3,4,2,4,0,1,2,10,8,0,2,11,9
+20,20261216100051002,20261216100050974,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,4 6,7,1,3,1,3,4,2,4,0,1,1,10,7,1,2,12,8
+20,20261216100051003,20261216100050975,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,7,1,3,1,3,4,1,5,0,1,1,11,7,1,1,12,8
+20,20261216100051004,20261216100050976,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,4 6,7,1,3,1,3,4,2,4,0,1,1,10,7,1,2,12,8
+20,20261216100051005,20261216100050977,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,7,1,3,1,3,3,2,5,0,1,1,10,7,1,2,11,9
+20,20261216100051006,20261216100050978,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,7,1,3,2,3,2,2,5,0,1,1,10,7,1,2,11,9
+20,20261216100051007,20261216100050979,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,7,1,3,2,3,2,2,5,0,1,1,10,7,1,2,11,9
+20,20261216100051008,20261216100050980,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,7,1,2,2,3,2,2,5,0,2,1,11,6,1,2,10,10
+20,20261216100051009,20261216100050981,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,0 4 7 9,1,2,2,3,1,2,5,1,2,1,10,7,1,2,9,11
+20,20261216100051010,20261216100050982,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,0 1 4 7 9,1,1,2,3,1,3,5,1,2,1,10,6,1,3,8,12
+20,20261216100051011,20261216100050983,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,0 1 4 7 9,1,1,2,2,1,3,6,1,2,1,11,5,1,3,7,13
+20,20261216100051012,20261216100050984,20,True,True,9,1,0,Complete · 20 of 20 records · SPANS 9 MISSING PERIODS in 1 break,6,0 1 2 4 7 9,1,1,1,2,1,3,6,1,3,1,11,5,1,3,6,14
+20,20261216100051013,20261216100050994,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6,0 2 4 7 9,1,2,1,2,1,3,5,1,3,1,10,6,1,3,7,13
+20,20261216100051014,20261216100050995,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6,0 3 4 7 9,1,2,2,1,1,3,5,1,3,1,11,5,1,3,7,13
+20,20261216100051015,20261216100050996,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6 8,0 3 4 7 9,1,2,2,1,1,3,4,1,4,1,11,5,1,3,7,13
+20,20261216100051016,20261216100050997,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6 8,9,1,2,3,1,1,3,4,1,4,0,12,4,1,3,8,12
+20,20261216100051020,20261216100050998,20,True,True,3,1,0,Complete · 20 of 20 records · SPANS 3 MISSING PERIODS in 1 break,6 8,9,1,2,3,1,1,3,4,1,4,0,12,4,1,3,8,12
+20,20261216100051021,20261216100050999,20,True,True,3,1,0,Complete · 20 of 20 records · SPANS 3 MISSING PERIODS in 1 break,8,9,1,2,3,1,1,3,3,1,5,0,12,4,1,3,8,12
+20,20261216100051022,20261216100051000,20,True,True,3,1,0,Complete · 20 of 20 records · SPANS 3 MISSING PERIODS in 1 break,2 8,9,1,2,4,1,1,3,3,1,4,0,12,4,1,3,9,11
+20,20261216100051023,20261216100051001,20,True,True,3,1,0,Complete · 20 of 20 records · SPANS 3 MISSING PERIODS in 1 break,2 8,9,1,2,4,1,1,3,3,1,4,0,12,4,1,3,9,11
+20,20261216100051024,20261216100051002,20,True,True,3,1,0,Complete · 20 of 20 records · SPANS 3 MISSING PERIODS in 1 break,8,9,1,1,4,1,1,3,3,1,5,0,13,3,1,3,8,12
+20,20261216100051025,20261216100051003,20,True,True,3,1,0,Complete · 20 of 20 records · SPANS 3 MISSING PERIODS in 1 break,8,9,1,1,4,1,1,3,3,1,5,0,13,3,1,3,8,12
+20,20261216100051026,20261216100051004,20,True,True,3,1,0,Complete · 20 of 20 records · SPANS 3 MISSING PERIODS in 1 break,2 8,9,1,1,5,1,1,3,2,1,5,0,13,3,1,3,9,11
+20,20261216100051027,20261216100051005,20,True,True,3,1,0,Complete · 20 of 20 records · SPANS 3 MISSING PERIODS in 1 break,8,9,1,1,5,1,1,2,2,1,6,0,14,3,1,2,9,11
+20,20261216100051028,20261216100051006,20,True,True,3,1,0,Complete · 20 of 20 records · SPANS 3 MISSING PERIODS in 1 break,8,9,1,2,5,1,1,2,1,1,6,0,13,4,1,2,10,10
+20,20261216100051029,20261216100051007,20,True,True,3,1,0,Complete · 20 of 20 records · SPANS 3 MISSING PERIODS in 1 break,8,9,1,2,5,1,1,2,1,1,6,0,13,4,1,2,10,10
+20,20261216100051030,20261216100051008,20,True,True,3,1,0,Complete · 20 of 20 records · SPANS 3 MISSING PERIODS in 1 break,8,9,1,2,5,1,1,1,2,1,6,0,14,4,1,1,10,10
+20,20261216100051035,20261216100051009,20,True,True,7,2,0,Complete · 20 of 20 records · SPANS 7 MISSING PERIODS in 2 breaks,8,9,1,2,5,1,1,1,2,1,6,0,14,4,1,1,10,10
+20,20261216100051036,20261216100051010,20,True,True,7,2,0,Complete · 20 of 20 records · SPANS 7 MISSING PERIODS in 2 breaks,8,7 9,1,2,5,1,1,1,3,0,6,0,15,3,1,1,10,10
+20,20261216100051037,20261216100051011,20,True,True,7,2,0,Complete · 20 of 20 records · SPANS 7 MISSING PERIODS in 2 breaks,8,5 7 9,1,2,5,1,1,0,4,0,6,0,16,3,1,0,10,10
+20,20261216100051038,20261216100051012,20,True,True,7,2,0,Complete · 20 of 20 records · SPANS 7 MISSING PERIODS in 2 breaks,8,5 7 9,1,3,5,1,1,0,3,0,6,0,15,4,1,0,11,9
+20,20261216100051039,20261216100051013,20,True,True,7,2,0,Complete · 20 of 20 records · SPANS 7 MISSING PERIODS in 2 breaks,2 8,7 9,1,3,5,1,1,1,3,0,5,0,14,4,1,1,11,9
+20,20261216100051040,20261216100051014,20,True,True,7,2,0,Complete · 20 of 20 records · SPANS 7 MISSING PERIODS in 2 breaks,2 8,7 9,2,2,5,1,1,1,3,0,5,0,14,3,2,1,11,9
+20,20261216100051041,20261216100051015,20,True,True,7,2,0,Complete · 20 of 20 records · SPANS 7 MISSING PERIODS in 2 breaks,8,7 9,2,2,4,1,1,1,4,0,5,0,14,3,2,1,10,10
+20,20261216100051042,20261216100051016,20,True,True,7,2,0,Complete · 20 of 20 records · SPANS 7 MISSING PERIODS in 2 breaks,2,7 9,2,2,5,1,1,1,4,0,4,0,14,3,2,1,11,9
+20,20261216100051043,20261216100051020,20,True,True,4,1,0,Complete · 20 of 20 records · SPANS 4 MISSING PERIODS in 1 break,2 6 8,7 9,3,2,4,1,1,1,4,0,4,0,13,3,3,1,11,9
+20,20261216100051044,20261216100051021,20,True,True,4,1,0,Complete · 20 of 20 records · SPANS 4 MISSING PERIODS in 1 break,2 6 8,4 7,3,2,4,1,0,1,4,0,4,1,12,4,3,1,10,10
+20,20261216100051045,20261216100051022,20,True,True,4,1,0,Complete · 20 of 20 records · SPANS 4 MISSING PERIODS in 1 break,2 6,7,3,2,4,1,1,1,4,0,3,1,12,4,3,1,11,9
+20,20261216100051046,20261216100051023,20,True,True,4,1,0,Complete · 20 of 20 records · SPANS 4 MISSING PERIODS in 1 break,6,7,3,2,3,1,1,1,5,0,3,1,12,4,3,1,10,10
+20,20261216100051047,20261216100051024,20,True,True,4,1,0,Complete · 20 of 20 records · SPANS 4 MISSING PERIODS in 1 break,6,3 7,3,2,3,0,1,1,5,0,3,2,12,4,3,1,9,11
+20,20261216100051048,20261216100051025,20,True,True,4,1,0,Complete · 20 of 20 records · SPANS 4 MISSING PERIODS in 1 break,6,7,3,2,3,1,1,1,5,0,2,2,11,5,3,1,10,10
+20,20261216100051049,20261216100051026,20,True,True,4,1,0,Complete · 20 of 20 records · SPANS 4 MISSING PERIODS in 1 break,6,7,2,2,3,1,1,1,5,0,2,3,11,6,2,1,9,11
+20,20261216100051050,20261216100051027,20,True,True,4,1,0,Complete · 20 of 20 records · SPANS 4 MISSING PERIODS in 1 break,6,7,3,2,2,1,1,1,5,0,2,3,10,6,3,1,9,11
+20,20261216100051051,20261216100051028,20,True,True,4,1,0,Complete · 20 of 20 records · SPANS 4 MISSING PERIODS in 1 break,6,7,3,3,2,1,1,1,5,0,1,3,9,7,3,1,10,10
+20,20261216100051052,20261216100051029,20,True,True,4,1,0,Complete · 20 of 20 records · SPANS 4 MISSING PERIODS in 1 break,6,7,3,2,2,2,1,1,5,0,1,3,9,7,3,1,10,10
+20,20261216100051053,20261216100051030,20,True,True,4,1,0,Complete · 20 of 20 records · SPANS 4 MISSING PERIODS in 1 break,6,7,3,2,1,2,1,1,5,0,2,3,9,7,3,1,9,11
+20,20261216100051054,20261216100051035,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,6,7,3,2,1,3,1,1,4,0,2,3,8,8,3,1,10,10
+20,20261216100051055,20261216100051036,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0 6,7,4,2,1,3,1,1,4,0,1,3,7,8,4,1,11,9
+20,20261216100051056,20261216100051037,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0 3,7,4,2,1,4,1,1,3,0,1,3,6,9,4,1,12,8
+20,20261216100051057,20261216100051038,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0,7,5,2,1,4,1,1,2,0,1,3,5,9,5,1,13,7
+20,20261216100051058,20261216100051039,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0,7,5,2,1,4,1,1,2,0,1,3,5,9,5,1,13,7
+20,20261216100051059,20261216100051040,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0,5,5,2,1,4,1,0,2,1,1,3,5,10,5,0,13,7
+20,20261216100051060,20261216100051041,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0 3,5,4,2,1,4,1,0,2,1,2,3,6,10,4,0,12,8
+20,20261216100051061,20261216100051042,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0 3 9,5,4,2,1,4,1,0,1,1,2,4,5,11,4,0,12,8
+20,20261216100051062,20261216100051043,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0 3 9,2 5,4,2,0,4,1,0,2,1,2,4,5,11,4,0,11,9
+20,20261216100051063,20261216100051044,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,3 9,5,3,2,1,4,1,0,2,1,2,4,6,11,3,0,11,9
+20,20261216100051064,20261216100051045,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,3,2 4 5 7,3,2,1,4,1,1,2,1,2,3,6,10,3,1,11,9
+20,20261216100051065,20261216100051046,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,3,4,3,2,1,4,0,1,3,1,2,3,6,10,3,1,10,10
+20,20261216100051066,20261216100051047,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,3,4,3,3,1,4,0,1,2,1,2,3,5,11,3,1,11,9
+20,20261216100051067,20261216100051048,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,3,4,3,3,1,4,0,1,3,1,2,2,6,10,3,1,11,9
+20,20261216100051068,20261216100051049,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0 1 3 6,2 4 5 7,3,3,1,3,1,1,3,1,2,2,7,9,3,1,11,9
+20,20261216100051069,20261216100051050,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0 1 3 6,2 4 7 9,3,3,1,3,1,2,3,1,2,1,7,8,3,2,11,9
+20,20261216100051070,20261216100051051,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,1 3 6,2 4 9,2,3,1,3,1,2,3,2,2,1,7,9,2,2,10,10
+20,20261216100051071,20261216100051052,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0 3 6,2 4 9,3,2,1,3,1,2,3,2,2,1,7,8,3,2,10,10
+20,20261216100051072,20261216100051053,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0 6,4 9,3,2,2,2,1,2,3,2,2,1,8,7,3,2,10,10
+20,20261216100051073,20261216100051054,20,True,False,0,0,0,Complete · 20 of 20 records · no missing periods,0,4 8 9,4,2,2,2,1,2,3,2,1,1,7,7,4,2,11,9
+50,20261216100050916,20261216100050916,1,False,False,0,0,0,INCOMPLETE · 1 of 50 records · no missing periods,4,0 1 2 3 5 6 7 8 9,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0
+50,20261216100050917,20261216100050916,2,False,False,0,0,0,INCOMPLETE · 2 of 50 records · no missing periods,4 8,0 1 2 3 5 6 7 9,0,0,0,0,1,0,0,0,1,0,2,0,0,0,1,1
+50,20261216100050918,20261216100050916,3,False,False,0,0,0,INCOMPLETE · 3 of 50 records · no missing periods,4 6 8,0 1 2 3 5 7 9,0,0,0,0,1,0,1,0,1,0,3,0,0,0,1,2
+50,20261216100050919,20261216100050916,4,False,False,0,0,0,INCOMPLETE · 4 of 50 records · no missing periods,4 6 7 8,0 1 2 3 5 9,0,0,0,0,1,0,1,1,1,0,3,1,0,0,1,3
+50,20261216100050920,20261216100050916,5,False,False,0,0,0,INCOMPLETE · 5 of 50 records · no missing periods,4 5 6 7 8,0 1 2 3 9,0,0,0,0,1,1,1,1,1,0,3,1,0,1,1,4
+50,20261216100050921,20261216100050916,6,False,False,0,0,0,INCOMPLETE · 6 of 50 records · no missing periods,3 4 5 6 7 8,0 1 2 9,0,0,0,1,1,1,1,1,1,0,3,2,0,1,2,4
+50,20261216100050922,20261216100050916,7,False,False,0,0,0,INCOMPLETE · 7 of 50 records · no missing periods,8,0 1 2 9,0,0,0,1,1,1,1,1,2,0,4,2,0,1,2,5
+50,20261216100050923,20261216100050916,8,False,False,0,0,0,INCOMPLETE · 8 of 50 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,2,0,4,2,1,1,3,5
+50,20261216100050924,20261216100050916,9,False,False,0,0,0,INCOMPLETE · 9 of 50 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,3,0,5,2,1,1,3,6
+50,20261216100050925,20261216100050916,10,False,False,0,0,0,INCOMPLETE · 10 of 50 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,4,0,6,2,1,1,3,7
+50,20261216100050926,20261216100050916,11,False,False,0,0,0,INCOMPLETE · 11 of 50 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,4,0,7,2,1,1,4,7
+50,20261216100050927,20261216100050916,12,False,False,0,0,0,INCOMPLETE · 12 of 50 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,5,0,8,2,1,1,4,8
+50,20261216100050928,20261216100050916,13,False,False,0,0,0,INCOMPLETE · 13 of 50 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,6,0,9,2,1,1,4,9
+50,20261216100050929,20261216100050916,14,False,False,0,0,0,INCOMPLETE · 14 of 50 records · no missing periods,8,2 9,1,1,0,1,2,1,1,1,6,0,9,3,1,1,5,9
+50,20261216100050930,20261216100050916,15,False,False,0,0,0,INCOMPLETE · 15 of 50 records · no missing periods,8,2 9,1,1,0,2,2,1,1,1,6,0,9,4,1,1,6,9
+50,20261216100050931,20261216100050916,16,False,False,0,0,0,INCOMPLETE · 16 of 50 records · no missing periods,8,2 9,1,1,0,2,2,2,1,1,6,0,9,4,1,2,6,10
+50,20261216100050932,20261216100050916,17,False,False,0,0,0,INCOMPLETE · 17 of 50 records · no missing periods,8,2 9,1,1,0,3,2,2,1,1,6,0,9,5,1,2,7,10
+50,20261216100050933,20261216100050916,18,False,False,0,0,0,INCOMPLETE · 18 of 50 records · no missing periods,8,2 9,1,1,0,3,2,3,1,1,6,0,9,5,1,3,7,11
+50,20261216100050934,20261216100050916,19,False,False,0,0,0,INCOMPLETE · 19 of 50 records · no missing periods,8,2 9,1,1,0,3,3,3,1,1,6,0,10,5,1,3,8,11
+50,20261216100050935,20261216100050916,20,False,False,0,0,0,INCOMPLETE · 20 of 50 records · no missing periods,8,2 9,1,1,0,3,4,3,1,1,6,0,11,5,1,3,9,11
+50,20261216100050955,20261216100050916,21,False,True,19,1,0,INCOMPLETE · 21 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2 9,1,1,0,3,4,3,1,2,6,0,11,6,1,3,9,12
+50,20261216100050956,20261216100050916,22,False,True,19,1,0,INCOMPLETE · 22 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,9,1,1,1,3,4,3,1,2,6,0,12,6,1,3,10,12
+50,20261216100050957,20261216100050916,23,False,True,19,1,0,INCOMPLETE · 23 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,9,1,1,1,4,4,3,1,2,6,0,12,7,1,3,11,12
+50,20261216100050958,20261216100050916,24,False,True,19,1,0,INCOMPLETE · 24 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,9,2,1,1,4,4,3,1,2,6,0,12,7,2,3,12,12
+50,20261216100050959,20261216100050916,25,False,True,19,1,0,INCOMPLETE · 25 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6 9,2,1,1,4,4,3,1,2,6,1,12,8,2,3,12,13
+50,20261216100050960,20261216100050916,26,False,True,19,1,0,INCOMPLETE · 26 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,4,4,3,1,2,6,2,12,9,2,3,12,14
+50,20261216100050961,20261216100050916,27,False,True,19,1,0,INCOMPLETE · 27 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,4,4,4,1,2,6,2,12,9,2,4,12,15
+50,20261216100050962,20261216100050916,28,False,True,19,1,0,INCOMPLETE · 28 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,5,4,4,1,2,6,2,12,10,2,4,13,15
+50,20261216100050963,20261216100050916,29,False,True,19,1,0,INCOMPLETE · 29 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,5,4,5,1,2,6,2,12,10,2,5,13,16
+50,20261216100050964,20261216100050916,30,False,True,19,1,0,INCOMPLETE · 30 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,2,6,2,12,10,3,5,14,16
+50,20261216100050965,20261216100050916,31,False,True,19,1,0,INCOMPLETE · 31 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,3,6,2,12,11,3,5,14,17
+50,20261216100050966,20261216100050916,32,False,True,19,1,0,INCOMPLETE · 32 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,3,7,2,13,11,3,5,14,18
+50,20261216100050967,20261216100050916,33,False,True,19,1,0,INCOMPLETE · 33 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,3,8,2,14,11,3,5,14,19
+50,20261216100050968,20261216100050916,34,False,True,19,1,0,INCOMPLETE · 34 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2 6,3,2,1,5,4,5,1,3,8,2,14,12,3,5,15,19
+50,20261216100050969,20261216100050916,35,False,True,19,1,0,INCOMPLETE · 35 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,2,3,8,2,15,12,3,5,15,20
+50,20261216100050970,20261216100050916,36,False,True,19,1,0,INCOMPLETE · 36 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,2,3,8,3,15,13,3,5,15,21
+50,20261216100050971,20261216100050916,37,False,True,19,1,0,INCOMPLETE · 37 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,3,3,8,3,16,13,3,5,15,22
+50,20261216100050972,20261216100050916,38,False,True,19,1,0,INCOMPLETE · 38 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,4,3,8,3,17,13,3,5,15,23
+50,20261216100050973,20261216100050916,39,False,True,19,1,0,INCOMPLETE · 39 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,4,3,8,4,17,14,3,5,15,24
+50,20261216100050974,20261216100050916,40,False,True,19,1,0,INCOMPLETE · 40 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,6,4,3,8,4,17,14,3,6,15,25
+50,20261216100050975,20261216100050916,41,False,True,19,1,0,INCOMPLETE · 41 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,6,5,3,8,4,18,14,3,6,15,26
+50,20261216100050976,20261216100050916,42,False,True,19,1,0,INCOMPLETE · 42 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,5,6,5,3,8,4,19,14,3,6,16,26
+50,20261216100050977,20261216100050916,43,False,True,19,1,0,INCOMPLETE · 43 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,6,6,5,3,8,4,20,14,3,6,17,26
+50,20261216100050978,20261216100050916,44,False,True,19,1,0,INCOMPLETE · 44 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,6,7,5,3,8,4,20,14,3,7,17,27
+50,20261216100050979,20261216100050916,45,False,True,19,1,0,INCOMPLETE · 45 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,3,1,5,6,7,5,3,8,4,20,15,3,7,18,27
+50,20261216100050980,20261216100050916,46,False,True,19,1,0,INCOMPLETE · 46 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,3,1,5,7,7,5,3,8,4,21,15,3,7,19,27
+50,20261216100050981,20261216100050916,47,False,True,19,1,0,INCOMPLETE · 47 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,1,5,7,7,5,3,8,4,21,16,3,7,20,27
+50,20261216100050982,20261216100050916,48,False,True,19,1,0,INCOMPLETE · 48 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,1,6,7,7,5,3,8,4,21,17,3,7,21,27
+50,20261216100050983,20261216100050916,49,False,True,19,1,0,INCOMPLETE · 49 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,2,6,7,7,5,3,8,4,22,17,3,7,22,27
+50,20261216100050984,20261216100050916,50,True,True,19,1,0,Complete · 50 of 50 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,2,6,7,7,6,3,8,4,23,17,3,7,22,28
+50,20261216100050994,20261216100050917,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,4,2,7,6,7,6,3,8,4,22,18,3,7,22,28
+50,20261216100050995,20261216100050918,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,3 5 6 8,2,3,4,2,7,6,7,7,3,7,4,22,18,3,7,22,28
+50,20261216100050996,20261216100050919,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,3 5 8,2,3,4,2,7,6,7,6,3,7,5,21,19,3,7,22,28
+50,20261216100050997,20261216100050920,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,3 4 5 8,2 7,3,4,2,7,7,7,6,2,7,5,22,18,3,7,23,27
+50,20261216100050998,20261216100050921,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,3 4 6 8,2 7,3,4,2,7,7,6,7,2,7,5,23,18,3,6,23,27
+50,20261216100050999,20261216100050922,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2 7,3,4,2,6,7,6,7,2,8,5,24,17,3,6,22,28
+50,20261216100051000,20261216100050923,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,3 4 6 8,2 7,3,4,2,7,7,6,7,2,7,5,23,18,3,6,23,27
+50,20261216100051001,20261216100050924,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,3 4 6 8,0 2 7,2,5,2,7,7,6,7,2,7,5,23,19,2,6,23,27
+50,20261216100051002,20261216100050925,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,3 4 6,2 7,3,5,2,7,7,6,7,2,6,5,22,19,3,6,24,26
+50,20261216100051003,20261216100050926,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,6,2 7,3,5,2,7,7,6,8,2,5,5,22,19,3,6,24,26
+50,20261216100051004,20261216100050927,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,6,2 7,3,5,2,7,6,7,8,2,5,5,21,19,3,7,23,27
+50,20261216100051005,20261216100050928,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,6,2 7,3,5,2,7,6,7,9,2,4,5,21,19,3,7,23,27
+50,20261216100051006,20261216100050929,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,6,7,3,5,3,7,6,7,9,2,3,5,21,19,3,7,24,26
+50,20261216100051007,20261216100050930,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,6,7,3,4,3,7,6,8,9,2,3,5,21,18,3,8,23,27
+50,20261216100051008,20261216100050931,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,6,7,3,4,3,6,6,8,9,2,4,5,22,17,3,8,22,28
+50,20261216100051009,20261216100050932,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,6,0 2 7,3,4,3,6,6,7,9,3,4,5,22,18,3,7,22,28
+50,20261216100051010,20261216100050933,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,6,0 2 7,3,4,3,5,6,8,9,3,4,5,22,17,3,8,21,29
+50,20261216100051011,20261216100050934,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,6,0 2 7,3,4,3,5,6,7,10,3,4,5,23,17,3,7,21,29
+50,20261216100051012,20261216100050935,50,True,True,28,2,0,Complete · 50 of 50 records · SPANS 28 MISSING PERIODS in 2 breaks,6,0 2 7,3,4,3,5,5,7,10,3,5,5,23,17,3,7,20,30
+50,20261216100051013,20261216100050955,50,True,True,9,1,0,Complete · 50 of 50 records · SPANS 9 MISSING PERIODS in 1 break,6,0 2 7,3,5,3,5,4,7,10,3,5,5,22,18,3,7,20,30
+50,20261216100051014,20261216100050956,50,True,True,9,1,0,Complete · 50 of 50 records · SPANS 9 MISSING PERIODS in 1 break,6,7,3,5,4,5,4,7,10,2,5,5,23,17,3,7,21,29
+50,20261216100051015,20261216100050957,50,True,True,9,1,0,Complete · 50 of 50 records · SPANS 9 MISSING PERIODS in 1 break,6,7,3,5,3,5,4,7,10,2,6,5,23,17,3,7,20,30
+50,20261216100051016,20261216100050958,50,True,True,9,1,0,Complete · 50 of 50 records · SPANS 9 MISSING PERIODS in 1 break,6,7,3,5,4,4,4,7,10,2,6,5,24,16,3,7,20,30
+50,20261216100051020,20261216100050959,50,True,True,12,2,0,Complete · 50 of 50 records · SPANS 12 MISSING PERIODS in 2 breaks,6,0 7,2,5,4,4,5,7,10,2,6,5,25,16,2,7,20,30
+50,20261216100051021,20261216100050960,50,True,True,12,2,0,Complete · 50 of 50 records · SPANS 12 MISSING PERIODS in 2 breaks,6,0 7,2,5,4,4,5,7,10,2,7,4,26,15,2,7,20,30
+50,20261216100051022,20261216100050961,50,True,True,12,2,0,Complete · 50 of 50 records · SPANS 12 MISSING PERIODS in 2 breaks,6,0 7,2,5,5,4,5,7,10,2,7,3,27,14,2,7,21,29
+50,20261216100051023,20261216100050962,50,True,True,12,2,0,Complete · 50 of 50 records · SPANS 12 MISSING PERIODS in 2 breaks,6,0 7,2,5,5,5,5,6,10,2,7,3,27,15,2,6,22,28
+50,20261216100051024,20261216100050963,50,True,True,12,2,0,Complete · 50 of 50 records · SPANS 12 MISSING PERIODS in 2 breaks,6,0 7,2,5,5,4,5,6,10,2,8,3,28,14,2,6,21,29
+50,20261216100051025,20261216100050964,50,True,True,12,2,0,Complete · 50 of 50 records · SPANS 12 MISSING PERIODS in 2 breaks,6,7,3,5,5,4,5,5,10,2,8,3,28,14,3,5,22,28
+50,20261216100051026,20261216100050965,50,True,True,12,2,0,Complete · 50 of 50 records · SPANS 12 MISSING PERIODS in 2 breaks,6,0 7,2,5,6,4,5,5,10,2,8,3,29,14,2,5,22,28
+50,20261216100051027,20261216100050966,50,True,True,12,2,0,Complete · 50 of 50 records · SPANS 12 MISSING PERIODS in 2 breaks,6,7,2,5,6,4,5,5,10,1,9,3,30,13,2,5,22,28
+50,20261216100051028,20261216100050967,50,True,True,12,2,0,Complete · 50 of 50 records · SPANS 12 MISSING PERIODS in 2 breaks,6,7,2,6,6,4,5,5,10,1,8,3,29,14,2,5,23,27
+50,20261216100051029,20261216100050968,50,True,True,12,2,0,Complete · 50 of 50 records · SPANS 12 MISSING PERIODS in 2 breaks,6,7,2,6,7,4,5,5,10,1,7,3,29,14,2,5,24,26
+50,20261216100051030,20261216100050969,50,True,True,12,2,0,Complete · 50 of 50 records · SPANS 12 MISSING PERIODS in 2 breaks,6,7,2,5,7,4,5,5,11,1,7,3,30,13,2,5,23,27
+50,20261216100051035,20261216100050970,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,2,5,7,4,5,5,10,1,8,3,30,13,2,5,23,27
+50,20261216100051036,20261216100050971,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,2,5,7,4,5,5,11,1,8,2,31,12,2,5,23,27
+50,20261216100051037,20261216100050972,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,2,5,7,4,5,5,11,1,8,2,31,12,2,5,23,27
+50,20261216100051038,20261216100050973,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,2,6,7,4,5,5,10,1,8,2,30,13,2,5,24,26
+50,20261216100051039,20261216100050974,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7 9,2,6,7,4,5,6,10,1,8,1,30,12,2,6,24,26
+50,20261216100051040,20261216100050975,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7 9,3,6,7,4,5,5,10,1,8,1,30,12,3,5,25,25
+50,20261216100051041,20261216100050976,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7 9,3,6,7,4,5,5,10,1,8,1,30,12,3,5,25,25
+50,20261216100051042,20261216100050977,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7 9,3,6,8,4,4,5,10,1,8,1,30,12,3,5,25,25
+50,20261216100051043,20261216100050978,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7 9,4,6,8,4,3,5,10,1,8,1,29,12,4,5,25,25
+50,20261216100051044,20261216100050979,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,4,6,8,4,3,4,10,1,8,2,29,13,4,4,25,25
+50,20261216100051045,20261216100050980,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,4,5,8,4,4,4,10,1,8,2,30,12,4,4,25,25
+50,20261216100051046,20261216100050981,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,4,5,8,4,3,4,11,1,8,2,30,12,4,4,24,26
+50,20261216100051047,20261216100050982,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,4,4,8,4,3,4,11,1,8,3,30,12,4,4,23,27
+50,20261216100051048,20261216100050983,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,4,4,8,4,3,4,11,1,8,3,30,12,4,4,23,27
+50,20261216100051049,20261216100050984,50,True,True,16,3,0,Complete · 50 of 50 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,4,4,7,4,3,4,11,1,8,4,29,13,4,4,22,28
+50,20261216100051050,20261216100050994,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6,7,5,4,7,4,3,4,10,1,8,4,28,13,5,4,23,27
+50,20261216100051051,20261216100050995,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6,7,5,5,7,3,3,4,10,1,8,4,28,13,5,4,23,27
+50,20261216100051052,20261216100050996,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6,7,5,5,7,4,3,4,9,1,8,4,27,14,5,4,24,26
+50,20261216100051053,20261216100050997,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6 8,7,5,5,7,4,3,4,9,1,9,3,28,13,5,4,24,26
+50,20261216100051054,20261216100050998,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6 8,7,5,5,7,5,2,4,9,1,9,3,27,14,5,4,24,26
+50,20261216100051055,20261216100050999,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,8,7,6,5,7,5,2,4,8,1,9,3,26,14,6,4,25,25
+50,20261216100051056,20261216100051000,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6 8,7,6,5,7,6,2,4,8,1,8,3,25,15,6,4,26,24
+50,20261216100051057,20261216100051001,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6 8,7,7,5,7,5,2,4,8,1,8,3,25,14,7,4,26,24
+50,20261216100051058,20261216100051002,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6 8,7,7,5,7,5,2,4,8,1,8,3,25,14,7,4,26,24
+50,20261216100051059,20261216100051003,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6 8,4 7,6,5,7,5,2,4,8,2,8,3,25,15,6,4,25,25
+50,20261216100051060,20261216100051004,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,8,4 7,6,5,7,5,2,4,7,2,9,3,25,15,6,4,25,25
+50,20261216100051061,20261216100051005,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,8,4 7,6,5,7,5,2,3,7,2,9,4,25,16,6,3,25,25
+50,20261216100051062,20261216100051006,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,8,4 7,6,5,7,5,2,3,7,2,9,4,25,16,6,3,25,25
+50,20261216100051063,20261216100051007,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,8,4 7,6,5,7,5,2,3,7,2,9,4,25,16,6,3,25,25
+50,20261216100051064,20261216100051008,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,8,4 7,6,5,7,5,2,3,7,2,9,4,25,16,6,3,25,25
+50,20261216100051065,20261216100051009,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6 8,4 7,6,5,7,5,2,3,8,2,8,4,25,16,6,3,25,25
+50,20261216100051066,20261216100051010,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6 8,7,6,6,7,5,2,3,8,1,8,4,25,16,6,3,26,24
+50,20261216100051067,20261216100051011,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6,7,6,6,7,5,2,2,9,1,8,4,26,16,6,2,26,24
+50,20261216100051068,20261216100051012,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6 8,7,6,6,7,5,3,2,8,1,8,4,26,16,6,2,27,23
+50,20261216100051069,20261216100051013,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6,7,6,6,7,5,3,3,8,1,7,4,25,16,6,3,27,23
+50,20261216100051070,20261216100051014,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6,7,6,5,7,5,3,3,8,2,7,4,25,16,6,3,26,24
+50,20261216100051071,20261216100051015,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6,7,7,5,6,5,3,3,8,2,7,4,24,16,7,3,26,24
+50,20261216100051072,20261216100051016,50,True,True,7,2,0,Complete · 50 of 50 records · SPANS 7 MISSING PERIODS in 2 breaks,6,7,7,5,7,5,3,3,8,2,6,4,24,16,7,3,27,23
+50,20261216100051073,20261216100051020,50,True,True,4,1,0,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,0 6,7,8,5,6,5,3,3,8,2,6,4,23,16,8,3,27,23
+100,20261216100050916,20261216100050916,1,False,False,0,0,0,INCOMPLETE · 1 of 100 records · no missing periods,4,0 1 2 3 5 6 7 8 9,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0
+100,20261216100050917,20261216100050916,2,False,False,0,0,0,INCOMPLETE · 2 of 100 records · no missing periods,4 8,0 1 2 3 5 6 7 9,0,0,0,0,1,0,0,0,1,0,2,0,0,0,1,1
+100,20261216100050918,20261216100050916,3,False,False,0,0,0,INCOMPLETE · 3 of 100 records · no missing periods,4 6 8,0 1 2 3 5 7 9,0,0,0,0,1,0,1,0,1,0,3,0,0,0,1,2
+100,20261216100050919,20261216100050916,4,False,False,0,0,0,INCOMPLETE · 4 of 100 records · no missing periods,4 6 7 8,0 1 2 3 5 9,0,0,0,0,1,0,1,1,1,0,3,1,0,0,1,3
+100,20261216100050920,20261216100050916,5,False,False,0,0,0,INCOMPLETE · 5 of 100 records · no missing periods,4 5 6 7 8,0 1 2 3 9,0,0,0,0,1,1,1,1,1,0,3,1,0,1,1,4
+100,20261216100050921,20261216100050916,6,False,False,0,0,0,INCOMPLETE · 6 of 100 records · no missing periods,3 4 5 6 7 8,0 1 2 9,0,0,0,1,1,1,1,1,1,0,3,2,0,1,2,4
+100,20261216100050922,20261216100050916,7,False,False,0,0,0,INCOMPLETE · 7 of 100 records · no missing periods,8,0 1 2 9,0,0,0,1,1,1,1,1,2,0,4,2,0,1,2,5
+100,20261216100050923,20261216100050916,8,False,False,0,0,0,INCOMPLETE · 8 of 100 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,2,0,4,2,1,1,3,5
+100,20261216100050924,20261216100050916,9,False,False,0,0,0,INCOMPLETE · 9 of 100 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,3,0,5,2,1,1,3,6
+100,20261216100050925,20261216100050916,10,False,False,0,0,0,INCOMPLETE · 10 of 100 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,4,0,6,2,1,1,3,7
+100,20261216100050926,20261216100050916,11,False,False,0,0,0,INCOMPLETE · 11 of 100 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,4,0,7,2,1,1,4,7
+100,20261216100050927,20261216100050916,12,False,False,0,0,0,INCOMPLETE · 12 of 100 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,5,0,8,2,1,1,4,8
+100,20261216100050928,20261216100050916,13,False,False,0,0,0,INCOMPLETE · 13 of 100 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,6,0,9,2,1,1,4,9
+100,20261216100050929,20261216100050916,14,False,False,0,0,0,INCOMPLETE · 14 of 100 records · no missing periods,8,2 9,1,1,0,1,2,1,1,1,6,0,9,3,1,1,5,9
+100,20261216100050930,20261216100050916,15,False,False,0,0,0,INCOMPLETE · 15 of 100 records · no missing periods,8,2 9,1,1,0,2,2,1,1,1,6,0,9,4,1,1,6,9
+100,20261216100050931,20261216100050916,16,False,False,0,0,0,INCOMPLETE · 16 of 100 records · no missing periods,8,2 9,1,1,0,2,2,2,1,1,6,0,9,4,1,2,6,10
+100,20261216100050932,20261216100050916,17,False,False,0,0,0,INCOMPLETE · 17 of 100 records · no missing periods,8,2 9,1,1,0,3,2,2,1,1,6,0,9,5,1,2,7,10
+100,20261216100050933,20261216100050916,18,False,False,0,0,0,INCOMPLETE · 18 of 100 records · no missing periods,8,2 9,1,1,0,3,2,3,1,1,6,0,9,5,1,3,7,11
+100,20261216100050934,20261216100050916,19,False,False,0,0,0,INCOMPLETE · 19 of 100 records · no missing periods,8,2 9,1,1,0,3,3,3,1,1,6,0,10,5,1,3,8,11
+100,20261216100050935,20261216100050916,20,False,False,0,0,0,INCOMPLETE · 20 of 100 records · no missing periods,8,2 9,1,1,0,3,4,3,1,1,6,0,11,5,1,3,9,11
+100,20261216100050955,20261216100050916,21,False,True,19,1,0,INCOMPLETE · 21 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2 9,1,1,0,3,4,3,1,2,6,0,11,6,1,3,9,12
+100,20261216100050956,20261216100050916,22,False,True,19,1,0,INCOMPLETE · 22 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,9,1,1,1,3,4,3,1,2,6,0,12,6,1,3,10,12
+100,20261216100050957,20261216100050916,23,False,True,19,1,0,INCOMPLETE · 23 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,9,1,1,1,4,4,3,1,2,6,0,12,7,1,3,11,12
+100,20261216100050958,20261216100050916,24,False,True,19,1,0,INCOMPLETE · 24 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,9,2,1,1,4,4,3,1,2,6,0,12,7,2,3,12,12
+100,20261216100050959,20261216100050916,25,False,True,19,1,0,INCOMPLETE · 25 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6 9,2,1,1,4,4,3,1,2,6,1,12,8,2,3,12,13
+100,20261216100050960,20261216100050916,26,False,True,19,1,0,INCOMPLETE · 26 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,4,4,3,1,2,6,2,12,9,2,3,12,14
+100,20261216100050961,20261216100050916,27,False,True,19,1,0,INCOMPLETE · 27 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,4,4,4,1,2,6,2,12,9,2,4,12,15
+100,20261216100050962,20261216100050916,28,False,True,19,1,0,INCOMPLETE · 28 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,5,4,4,1,2,6,2,12,10,2,4,13,15
+100,20261216100050963,20261216100050916,29,False,True,19,1,0,INCOMPLETE · 29 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,5,4,5,1,2,6,2,12,10,2,5,13,16
+100,20261216100050964,20261216100050916,30,False,True,19,1,0,INCOMPLETE · 30 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,2,6,2,12,10,3,5,14,16
+100,20261216100050965,20261216100050916,31,False,True,19,1,0,INCOMPLETE · 31 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,3,6,2,12,11,3,5,14,17
+100,20261216100050966,20261216100050916,32,False,True,19,1,0,INCOMPLETE · 32 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,3,7,2,13,11,3,5,14,18
+100,20261216100050967,20261216100050916,33,False,True,19,1,0,INCOMPLETE · 33 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,3,8,2,14,11,3,5,14,19
+100,20261216100050968,20261216100050916,34,False,True,19,1,0,INCOMPLETE · 34 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2 6,3,2,1,5,4,5,1,3,8,2,14,12,3,5,15,19
+100,20261216100050969,20261216100050916,35,False,True,19,1,0,INCOMPLETE · 35 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,2,3,8,2,15,12,3,5,15,20
+100,20261216100050970,20261216100050916,36,False,True,19,1,0,INCOMPLETE · 36 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,2,3,8,3,15,13,3,5,15,21
+100,20261216100050971,20261216100050916,37,False,True,19,1,0,INCOMPLETE · 37 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,3,3,8,3,16,13,3,5,15,22
+100,20261216100050972,20261216100050916,38,False,True,19,1,0,INCOMPLETE · 38 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,4,3,8,3,17,13,3,5,15,23
+100,20261216100050973,20261216100050916,39,False,True,19,1,0,INCOMPLETE · 39 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,4,3,8,4,17,14,3,5,15,24
+100,20261216100050974,20261216100050916,40,False,True,19,1,0,INCOMPLETE · 40 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,6,4,3,8,4,17,14,3,6,15,25
+100,20261216100050975,20261216100050916,41,False,True,19,1,0,INCOMPLETE · 41 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,6,5,3,8,4,18,14,3,6,15,26
+100,20261216100050976,20261216100050916,42,False,True,19,1,0,INCOMPLETE · 42 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,5,6,5,3,8,4,19,14,3,6,16,26
+100,20261216100050977,20261216100050916,43,False,True,19,1,0,INCOMPLETE · 43 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,6,6,5,3,8,4,20,14,3,6,17,26
+100,20261216100050978,20261216100050916,44,False,True,19,1,0,INCOMPLETE · 44 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,6,7,5,3,8,4,20,14,3,7,17,27
+100,20261216100050979,20261216100050916,45,False,True,19,1,0,INCOMPLETE · 45 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,3,1,5,6,7,5,3,8,4,20,15,3,7,18,27
+100,20261216100050980,20261216100050916,46,False,True,19,1,0,INCOMPLETE · 46 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,3,1,5,7,7,5,3,8,4,21,15,3,7,19,27
+100,20261216100050981,20261216100050916,47,False,True,19,1,0,INCOMPLETE · 47 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,1,5,7,7,5,3,8,4,21,16,3,7,20,27
+100,20261216100050982,20261216100050916,48,False,True,19,1,0,INCOMPLETE · 48 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,1,6,7,7,5,3,8,4,21,17,3,7,21,27
+100,20261216100050983,20261216100050916,49,False,True,19,1,0,INCOMPLETE · 49 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,2,6,7,7,5,3,8,4,22,17,3,7,22,27
+100,20261216100050984,20261216100050916,50,False,True,19,1,0,INCOMPLETE · 50 of 100 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,2,6,7,7,6,3,8,4,23,17,3,7,22,28
+100,20261216100050994,20261216100050916,51,False,True,28,2,0,INCOMPLETE · 51 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,4,2,7,7,7,6,3,8,4,23,18,3,7,23,28
+100,20261216100050995,20261216100050916,52,False,True,28,2,0,INCOMPLETE · 52 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,4,2,7,7,7,7,3,8,4,24,18,3,7,23,29
+100,20261216100050996,20261216100050916,53,False,True,28,2,0,INCOMPLETE · 53 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,4,2,7,7,7,7,3,8,5,24,19,3,7,23,30
+100,20261216100050997,20261216100050916,54,False,True,28,2,0,INCOMPLETE · 54 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,4 8,2,3,4,2,7,8,7,7,3,8,5,25,19,3,7,24,30
+100,20261216100050998,20261216100050916,55,False,True,28,2,0,INCOMPLETE · 55 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,4 6 8,2,3,4,2,7,8,7,8,3,8,5,26,19,3,7,24,31
+100,20261216100050999,20261216100050916,56,False,True,28,2,0,INCOMPLETE · 56 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,4,2,7,8,7,8,3,9,5,27,19,3,7,24,32
+100,20261216100051000,20261216100050916,57,False,True,28,2,0,INCOMPLETE · 57 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,4,2,8,8,7,8,3,9,5,27,20,3,7,25,32
+100,20261216100051001,20261216100050916,58,False,True,28,2,0,INCOMPLETE · 58 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,5,2,8,8,7,8,3,9,5,27,21,3,7,26,32
+100,20261216100051002,20261216100050916,59,False,True,28,2,0,INCOMPLETE · 59 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,4,5,2,8,8,7,8,3,9,5,27,21,4,7,27,32
+100,20261216100051003,20261216100050916,60,False,True,28,2,0,INCOMPLETE · 60 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2,4,5,2,8,8,7,9,3,9,5,28,21,4,7,27,33
+100,20261216100051004,20261216100050916,61,False,True,28,2,0,INCOMPLETE · 61 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2,4,5,2,8,8,8,9,3,9,5,28,21,4,8,27,34
+100,20261216100051005,20261216100050916,62,False,True,28,2,0,INCOMPLETE · 62 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,6,2,4,5,2,8,8,8,10,3,9,5,29,21,4,8,27,35
+100,20261216100051006,20261216100050916,63,False,True,28,2,0,INCOMPLETE · 63 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,6,2 7,4,5,3,8,8,8,10,3,9,5,30,21,4,8,28,35
+100,20261216100051007,20261216100050916,64,False,True,28,2,0,INCOMPLETE · 64 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,6,2 7,4,5,3,8,8,9,10,3,9,5,30,21,4,9,28,36
+100,20261216100051008,20261216100050916,65,False,True,28,2,0,INCOMPLETE · 65 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2 7,4,5,3,8,8,9,10,3,10,5,31,21,4,9,28,37
+100,20261216100051009,20261216100050916,66,False,True,28,2,0,INCOMPLETE · 66 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2,4,5,3,8,8,9,10,4,10,5,31,22,4,9,28,38
+100,20261216100051010,20261216100050916,67,False,True,28,2,0,INCOMPLETE · 67 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,5 6 8,2,4,5,3,8,8,10,10,4,10,5,31,22,4,10,28,39
+100,20261216100051011,20261216100050916,68,False,True,28,2,0,INCOMPLETE · 68 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,6,2,4,5,3,8,8,10,11,4,10,5,32,22,4,10,28,40
+100,20261216100051012,20261216100050916,69,False,True,28,2,0,INCOMPLETE · 69 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2,4,5,3,8,8,10,11,4,11,5,33,22,4,10,28,41
+100,20261216100051013,20261216100050916,70,False,True,28,2,0,INCOMPLETE · 70 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2,4,6,3,8,8,10,11,4,11,5,33,23,4,10,29,41
+100,20261216100051014,20261216100050916,71,False,True,28,2,0,INCOMPLETE · 71 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,0 2 7,4,6,4,8,8,10,11,4,11,5,34,23,4,10,30,41
+100,20261216100051015,20261216100050916,72,False,True,28,2,0,INCOMPLETE · 72 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,8,0 2 7,4,6,4,8,8,10,11,4,12,5,35,23,4,10,30,42
+100,20261216100051016,20261216100050916,73,False,True,28,2,0,INCOMPLETE · 73 of 100 records · SPANS 28 MISSING PERIODS in 2 breaks,8,0 7,4,6,5,8,8,10,11,4,12,5,36,23,4,10,31,42
+100,20261216100051020,20261216100050916,74,False,True,31,3,0,INCOMPLETE · 74 of 100 records · SPANS 31 MISSING PERIODS in 3 breaks,8,0 7,4,6,5,8,9,10,11,4,12,5,37,23,4,10,32,42
+100,20261216100051021,20261216100050916,75,False,True,31,3,0,INCOMPLETE · 75 of 100 records · SPANS 31 MISSING PERIODS in 3 breaks,8,0 7,4,6,5,8,9,10,11,4,13,5,38,23,4,10,32,43
+100,20261216100051022,20261216100050916,76,False,True,31,3,0,INCOMPLETE · 76 of 100 records · SPANS 31 MISSING PERIODS in 3 breaks,8,0 7,4,6,6,8,9,10,11,4,13,5,39,23,4,10,33,43
+100,20261216100051023,20261216100050916,77,False,True,31,3,0,INCOMPLETE · 77 of 100 records · SPANS 31 MISSING PERIODS in 3 breaks,8,0 7,4,6,6,9,9,10,11,4,13,5,39,24,4,10,34,43
+100,20261216100051024,20261216100050916,78,False,True,31,3,0,INCOMPLETE · 78 of 100 records · SPANS 31 MISSING PERIODS in 3 breaks,8,0 7,4,6,6,9,9,10,11,4,14,5,40,24,4,10,34,44
+100,20261216100051025,20261216100050916,79,False,True,31,3,0,INCOMPLETE · 79 of 100 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,6,6,9,9,10,11,4,14,5,40,24,5,10,35,44
+100,20261216100051026,20261216100050916,80,False,True,31,3,0,INCOMPLETE · 80 of 100 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,6,7,9,9,10,11,4,14,5,41,24,5,10,36,44
+100,20261216100051027,20261216100050916,81,False,True,31,3,0,INCOMPLETE · 81 of 100 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,6,7,9,9,10,11,4,15,5,42,24,5,10,36,45
+100,20261216100051028,20261216100050916,82,False,True,31,3,0,INCOMPLETE · 82 of 100 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,7,7,9,9,10,11,4,15,5,42,25,5,10,37,45
+100,20261216100051029,20261216100050916,83,False,True,31,3,0,INCOMPLETE · 83 of 100 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,7,8,9,9,10,11,4,15,5,43,25,5,10,38,45
+100,20261216100051030,20261216100050916,84,False,True,31,3,0,INCOMPLETE · 84 of 100 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,7,8,9,9,10,12,4,15,5,44,25,5,10,38,46
+100,20261216100051035,20261216100050916,85,False,True,35,4,0,INCOMPLETE · 85 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,5,7,8,9,9,10,12,4,16,5,45,25,5,10,38,47
+100,20261216100051036,20261216100050916,86,False,True,35,4,0,INCOMPLETE · 86 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,5,7,8,9,9,10,13,4,16,5,46,25,5,10,38,48
+100,20261216100051037,20261216100050916,87,False,True,35,4,0,INCOMPLETE · 87 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,5,7,8,9,9,10,14,4,16,5,47,25,5,10,38,49
+100,20261216100051038,20261216100050916,88,False,True,35,4,0,INCOMPLETE · 88 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,5,8,8,9,9,10,14,4,16,5,47,26,5,10,39,49
+100,20261216100051039,20261216100050916,89,False,True,35,4,0,INCOMPLETE · 89 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,5,8,8,9,9,11,14,4,16,5,47,26,5,11,39,50
+100,20261216100051040,20261216100050916,90,False,True,35,4,0,INCOMPLETE · 90 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,6,8,8,9,9,11,14,4,16,5,47,26,6,11,40,50
+100,20261216100051041,20261216100050916,91,False,True,35,4,0,INCOMPLETE · 91 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,6,8,8,9,9,11,15,4,16,5,48,26,6,11,40,51
+100,20261216100051042,20261216100050916,92,False,True,35,4,0,INCOMPLETE · 92 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,6,8,9,9,9,11,15,4,16,5,49,26,6,11,41,51
+100,20261216100051043,20261216100050916,93,False,True,35,4,0,INCOMPLETE · 93 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,7,8,9,9,9,11,15,4,16,5,49,26,7,11,42,51
+100,20261216100051044,20261216100050916,94,False,True,35,4,0,INCOMPLETE · 94 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,7,8,9,9,9,11,15,4,16,6,49,27,7,11,42,52
+100,20261216100051045,20261216100050916,95,False,True,35,4,0,INCOMPLETE · 95 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,7,8,9,9,10,11,15,4,16,6,50,27,7,11,43,52
+100,20261216100051046,20261216100050916,96,False,True,35,4,0,INCOMPLETE · 96 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,7,8,9,9,10,11,16,4,16,6,51,27,7,11,43,53
+100,20261216100051047,20261216100050916,97,False,True,35,4,0,INCOMPLETE · 97 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,7,8,9,9,10,11,16,4,16,7,51,28,7,11,43,54
+100,20261216100051048,20261216100050916,98,False,True,35,4,0,INCOMPLETE · 98 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,7,8,9,10,10,11,16,4,16,7,51,29,7,11,44,54
+100,20261216100051049,20261216100050916,99,False,True,35,4,0,INCOMPLETE · 99 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,7,8,9,10,10,11,16,4,16,8,51,30,7,11,44,55
+100,20261216100051050,20261216100050916,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,8,8,9,10,10,11,16,4,16,8,51,30,8,11,45,55
+100,20261216100051051,20261216100050917,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,8,9,9,10,9,11,16,4,16,8,50,31,8,11,45,55
+100,20261216100051052,20261216100050918,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,8,9,9,11,9,11,16,4,15,8,49,32,8,11,46,54
+100,20261216100051053,20261216100050919,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,8,9,9,11,9,11,15,4,16,8,49,32,8,11,46,54
+100,20261216100051054,20261216100050920,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,8,9,9,12,9,11,15,3,16,8,49,32,8,11,47,53
+100,20261216100051055,20261216100050921,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,9,9,9,12,9,10,15,3,16,8,49,32,9,10,48,52
+100,20261216100051056,20261216100050922,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,9,9,9,12,9,10,15,3,16,8,49,32,9,10,48,52
+100,20261216100051057,20261216100050923,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,10,9,9,12,9,10,15,3,15,8,48,32,10,10,49,51
+100,20261216100051058,20261216100050924,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,9,10,9,12,9,10,15,3,15,8,48,33,9,10,49,51
+100,20261216100051059,20261216100050925,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,9,10,9,12,9,10,15,4,14,8,47,34,9,10,49,51
+100,20261216100051060,20261216100050926,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,9,10,9,12,9,10,15,4,14,8,47,34,9,10,49,51
+100,20261216100051061,20261216100050927,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,9,10,9,12,8,10,15,4,14,9,46,35,9,10,48,52
+100,20261216100051062,20261216100050928,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,9,10,9,12,8,10,16,4,13,9,46,35,9,10,48,52
+100,20261216100051063,20261216100050929,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,9,10,10,12,8,10,16,4,12,9,46,35,9,10,49,51
+100,20261216100051064,20261216100050930,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,9,9,10,12,8,11,16,4,12,9,46,34,9,11,48,52
+100,20261216100051065,20261216100050931,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,9,9,10,11,8,11,17,4,12,9,47,33,9,11,47,53
+100,20261216100051066,20261216100050932,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,9,10,10,11,8,10,17,4,12,9,47,34,9,10,48,52
+100,20261216100051067,20261216100050933,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,9,10,10,10,8,10,18,4,12,9,48,33,9,10,47,53
+100,20261216100051068,20261216100050934,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,9,10,10,10,9,9,18,4,12,9,49,33,9,9,48,52
+100,20261216100051069,20261216100050935,100,True,True,35,4,0,Complete · 100 of 100 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,9,10,10,10,8,10,18,4,12,9,48,33,9,10,47,53
+100,20261216100051070,20261216100050955,100,True,True,16,3,0,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,9,10,10,10,7,10,18,5,12,9,47,34,9,10,46,54
+100,20261216100051071,20261216100050956,100,True,True,16,3,0,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,10,10,10,10,7,10,18,4,12,9,47,33,10,10,47,53
+100,20261216100051072,20261216100050957,100,True,True,16,3,0,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,10,10,10,10,7,10,18,4,12,9,47,33,10,10,47,53
+100,20261216100051073,20261216100050958,100,True,True,16,3,0,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,6,7,11,10,10,9,7,10,18,4,12,9,47,32,11,10,47,53
+500,20261216100050916,20261216100050916,1,False,False,0,0,0,INCOMPLETE · 1 of 500 records · no missing periods,4,0 1 2 3 5 6 7 8 9,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0
+500,20261216100050917,20261216100050916,2,False,False,0,0,0,INCOMPLETE · 2 of 500 records · no missing periods,4 8,0 1 2 3 5 6 7 9,0,0,0,0,1,0,0,0,1,0,2,0,0,0,1,1
+500,20261216100050918,20261216100050916,3,False,False,0,0,0,INCOMPLETE · 3 of 500 records · no missing periods,4 6 8,0 1 2 3 5 7 9,0,0,0,0,1,0,1,0,1,0,3,0,0,0,1,2
+500,20261216100050919,20261216100050916,4,False,False,0,0,0,INCOMPLETE · 4 of 500 records · no missing periods,4 6 7 8,0 1 2 3 5 9,0,0,0,0,1,0,1,1,1,0,3,1,0,0,1,3
+500,20261216100050920,20261216100050916,5,False,False,0,0,0,INCOMPLETE · 5 of 500 records · no missing periods,4 5 6 7 8,0 1 2 3 9,0,0,0,0,1,1,1,1,1,0,3,1,0,1,1,4
+500,20261216100050921,20261216100050916,6,False,False,0,0,0,INCOMPLETE · 6 of 500 records · no missing periods,3 4 5 6 7 8,0 1 2 9,0,0,0,1,1,1,1,1,1,0,3,2,0,1,2,4
+500,20261216100050922,20261216100050916,7,False,False,0,0,0,INCOMPLETE · 7 of 500 records · no missing periods,8,0 1 2 9,0,0,0,1,1,1,1,1,2,0,4,2,0,1,2,5
+500,20261216100050923,20261216100050916,8,False,False,0,0,0,INCOMPLETE · 8 of 500 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,2,0,4,2,1,1,3,5
+500,20261216100050924,20261216100050916,9,False,False,0,0,0,INCOMPLETE · 9 of 500 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,3,0,5,2,1,1,3,6
+500,20261216100050925,20261216100050916,10,False,False,0,0,0,INCOMPLETE · 10 of 500 records · no missing periods,8,1 2 9,1,0,0,1,1,1,1,1,4,0,6,2,1,1,3,7
+500,20261216100050926,20261216100050916,11,False,False,0,0,0,INCOMPLETE · 11 of 500 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,4,0,7,2,1,1,4,7
+500,20261216100050927,20261216100050916,12,False,False,0,0,0,INCOMPLETE · 12 of 500 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,5,0,8,2,1,1,4,8
+500,20261216100050928,20261216100050916,13,False,False,0,0,0,INCOMPLETE · 13 of 500 records · no missing periods,8,1 2 9,1,0,0,1,2,1,1,1,6,0,9,2,1,1,4,9
+500,20261216100050929,20261216100050916,14,False,False,0,0,0,INCOMPLETE · 14 of 500 records · no missing periods,8,2 9,1,1,0,1,2,1,1,1,6,0,9,3,1,1,5,9
+500,20261216100050930,20261216100050916,15,False,False,0,0,0,INCOMPLETE · 15 of 500 records · no missing periods,8,2 9,1,1,0,2,2,1,1,1,6,0,9,4,1,1,6,9
+500,20261216100050931,20261216100050916,16,False,False,0,0,0,INCOMPLETE · 16 of 500 records · no missing periods,8,2 9,1,1,0,2,2,2,1,1,6,0,9,4,1,2,6,10
+500,20261216100050932,20261216100050916,17,False,False,0,0,0,INCOMPLETE · 17 of 500 records · no missing periods,8,2 9,1,1,0,3,2,2,1,1,6,0,9,5,1,2,7,10
+500,20261216100050933,20261216100050916,18,False,False,0,0,0,INCOMPLETE · 18 of 500 records · no missing periods,8,2 9,1,1,0,3,2,3,1,1,6,0,9,5,1,3,7,11
+500,20261216100050934,20261216100050916,19,False,False,0,0,0,INCOMPLETE · 19 of 500 records · no missing periods,8,2 9,1,1,0,3,3,3,1,1,6,0,10,5,1,3,8,11
+500,20261216100050935,20261216100050916,20,False,False,0,0,0,INCOMPLETE · 20 of 500 records · no missing periods,8,2 9,1,1,0,3,4,3,1,1,6,0,11,5,1,3,9,11
+500,20261216100050955,20261216100050916,21,False,True,19,1,0,INCOMPLETE · 21 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2 9,1,1,0,3,4,3,1,2,6,0,11,6,1,3,9,12
+500,20261216100050956,20261216100050916,22,False,True,19,1,0,INCOMPLETE · 22 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,9,1,1,1,3,4,3,1,2,6,0,12,6,1,3,10,12
+500,20261216100050957,20261216100050916,23,False,True,19,1,0,INCOMPLETE · 23 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,9,1,1,1,4,4,3,1,2,6,0,12,7,1,3,11,12
+500,20261216100050958,20261216100050916,24,False,True,19,1,0,INCOMPLETE · 24 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,9,2,1,1,4,4,3,1,2,6,0,12,7,2,3,12,12
+500,20261216100050959,20261216100050916,25,False,True,19,1,0,INCOMPLETE · 25 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6 9,2,1,1,4,4,3,1,2,6,1,12,8,2,3,12,13
+500,20261216100050960,20261216100050916,26,False,True,19,1,0,INCOMPLETE · 26 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,4,4,3,1,2,6,2,12,9,2,3,12,14
+500,20261216100050961,20261216100050916,27,False,True,19,1,0,INCOMPLETE · 27 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,4,4,4,1,2,6,2,12,9,2,4,12,15
+500,20261216100050962,20261216100050916,28,False,True,19,1,0,INCOMPLETE · 28 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,5,4,4,1,2,6,2,12,10,2,4,13,15
+500,20261216100050963,20261216100050916,29,False,True,19,1,0,INCOMPLETE · 29 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,2,1,1,5,4,5,1,2,6,2,12,10,2,5,13,16
+500,20261216100050964,20261216100050916,30,False,True,19,1,0,INCOMPLETE · 30 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,2,6,2,12,10,3,5,14,16
+500,20261216100050965,20261216100050916,31,False,True,19,1,0,INCOMPLETE · 31 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,3,6,2,12,11,3,5,14,17
+500,20261216100050966,20261216100050916,32,False,True,19,1,0,INCOMPLETE · 32 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,3,7,2,13,11,3,5,14,18
+500,20261216100050967,20261216100050916,33,False,True,19,1,0,INCOMPLETE · 33 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,1 2 6,3,1,1,5,4,5,1,3,8,2,14,11,3,5,14,19
+500,20261216100050968,20261216100050916,34,False,True,19,1,0,INCOMPLETE · 34 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2 6,3,2,1,5,4,5,1,3,8,2,14,12,3,5,15,19
+500,20261216100050969,20261216100050916,35,False,True,19,1,0,INCOMPLETE · 35 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,2,3,8,2,15,12,3,5,15,20
+500,20261216100050970,20261216100050916,36,False,True,19,1,0,INCOMPLETE · 36 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,2,3,8,3,15,13,3,5,15,21
+500,20261216100050971,20261216100050916,37,False,True,19,1,0,INCOMPLETE · 37 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,3,3,8,3,16,13,3,5,15,22
+500,20261216100050972,20261216100050916,38,False,True,19,1,0,INCOMPLETE · 38 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,4,3,8,3,17,13,3,5,15,23
+500,20261216100050973,20261216100050916,39,False,True,19,1,0,INCOMPLETE · 39 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,5,4,3,8,4,17,14,3,5,15,24
+500,20261216100050974,20261216100050916,40,False,True,19,1,0,INCOMPLETE · 40 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,6,4,3,8,4,17,14,3,6,15,25
+500,20261216100050975,20261216100050916,41,False,True,19,1,0,INCOMPLETE · 41 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,4,6,5,3,8,4,18,14,3,6,15,26
+500,20261216100050976,20261216100050916,42,False,True,19,1,0,INCOMPLETE · 42 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,5,6,5,3,8,4,19,14,3,6,16,26
+500,20261216100050977,20261216100050916,43,False,True,19,1,0,INCOMPLETE · 43 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,6,6,5,3,8,4,20,14,3,6,17,26
+500,20261216100050978,20261216100050916,44,False,True,19,1,0,INCOMPLETE · 44 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,2,1,5,6,7,5,3,8,4,20,14,3,7,17,27
+500,20261216100050979,20261216100050916,45,False,True,19,1,0,INCOMPLETE · 45 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,3,1,5,6,7,5,3,8,4,20,15,3,7,18,27
+500,20261216100050980,20261216100050916,46,False,True,19,1,0,INCOMPLETE · 46 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,3,1,5,7,7,5,3,8,4,21,15,3,7,19,27
+500,20261216100050981,20261216100050916,47,False,True,19,1,0,INCOMPLETE · 47 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,1,5,7,7,5,3,8,4,21,16,3,7,20,27
+500,20261216100050982,20261216100050916,48,False,True,19,1,0,INCOMPLETE · 48 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,1,6,7,7,5,3,8,4,21,17,3,7,21,27
+500,20261216100050983,20261216100050916,49,False,True,19,1,0,INCOMPLETE · 49 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,2,6,7,7,5,3,8,4,22,17,3,7,22,27
+500,20261216100050984,20261216100050916,50,False,True,19,1,0,INCOMPLETE · 50 of 500 records · SPANS 19 MISSING PERIODS in 1 break,8,2,3,4,2,6,7,7,6,3,8,4,23,17,3,7,22,28
+500,20261216100050994,20261216100050916,51,False,True,28,2,0,INCOMPLETE · 51 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,4,2,7,7,7,6,3,8,4,23,18,3,7,23,28
+500,20261216100050995,20261216100050916,52,False,True,28,2,0,INCOMPLETE · 52 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,4,2,7,7,7,7,3,8,4,24,18,3,7,23,29
+500,20261216100050996,20261216100050916,53,False,True,28,2,0,INCOMPLETE · 53 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,4,2,7,7,7,7,3,8,5,24,19,3,7,23,30
+500,20261216100050997,20261216100050916,54,False,True,28,2,0,INCOMPLETE · 54 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,4 8,2,3,4,2,7,8,7,7,3,8,5,25,19,3,7,24,30
+500,20261216100050998,20261216100050916,55,False,True,28,2,0,INCOMPLETE · 55 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,4 6 8,2,3,4,2,7,8,7,8,3,8,5,26,19,3,7,24,31
+500,20261216100050999,20261216100050916,56,False,True,28,2,0,INCOMPLETE · 56 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,4,2,7,8,7,8,3,9,5,27,19,3,7,24,32
+500,20261216100051000,20261216100050916,57,False,True,28,2,0,INCOMPLETE · 57 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,4,2,8,8,7,8,3,9,5,27,20,3,7,25,32
+500,20261216100051001,20261216100050916,58,False,True,28,2,0,INCOMPLETE · 58 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,3,5,2,8,8,7,8,3,9,5,27,21,3,7,26,32
+500,20261216100051002,20261216100050916,59,False,True,28,2,0,INCOMPLETE · 59 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,8,2,4,5,2,8,8,7,8,3,9,5,27,21,4,7,27,32
+500,20261216100051003,20261216100050916,60,False,True,28,2,0,INCOMPLETE · 60 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2,4,5,2,8,8,7,9,3,9,5,28,21,4,7,27,33
+500,20261216100051004,20261216100050916,61,False,True,28,2,0,INCOMPLETE · 61 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2,4,5,2,8,8,8,9,3,9,5,28,21,4,8,27,34
+500,20261216100051005,20261216100050916,62,False,True,28,2,0,INCOMPLETE · 62 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,6,2,4,5,2,8,8,8,10,3,9,5,29,21,4,8,27,35
+500,20261216100051006,20261216100050916,63,False,True,28,2,0,INCOMPLETE · 63 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,6,2 7,4,5,3,8,8,8,10,3,9,5,30,21,4,8,28,35
+500,20261216100051007,20261216100050916,64,False,True,28,2,0,INCOMPLETE · 64 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,6,2 7,4,5,3,8,8,9,10,3,9,5,30,21,4,9,28,36
+500,20261216100051008,20261216100050916,65,False,True,28,2,0,INCOMPLETE · 65 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2 7,4,5,3,8,8,9,10,3,10,5,31,21,4,9,28,37
+500,20261216100051009,20261216100050916,66,False,True,28,2,0,INCOMPLETE · 66 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2,4,5,3,8,8,9,10,4,10,5,31,22,4,9,28,38
+500,20261216100051010,20261216100050916,67,False,True,28,2,0,INCOMPLETE · 67 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,5 6 8,2,4,5,3,8,8,10,10,4,10,5,31,22,4,10,28,39
+500,20261216100051011,20261216100050916,68,False,True,28,2,0,INCOMPLETE · 68 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,6,2,4,5,3,8,8,10,11,4,10,5,32,22,4,10,28,40
+500,20261216100051012,20261216100050916,69,False,True,28,2,0,INCOMPLETE · 69 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2,4,5,3,8,8,10,11,4,11,5,33,22,4,10,28,41
+500,20261216100051013,20261216100050916,70,False,True,28,2,0,INCOMPLETE · 70 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,2,4,6,3,8,8,10,11,4,11,5,33,23,4,10,29,41
+500,20261216100051014,20261216100050916,71,False,True,28,2,0,INCOMPLETE · 71 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,6 8,0 2 7,4,6,4,8,8,10,11,4,11,5,34,23,4,10,30,41
+500,20261216100051015,20261216100050916,72,False,True,28,2,0,INCOMPLETE · 72 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,8,0 2 7,4,6,4,8,8,10,11,4,12,5,35,23,4,10,30,42
+500,20261216100051016,20261216100050916,73,False,True,28,2,0,INCOMPLETE · 73 of 500 records · SPANS 28 MISSING PERIODS in 2 breaks,8,0 7,4,6,5,8,8,10,11,4,12,5,36,23,4,10,31,42
+500,20261216100051020,20261216100050916,74,False,True,31,3,0,INCOMPLETE · 74 of 500 records · SPANS 31 MISSING PERIODS in 3 breaks,8,0 7,4,6,5,8,9,10,11,4,12,5,37,23,4,10,32,42
+500,20261216100051021,20261216100050916,75,False,True,31,3,0,INCOMPLETE · 75 of 500 records · SPANS 31 MISSING PERIODS in 3 breaks,8,0 7,4,6,5,8,9,10,11,4,13,5,38,23,4,10,32,43
+500,20261216100051022,20261216100050916,76,False,True,31,3,0,INCOMPLETE · 76 of 500 records · SPANS 31 MISSING PERIODS in 3 breaks,8,0 7,4,6,6,8,9,10,11,4,13,5,39,23,4,10,33,43
+500,20261216100051023,20261216100050916,77,False,True,31,3,0,INCOMPLETE · 77 of 500 records · SPANS 31 MISSING PERIODS in 3 breaks,8,0 7,4,6,6,9,9,10,11,4,13,5,39,24,4,10,34,43
+500,20261216100051024,20261216100050916,78,False,True,31,3,0,INCOMPLETE · 78 of 500 records · SPANS 31 MISSING PERIODS in 3 breaks,8,0 7,4,6,6,9,9,10,11,4,14,5,40,24,4,10,34,44
+500,20261216100051025,20261216100050916,79,False,True,31,3,0,INCOMPLETE · 79 of 500 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,6,6,9,9,10,11,4,14,5,40,24,5,10,35,44
+500,20261216100051026,20261216100050916,80,False,True,31,3,0,INCOMPLETE · 80 of 500 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,6,7,9,9,10,11,4,14,5,41,24,5,10,36,44
+500,20261216100051027,20261216100050916,81,False,True,31,3,0,INCOMPLETE · 81 of 500 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,6,7,9,9,10,11,4,15,5,42,24,5,10,36,45
+500,20261216100051028,20261216100050916,82,False,True,31,3,0,INCOMPLETE · 82 of 500 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,7,7,9,9,10,11,4,15,5,42,25,5,10,37,45
+500,20261216100051029,20261216100050916,83,False,True,31,3,0,INCOMPLETE · 83 of 500 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,7,8,9,9,10,11,4,15,5,43,25,5,10,38,45
+500,20261216100051030,20261216100050916,84,False,True,31,3,0,INCOMPLETE · 84 of 500 records · SPANS 31 MISSING PERIODS in 3 breaks,8,7,5,7,8,9,9,10,12,4,15,5,44,25,5,10,38,46
+500,20261216100051035,20261216100050916,85,False,True,35,4,0,INCOMPLETE · 85 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,5,7,8,9,9,10,12,4,16,5,45,25,5,10,38,47
+500,20261216100051036,20261216100050916,86,False,True,35,4,0,INCOMPLETE · 86 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,5,7,8,9,9,10,13,4,16,5,46,25,5,10,38,48
+500,20261216100051037,20261216100050916,87,False,True,35,4,0,INCOMPLETE · 87 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,5,7,8,9,9,10,14,4,16,5,47,25,5,10,38,49
+500,20261216100051038,20261216100050916,88,False,True,35,4,0,INCOMPLETE · 88 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,5,8,8,9,9,10,14,4,16,5,47,26,5,10,39,49
+500,20261216100051039,20261216100050916,89,False,True,35,4,0,INCOMPLETE · 89 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,5,8,8,9,9,11,14,4,16,5,47,26,5,11,39,50
+500,20261216100051040,20261216100050916,90,False,True,35,4,0,INCOMPLETE · 90 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,6,8,8,9,9,11,14,4,16,5,47,26,6,11,40,50
+500,20261216100051041,20261216100050916,91,False,True,35,4,0,INCOMPLETE · 91 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,6,8,8,9,9,11,15,4,16,5,48,26,6,11,40,51
+500,20261216100051042,20261216100050916,92,False,True,35,4,0,INCOMPLETE · 92 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,6,8,9,9,9,11,15,4,16,5,49,26,6,11,41,51
+500,20261216100051043,20261216100050916,93,False,True,35,4,0,INCOMPLETE · 93 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,7,8,9,9,9,11,15,4,16,5,49,26,7,11,42,51
+500,20261216100051044,20261216100050916,94,False,True,35,4,0,INCOMPLETE · 94 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,7,8,9,9,9,11,15,4,16,6,49,27,7,11,42,52
+500,20261216100051045,20261216100050916,95,False,True,35,4,0,INCOMPLETE · 95 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,7,8,9,9,10,11,15,4,16,6,50,27,7,11,43,52
+500,20261216100051046,20261216100050916,96,False,True,35,4,0,INCOMPLETE · 96 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,7,8,9,9,10,11,16,4,16,6,51,27,7,11,43,53
+500,20261216100051047,20261216100050916,97,False,True,35,4,0,INCOMPLETE · 97 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,7,8,9,9,10,11,16,4,16,7,51,28,7,11,43,54
+500,20261216100051048,20261216100050916,98,False,True,35,4,0,INCOMPLETE · 98 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,7,8,9,10,10,11,16,4,16,7,51,29,7,11,44,54
+500,20261216100051049,20261216100050916,99,False,True,35,4,0,INCOMPLETE · 99 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,7,8,9,10,10,11,16,4,16,8,51,30,7,11,44,55
+500,20261216100051050,20261216100050916,100,False,True,35,4,0,INCOMPLETE · 100 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,8,8,9,10,10,11,16,4,16,8,51,30,8,11,45,55
+500,20261216100051051,20261216100050916,101,False,True,35,4,0,INCOMPLETE · 101 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,8,9,9,10,10,11,16,4,16,8,51,31,8,11,46,55
+500,20261216100051052,20261216100050916,102,False,True,35,4,0,INCOMPLETE · 102 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,8,9,9,11,10,11,16,4,16,8,51,32,8,11,47,55
+500,20261216100051053,20261216100050916,103,False,True,35,4,0,INCOMPLETE · 103 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,8,9,9,11,10,11,16,4,17,8,52,32,8,11,47,56
+500,20261216100051054,20261216100050916,104,False,True,35,4,0,INCOMPLETE · 104 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,8,9,9,12,10,11,16,4,17,8,52,33,8,11,48,56
+500,20261216100051055,20261216100050916,105,False,True,35,4,0,INCOMPLETE · 105 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,9,9,9,12,10,11,16,4,17,8,52,33,9,11,49,56
+500,20261216100051056,20261216100050916,106,False,True,35,4,0,INCOMPLETE · 106 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,9,9,9,13,10,11,16,4,17,8,52,34,9,11,50,56
+500,20261216100051057,20261216100050916,107,False,True,35,4,0,INCOMPLETE · 107 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,10,9,9,13,10,11,16,4,17,8,52,34,10,11,51,56
+500,20261216100051058,20261216100050916,108,False,True,35,4,0,INCOMPLETE · 108 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,10,10,9,13,10,11,16,4,17,8,52,35,10,11,52,56
+500,20261216100051059,20261216100050916,109,False,True,35,4,0,INCOMPLETE · 109 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,10,10,9,13,10,11,16,5,17,8,52,36,10,11,52,57
+500,20261216100051060,20261216100050916,110,False,True,35,4,0,INCOMPLETE · 110 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,10,10,9,13,10,11,16,5,18,8,53,36,10,11,52,58
+500,20261216100051061,20261216100050916,111,False,True,35,4,0,INCOMPLETE · 111 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,10,10,9,13,10,11,16,5,18,9,53,37,10,11,52,59
+500,20261216100051062,20261216100050916,112,False,True,35,4,0,INCOMPLETE · 112 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,10,10,9,13,10,11,17,5,18,9,54,37,10,11,52,60
+500,20261216100051063,20261216100050916,113,False,True,35,4,0,INCOMPLETE · 113 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,10,10,10,13,10,11,17,5,18,9,55,37,10,11,53,60
+500,20261216100051064,20261216100050916,114,False,True,35,4,0,INCOMPLETE · 114 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,8,7,10,10,10,13,10,12,17,5,18,9,55,37,10,12,53,61
+500,20261216100051065,20261216100050916,115,False,True,35,4,0,INCOMPLETE · 115 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,10,10,10,13,10,12,18,5,18,9,56,37,10,12,53,62
+500,20261216100051066,20261216100050916,116,False,True,35,4,0,INCOMPLETE · 116 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6 8,7,10,11,10,13,10,12,18,5,18,9,56,38,10,12,54,62
+500,20261216100051067,20261216100050916,117,False,True,35,4,0,INCOMPLETE · 117 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,10,11,10,13,10,12,19,5,18,9,57,38,10,12,54,63
+500,20261216100051068,20261216100050916,118,False,True,35,4,0,INCOMPLETE · 118 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,10,11,10,13,11,12,19,5,18,9,58,38,10,12,55,63
+500,20261216100051069,20261216100050916,119,False,True,35,4,0,INCOMPLETE · 119 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,10,11,10,13,11,13,19,5,18,9,58,38,10,13,55,64
+500,20261216100051070,20261216100050916,120,False,True,35,4,0,INCOMPLETE · 120 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,10,11,10,13,11,13,19,6,18,9,58,39,10,13,55,65
+500,20261216100051071,20261216100050916,121,False,True,35,4,0,INCOMPLETE · 121 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,11,11,10,13,11,13,19,6,18,9,58,39,11,13,56,65
+500,20261216100051072,20261216100050916,122,False,True,35,4,0,INCOMPLETE · 122 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,11,11,11,13,11,13,19,6,18,9,59,39,11,13,57,65
+500,20261216100051073,20261216100050916,123,False,True,35,4,0,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,6,7,12,11,11,13,11,13,19,6,18,9,59,39,12,13,58,65

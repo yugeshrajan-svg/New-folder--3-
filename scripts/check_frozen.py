@@ -6,6 +6,7 @@ import json
 import os
 import sqlite3
 import subprocess
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -26,12 +27,15 @@ def _record_count(path: Path) -> int | None:
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "executable",
-        nargs="?",
-        type=Path,
-        default=root / "dist" / "phase2" / "WinGoAIResearch" / "WinGoAIResearch.exe",
-    )
+    if os.name == "nt":
+        default = root / "dist" / "release" / "WinGoAIResearch" / "WinGoAIResearch.exe"
+    elif sys.platform == "darwin":
+        default = (
+            root / "dist" / "release" / "WinGo AI Research.app" / "Contents" / "MacOS"
+        ) / "WinGoAIResearch"
+    else:
+        default = root / "dist" / "release" / "WinGoAIResearch" / "WinGoAIResearch"
+    parser.add_argument("executable", nargs="?", type=Path, default=default)
     executable = parser.parse_args().executable.resolve()
     if not executable.is_file():
         raise SystemExit(f"Build the executable first: {executable}")
@@ -82,9 +86,41 @@ def main() -> int:
             exported = list(csv.DictReader(handle))
         if len(exported) != 4 or not any(r["timestamp_kind"] == "collection" for r in exported):
             raise RuntimeError("Frozen JSON/export metadata check failed")
-        extension = executable.parent / "_internal" / "chrome_extension" / "manifest.json"
-        if not extension.is_file():
+        places = (
+            executable.parent / "_internal",  # Windows and Linux folders
+            executable.parent.parent / "Resources",  # macOS app bundle
+            executable.parent.parent / "Frameworks",
+        )
+        if not any((place / "chrome_extension" / "manifest.json").is_file() for place in places):
             raise RuntimeError("Packaged Chrome extension is missing")
+        # Every one of the 19 model types finds its libraries inside the package. The
+        # windowed Windows executable has no console, so results are read from files.
+        diagnostics_root = Path(temp) / "diagnostics"
+        result = subprocess.run(
+            [
+                str(executable),
+                "diagnostics",
+                "--db",
+                str(database),
+                "--output-dir",
+                str(diagnostics_root),
+            ],
+            env=environment,
+            capture_output=True,
+            timeout=120,
+            creationflags=creation_flags,
+        )
+        reports = list(diagnostics_root.glob("*/diagnostics.json"))
+        if result.returncode or len(reports) != 1:
+            raise RuntimeError(f"Frozen diagnostics failed: exit {result.returncode}")
+        written = json.loads(reports[0].read_text(encoding="utf-8"))
+        models = written["health"]["models"]["models"]
+        missing = [row["title"] for row in models if row["status"] == "not installed"]
+        if len(models) != 19 or missing:
+            raise RuntimeError(f"Frozen model types unavailable: {missing or len(models)}")
+        unknown = [name for name, found in written["packages"].items() if not found]
+        if unknown or not written["application"]["frozen"]:
+            raise RuntimeError(f"Frozen library versions unknown: {unknown}")
         research_source = Path(temp) / "research.csv"
         with research_source.open("w", encoding="utf-8", newline="") as handle:
             writer = csv.writer(handle)
@@ -135,6 +171,23 @@ def main() -> int:
             for test in research_report["statistics"]["randomness_tests"]["tests"]
         ):
             raise RuntimeError("Frozen statistical tests unavailable; verify SciPy/NumPy packaging")
+        feature_output = Path(temp) / "features"
+        result = subprocess.run(
+            [
+                *(str(executable), "feature-research", "--db", str(research_db)),
+                *("--output-dir", str(feature_output), "--reorderings", "19"),
+            ],
+            env=environment,
+            capture_output=True,
+            timeout=60,
+            creationflags=creation_flags,
+        )
+        reports = list(feature_output.glob("features_*/report.json"))
+        if result.returncode or len(reports) != 1:
+            raise RuntimeError("Frozen feature research failed")
+        feature_report = json.loads(reports[0].read_text(encoding="utf-8"))
+        if feature_report["features"]["total"] != 618 or not feature_report["up_to_date"]:
+            raise RuntimeError("Frozen feature generation is incorrect")
         gui_database = Path(temp) / "gui.sqlite3"
         process = subprocess.Popen(
             [str(executable), "gui", "--db", str(gui_database)],
@@ -149,7 +202,8 @@ def main() -> int:
                 if _record_count(gui_database) == 0:
                     print(
                         "PASS: frozen CSV/JSON import, export, backup, "
-                        "timezone, extension, statistical research, prediction ledger, GUI startup"
+                        "timezone, extension, 19 model types, statistical research, "
+                        "prediction ledger, feature research, GUI startup"
                     )
                     return 0
                 time.sleep(0.1)

@@ -1,0 +1,103 @@
+{
+  "created_at": "2026-12-16T14:39:15+00:00",
+  "settings": {
+    "unbroken_runs": [
+      20,
+      30,
+      23,
+      11,
+      39
+    ],
+    "past_results": 10,
+    "reorderings": 199,
+    "significance": 0.05
+  },
+  "features_per_record": 618,
+  "noise": {
+    "histories_with_any_false_alarm": {
+      "count": 15,
+      "of": 400,
+      "share": 0.0375,
+      "interval_95": [
+        0.02285502981471087,
+        0.06094384244451341
+      ]
+    },
+    "designed_limit": 0.05,
+    "average_pairs_tested": 2561.54,
+    "unadjusted_false_alarms_per_history": 141.985,
+    "histories_with_a_share_outside_its_interval": {
+      "number": {
+        "count": 26,
+        "of": 400,
+        "share": 0.065,
+        "interval_95": [
+          0.044740481896200376,
+          0.0935352141746376
+        ]
+      },
+      "exact_colour": {
+        "count": 20,
+        "of": 400,
+        "share": 0.05,
+        "interval_95": [
+          0.03259742983714726,
+          0.07596363506371961
+        ]
+      },
+      "colour_membership": {
+        "count": 21,
+        "of": 400,
+        "share": 0.0525,
+        "interval_95": [
+          0.03459152835792041,
+          0.07892197507127498
+        ]
+      },
+      "size": {
+        "count": 16,
+        "of": 400,
+        "share": 0.04,
+        "interval_95": [
+          0.02476906306971176,
+          0.06398224771784104
+        ]
+      }
+    }
+  },
+  "planted_signals_found": {
+    "Big/Small alternates 80% of the time": {
+      "count": 82,
+      "of": 100,
+      "share": 0.82,
+      "interval_95": [
+        0.7333264161369927,
+        0.8829977450105365
+      ]
+    },
+    "Number repeats the last result 40% of the time": {
+      "count": 75,
+      "of": 100,
+      "share": 0.75,
+      "interval_95": [
+        0.656955364519384,
+        0.8245478863771232
+      ]
+    },
+    "Number repeats the result 3 rounds back 50% of the time": {
+      "count": 64,
+      "of": 100,
+      "share": 0.64,
+      "interval_95": [
+        0.5423540245160874,
+        0.7272877959859567
+      ]
+    }
+  },
+  "random_import_order": {
+    "histories": 50,
+    "same_as_full_calculation": 50,
+    "unchanged_by_future_results": 50
+  },
+  "passed": true
+}

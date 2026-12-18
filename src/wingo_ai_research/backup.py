@@ -39,10 +39,13 @@ class BackupManager:
         directory: str | Path | None = None,
         *,
         keep: int = 10,
+        keep_days: int = 7,
         timeout: float = 15,
     ):
         if type(keep) is not int or keep < 1:
             raise ValueError("Backup retention must be a positive integer.")
+        if type(keep_days) is not int or keep_days < 0:
+            raise ValueError("Daily backup retention must be a nonnegative integer.")
         if timeout <= 0:
             raise ValueError("Backup timeout must be positive.")
         self.repository = repository
@@ -52,6 +55,7 @@ class BackupManager:
             else repository.path.parent / "backups"
         )
         self.keep = keep
+        self.keep_days = keep_days
         self.timeout = timeout
         digest = hashlib.sha256(str(repository.path).encode("utf-8")).hexdigest()[:8]
         stem = re.sub(r"[^A-Za-z0-9_-]", "_", repository.path.stem)[:40] or "history"
@@ -76,6 +80,27 @@ class BackupManager:
     def latest_backup(self) -> Path | None:
         backups = self._backups()
         return backups[0] if backups else None
+
+    def outdated(self) -> bool:
+        """Whether something was saved to the database since the newest backup began."""
+        path = self.repository.path
+        if not path.is_file():
+            return False
+        latest = self.latest_backup()
+        if latest is None:
+            return True
+        files = (path, path.with_name(path.name + "-wal"))
+        saved = max(file.stat().st_mtime_ns for file in files if file.is_file())
+        return saved >= latest.stat().st_mtime_ns
+
+    def _expired(self) -> list[Path]:
+        """Older than the newest few, and not the last backup of one of the recent days."""
+        regular = [path for path in self._backups() if "__pre-migration__" not in path.name]
+        daily: dict[str, Path] = {}
+        for path in regular:  # newest first
+            daily.setdefault(path.name.removeprefix(self.prefix)[:8], path)
+        kept = {*regular[: self.keep], *list(daily.values())[: self.keep_days]}
+        return [path for path in regular if path not in kept]
 
     def ensure_backup(
         self, *, reason: str = "daily", max_age: timedelta = timedelta(days=1)
@@ -110,6 +135,7 @@ class BackupManager:
         target = self.directory / f"{self.prefix}{stamp}__{safe_reason}__{uuid.uuid4().hex}.sqlite3"
         temporary: Path | None = None
         source = destination = None
+        started = time.time_ns()
         try:
             self.directory.mkdir(parents=True, exist_ok=True)
             descriptor, name = tempfile.mkstemp(
@@ -136,10 +162,11 @@ class BackupManager:
             source = None
             with temporary.open("r+b") as handle:
                 os.fsync(handle.fileno())
+            # Dated by its start, so a commit during the copy still counts as newer.
+            os.utime(temporary, ns=(started, started))
             os.replace(temporary, target)
             temporary = None
-            regular = [path for path in self._backups() if "__pre-migration__" not in path.name]
-            for obsolete in regular[self.keep :]:
+            for obsolete in self._expired():
                 try:
                     obsolete.unlink()
                 except OSError:

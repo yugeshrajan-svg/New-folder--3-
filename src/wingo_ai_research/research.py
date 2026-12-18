@@ -372,6 +372,8 @@ def research_csv(
         "comparison_before_import": comparison,
         "import_result": asdict(outcome.insertion),
         "backup_warning": outcome.backup_warning,
+        "feature_warning": outcome.feature_warning,
+        "learning_warning": outcome.learning_warning,
         "original_file_not_deleted_or_rewritten": True,
     }
     try:

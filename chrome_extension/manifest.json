@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "WinGo AI Research — Displayed History",
-  "version": "0.2.0",
+  "version": "0.6.0",
+  "minimum_chrome_version": "120",
   "description": "Read visible historical table rows from a page you explicitly authorize and save locally.",
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": ["activeTab", "scripting", "storage", "alarms", "nativeMessaging"],
   "host_permissions": ["http://127.0.0.1/*"],
   "background": {"service_worker": "background.js"},
   "action": {"default_title": "WinGo displayed history", "default_popup": "popup.html"},

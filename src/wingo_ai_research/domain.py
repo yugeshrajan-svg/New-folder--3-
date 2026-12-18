@@ -2,12 +2,53 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
 MAX_PERIOD_DIGITS = 64
 COLOURS = frozenset({"red", "green", "violet", "red+violet", "green+violet"})
 SIZES = frozenset({"small", "big"})
+_HISTORY_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}\Z")
+
+
+def history_identifier(value: str, field_name: str) -> str:
+    if not isinstance(value, str) or not _HISTORY_ID.fullmatch(value):
+        raise ValueError(
+            f"{field_name} must be 1–128 characters using letters, digits, . _ : or -."
+        )
+    return value
+
+
+@dataclass(frozen=True, slots=True)
+class HistoricalBatch:
+    """Validated provenance for one externally received batch."""
+
+    source_id: str
+    collected_at: datetime
+    game_id: str | None = None
+    batch_id: str | None = None
+    payload_sha256: str | None = None
+    invalid_rows: int = 0
+
+    def __post_init__(self) -> None:
+        history_identifier(self.source_id, "Source ID")
+        if self.game_id is not None:
+            history_identifier(self.game_id, "Game ID")
+        if self.batch_id is not None:
+            history_identifier(self.batch_id, "Batch ID")
+            if not isinstance(self.payload_sha256, str) or not re.fullmatch(
+                r"[0-9a-f]{64}", self.payload_sha256
+            ):
+                raise ValueError("An identified batch needs a SHA-256 payload digest.")
+        if not isinstance(self.collected_at, datetime) or self.collected_at.utcoffset() is None:
+            raise ValueError("Collection timestamp must include a timezone.")
+        try:
+            object.__setattr__(self, "collected_at", self.collected_at.astimezone(UTC))
+        except (ValueError, OverflowError) as exc:
+            raise ValueError("Collection timestamp cannot be normalized to UTC.") from exc
+        if type(self.invalid_rows) is not int or self.invalid_rows < 0:
+            raise ValueError("Invalid-row count must be a nonnegative integer.")
 
 
 @dataclass(frozen=True, slots=True)

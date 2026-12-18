@@ -84,3 +84,126 @@ The storage agent additionally ran 120 concurrent initializations across 20 temp
 Key installed versions: PySide6 6.12.1, PyInstaller 6.22.3, pytest 9.2.0, pytest-qt 4.5.0, Ruff 0.17.7, NumPy 2.5.5, Pandas 3.1.2, Scikit-learn 1.10.0, XGBoost 3.4.1. The exact environment is recorded in [requirements-lock.txt](requirements-lock.txt). Modeling dependencies were installed, but no model-training or prediction behavior is claimed for Phase 1.
 
 The executable is `dist/WinGoAIResearch/WinGoAIResearch.exe`; its accompanying `_internal` directory is required. Frozen startup was tested on this development machine using Qt's offscreen platform. Visible-window behavior on a separate clean Windows installation remains untested. PyInstaller's warning report contains platform-conditional standard-library imports and a `collections.abc` module-graph warning; the exercised frozen paths, including code that imports `collections.abc`, ran successfully.
+
+## Phase 3 Section 1: pattern analysis (2026-12-16)
+
+Checked on macOS with Python 3.13 in a clean environment. **Not yet checked on Windows, and the packaged `.exe` has not been rebuilt.**
+
+- 440 Python tests passed and 2 Windows-only tests were skipped. 83 of the passing tests are new; no existing test was changed. 14 JavaScript tests passed. Ruff lint and format checks passed.
+- `analyze-db` run with the previous and the new code on the same records gave identical statistics, random-reference results, and features, targets, transitions and ordered-history CSV files.
+- The database file is byte-for-byte unchanged by a pattern analysis (automated test).
+- False alarms: 300 simulated random histories with this dataset's gap layout (54 tests each, 1,999 reorderings) raised any flag in 2% of cases, against a 5% target. Planted alternation and a planted shift were both flagged.
+- Speed: about 1 second for 123 records, 19 seconds for 20,000 and 41 seconds for 100,000.
+
+Result on the 123 stored records: 54 patterns tested, 0 unusual after adjustment. Only windows of 5, 10 and 20 are free of missing periods. 50 and 100 span 4 and 16 missing periods; 500 is incomplete with 123 records.
+
+Remaining limits: period order is still an unverified stand-in for event order, and 123 records can only reveal strong patterns. The Phase 2 report and its notice still say that Phase 3 has not started, because existing tests fix that wording.
+
+## Phase 3B: automatic features and statistical checks (2026-12-16)
+
+Checked on macOS with Python 3.13. **Not yet checked on Windows, and the packaged `.exe` has not been rebuilt.**
+
+- 534 Python tests passed and 2 Windows-only tests were skipped. 94 of the passing tests are new; no existing test was changed. 14 JavaScript tests passed. Ruff lint and format checks passed.
+- `analyze-db` run with the original Phase 2 code and the new code on the same records gave identical statistics, predictions and CSV files, apart from the random run ID.
+- Feature values match a separate, literal reference calculation in the tests. Changing a result never changes its own row or any earlier row.
+- Six deliberate faults were planted in a copy of the code: three ways of reading the result being described, joining separated runs, skipping the correction for many pairs, and dropping red from red+violet. The tests caught all six.
+- `scripts/check_frozen.py` now also runs `feature-research`. It passed against the source code through a stand-in launcher, not against a packaged build.
+
+Random-data validation, saved in [docs/phase3b-validation.json](docs/phase3b-validation.json), uses synthetic histories with the same unbroken runs as the stored records (20, 30, 23, 11 and 39):
+
+| Check | Result |
+| --- | --- |
+| Pure-noise histories with any feature flagged | 15 of 400 (3.8%; the limit is 5%) |
+| Links that look unusual per noise history without the correction | 142 on average |
+| Planted: Big/Small alternates 80% of the time | found in 82 of 100 |
+| Planted: number repeats the last result 40% of the time | found in 75 of 100 |
+| Planted: number repeats the result 3 rounds back 50% of the time | found in 64 of 100 |
+| Records imported in random order, with duplicates, match a full calculation | 50 of 50 |
+
+Result on the 123 stored records: 618 features per record; 2,639 feature and outcome pairs tested on 73 rows, 0 unusual. All 12 standard tests were consistent with chance, and every share was inside its interval.
+
+Speed of the automatic refresh: 0.01 seconds for 123 records. On synthetic histories of 20,000 and 100,000 records, the first calculation took 1.1 and 5.3 seconds and adding one record took 0.1 and 0.5 seconds. The check against chance takes about 5 seconds on 123 records.
+
+Remaining limits: period order is still an unverified stand-in for event order. 123 records can only reveal strong effects, and there are more features than rows in every training set. Importing files under different names starts a new run at each change of name, because the app does not assume they come from the same game.
+
+## Phase 3C: error analysis and self-learning (2026-12-16)
+
+Essential checks only, on macOS with Python 3.13. **Comprehensive testing, the Windows build and security verification are deferred to Phase 7, as requested. `scripts/check_frozen.py` does not cover the new commands yet.**
+
+- 567 Python tests passed and 2 Windows-only tests were skipped. 33 of the passing tests are new; no existing test was changed. 14 JavaScript tests passed. Ruff lint and format checks passed.
+- Tests confirm that changing later results never changes an earlier prediction, that nothing crosses a missing period, that stored predictions and results cannot be changed or deleted, that an interrupted training continues, and that a damaged model is rolled back.
+- A backup of the database contained all 300 evaluations.
+
+Simulation on synthetic histories of 600 rounds, with four training cycles each (after 200, 320, 440 and 600 rounds):
+
+| History | Histories where any model was promoted |
+| --- | --- |
+| Purely random | 0 of 300 (the design limit is 5%) |
+| Planted: 30% of rounds follow the last number by a fixed rule | 60 of 60 |
+| Planted: 15% of rounds follow it | 3 of 60 |
+
+Result on a copy of the 123 stored records: trained on 63 rounds, tested on 50, 300 predictions from 6 models. The challenger (Big/Small pattern) fitted the results 0.91 times as well as equal chances, where 40 times is required, so equal chances stays champion. No model beat it, and the number of misses was within what chance alone gives for every model.
+
+Speed: about 0.5 seconds for the stored records, and 2.4 seconds on 20,000 synthetic records with 1,000 test rounds.
+
+Remaining limits: weak patterns need far more records, as the 15% row shows. The next automatic training needs 100 more evaluable rounds. Period order is still an unverified stand-in for event order. The database triggers protect against changes made through SQLite, not against someone replacing the file or removing the triggers.
+
+## Phase 3D: advanced models and background training (2026-12-16)
+
+Essential checks only, on macOS with Python 3.13. **Comprehensive testing, the Windows build and security scanning are deferred to Phase 7, as requested.**
+
+- 626 Python tests passed and 2 Windows-only tests were skipped. 59 of the passing tests are new; no existing test was changed. 14 JavaScript tests passed. Ruff lint and format checks passed.
+- With only the base packages on Python 3.11, the 3C and 3D tests passed too; the 19 that need a modelling package were skipped.
+- Tests confirm that later results never change an earlier prediction, that feature selection sees training rows only, that colour and Big/Small always follow from the number probabilities, that models wait for their minimum data, and that a stopped, crashed or killed training recovers.
+- The saved forests and gradient boosting give scikit-learn's own probabilities. The GRU and LSTM match PyTorch's outputs and gradients to about 1e-16.
+- The chance levels were confirmed by counting over all ten numbers.
+
+Simulations with the advanced models active:
+
+| History | Result |
+| --- | --- |
+| Purely random, 4,000 rounds, 3 cycles each | 0 of 60 promoted any model |
+| Planted rule on two earlier results, 6,000 rounds, 1 cycle | 12 of 12 promoted a model: Random Forest 10 times, CatBoost and Extra Trees once each |
+
+The six older models alone also found the planted rule in 12 of 12 histories, with a weaker fit: log loss on later tuning rounds was about 2.24 instead of 2.22 (equal chances: 2.30).
+
+Result on a copy of the 123 stored records: unchanged from Phase 3C. 98 rounds can be used for training, so all 13 advanced types wait for data. Equal chances stays champion and no model beat it.
+
+Speed on 20,000 random rounds with all 19 types: about 30 seconds on Light and 90 seconds on Balanced. The window never paused for more than 0.16 seconds. The database grew by 14 MB.
+
+Remaining limits: graphics card training is untested. The worker process has not run on Windows or from the executable, which does not contain the modelling packages. The minimum data sizes are project choices, not guarantees. Period order is still an unverified stand-in for event order.
+
+## Phase 7: integration, compatibility and desktop packages, version 0.7.0 (2026-12-17)
+
+Phases 7A–7E were built with essential checks only. Phase 7F then ran every test together on macOS 26.6 (Apple silicon). All data used was synthetic or simulated.
+
+**Functional**
+
+- Python 3.13.18, 3.12.16 and 3.11.18 each gave 700 passed and 2 skipped (Windows-only path tests). 8 of the 700 tests are new; no existing test was changed. The 20 extension tests passed (Node 26). Ruff lint and format checks passed.
+- macOS APP: `scripts/build_release.py` built `WinGo AI Research.app` (266 MB; zip 112 MB with a matching SHA-256). `check_frozen.py` passed: import, export, backup, research, the 618 features, GUI start, all 19 model types available, and every library version known. The bundle's ad hoc signature verifies, and the app runs from the extracted zip.
+- The packaged app's own training process trained all 19 model types (including XGBoost, LightGBM, CatBoost, GRU and LSTM) on 8,000 synthetic rounds in 11 seconds on Light.
+
+**Security**
+
+- Bandit found no high-severity issue. Its 15 medium findings are SQL built from fixed names or `?` placeholders, except for one: diagnostics failed on a table name containing a quote. That is fixed and covered by a test.
+- pip-audit found no known vulnerability in the requirement ranges or in the 50 installed packages.
+- 21 malformed or unauthorised requests to the local receiver were all rejected with the right status, and none was imported. They covered a missing, wrong or doubled token, a foreign Host (DNS rebinding), a web or foreign extension Origin, oversized, negative or chunked bodies, bad, duplicate-key, NaN or deeply nested JSON, a short body and an unauthorised page. 12 idle connections were capped at 8 and cleared after 3 seconds.
+- The extension needs only `activeTab`, `scripting` and `storage` and may contact only 127.0.0.1. It has a strict CSP and no `eval`, `innerHTML` or remote URLs. Diagnostics and settings hold no token, and an address with credentials is stored without query and fragment. HawkScan could not run: no runtime or API key.
+
+**Performance** (synthetic data)
+
+| Operation | Time |
+| --- | --- |
+| Command-line import of 100,000 rounds, including backup and the 618 features | 55 s |
+| Database status, 100,000 rounds | 0.06 s |
+| Learning dashboard, 100,000 rounds | 2.1 s (2.8 s with the full integrity check) |
+| Diagnostics export, 100,000 rounds | 2.8 s |
+| Learning dashboard / diagnostics, 101,170 stored predictions | 4.2–4.4 s / 4.5 s |
+
+**Found and fixed in 7F**
+
+- A new layout test ran a full pattern analysis inside the test process. That left the process about 500 MB larger, so a later, unchanged test exceeded the Light memory limit (1,024 MB) and was stopped as "limited". The test now uses a smaller real report.
+- The packaged app lacked the libraries' version information, so its diagnostics reported XGBoost, scikit-learn and others as unknown. The metadata is now bundled and checked.
+- The frozen check read the model list from the console, which the windowed Windows EXE does not have. It now reads the diagnostics file.
+
+Remaining limits: the Windows EXE has not been built or run, because PyInstaller cannot cross-compile; `.github/workflows/build-packages.yml` builds and checks it on Windows when started by hand. The packages are not code-signed or notarized. Loading the extension into a real Chrome window needs a user's click and was not automated; the extension, receiver and simulator tests cover its parts. Graphics card training remains untested.

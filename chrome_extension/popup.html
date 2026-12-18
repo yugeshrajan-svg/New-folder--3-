@@ -7,14 +7,49 @@
 </head>
 <body>
   <h1>Displayed history</h1>
-  <p>Read visible completed rows from this page into your local research database.</p>
-  <label>Desktop bridge address<input id="endpoint" value="http://127.0.0.1:8765" autocomplete="off"></label>
-  <label>Session token from desktop<input id="token" type="password" autocomplete="off" spellcheck="false"></label>
-  <label>Visible history table CSS selector<input id="selector" value="table" spellcheck="false"></label>
-  <label class="permission"><input id="authorized" type="checkbox">I have permission to collect the displayed history from this page.</label>
-  <div class="buttons"><button id="start">Start displayed collection</button><button id="stop">Stop</button></div>
-  <p id="status" role="status">Not started</p>
-  <p class="note">Reads every 10 seconds while the authorized tab is visible. No clicks, pagination, website requests, or hidden data access.</p>
+  <p>Send completed rows from the authorized tab to your local research database.</p>
+  <label>Desktop bridge address<input id="endpoint" value="http://127.0.0.1:8765" autocomplete="off" spellcheck="false"></label>
+  <label>Desktop token (optional for a registered simulator)<input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+  <label>History container selector<input id="selector" value="table" spellcheck="false"></label>
+  <details id="layout-settings">
+    <summary>History layout</summary>
+    <label>Layout<select id="layout-mode">
+      <option value="auto">Automatic: table or repeated rows</option>
+      <option value="table">HTML table only</option>
+      <option value="rows">Repeated rows (DIV layout)</option>
+    </select></label>
+    <label>Row selector (optional)<input id="row-selector" placeholder="found automatically" spellcheck="false"></label>
+    <label>Cell selector inside a row (optional)<input id="cell-selector" placeholder="the row's child elements" spellcheck="false"></label>
+    <label>Colour from<select id="colour-source">
+      <option value="auto">Automatic: text, otherwise visual indicators</option>
+      <option value="text">Text only</option>
+      <option value="indicator">Visual indicators only</option>
+    </select></label>
+    <label>Column order when there is no header (optional)<input id="columns" placeholder="period, number, big/small, colour" spellcheck="false"></label>
+    <p class="note">A colour read from indicators is kept only when it matches the number under the standard 0–9 profile.</p>
+  </details>
+  <label>Synchronization interval in seconds<input id="interval" type="number" min="2" max="300" step="1" value="10" required></label>
+  <label class="permission"><input id="authorized" type="checkbox"> I have permission to collect this displayed history.</label>
+  <div class="buttons">
+    <button id="start" type="button">Start Collection</button>
+    <button id="stop" type="button">Stop Collection</button>
+  </div>
+  <dl aria-live="polite">
+    <dt>Connection</dt><dd id="connection">Stopped</dd>
+    <dt>Pairing</dt><dd id="pairing">—</dd>
+    <dt>Synchronization</dt><dd id="status" role="status">Not started</dd>
+    <dt>Last successful sync</dt><dd id="last-sync">—</dd>
+    <dt>Database records</dt><dd id="database-count">—</dd>
+    <dt>Latest completed period</dt><dd id="latest-period">—</dd>
+    <dt>Database period gaps</dt><dd id="database-gaps">—</dd>
+    <dt>Last batch</dt><dd id="counts">—</dd>
+    <dt>Visible scan</dt><dd id="visible">—</dd>
+    <dt>Layout</dt><dd id="layout-diagnostics">—</dd>
+    <dt>Recovery queue</dt><dd id="pending">Empty</dd>
+  </dl>
+  <p id="error" role="alert" hidden></p>
+  <p class="note">The interval takes effect on Start. Stop keeps queued records for the next pairing.</p>
+  <script src="extraction.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

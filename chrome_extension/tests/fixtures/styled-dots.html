@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Synthetic test page: colour shown by fill only, by data attributes, by labels, or as text. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Synthetic styled indicators</title>
+  <style>
+    body { margin: 0; font: 14px sans-serif; }
+    ul { list-style: none; margin: 12px; padding: 0; width: 520px; }
+    li { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; padding: 3px; }
+    i { display: inline-block; width: 12px; height: 12px; border-radius: 6px; margin-right: 2px; }
+  </style>
+</head>
+<body>
+  <ul id="results">
+    <li><span>Issue Number</span><span>Result</span><span>Size</span><span>Colour</span></li>
+    <li><span>301</span><span>1</span><span>Small</span><span><i style="background: #16a34a"></i></span></li>
+    <li><span>302</span><span>0</span><span>Small</span><span><i data-colour="red"></i><i aria-label="Violet"></i></span></li>
+    <li><span>303</span><span>8</span><span>Big</span><span>Red</span></li>
+    <li><span>304</span><span>5</span><span>Big</span><span><i style="background: rgb(34, 197, 94)"></i><i style="background: #9333ea"></i></span></li>
+    <li><span>305</span><span>6</span><span>Big</span><span><i style="background: #9ca3af"></i></span></li>
+    <li><span>306</span><span>2</span><span>Small</span><span><i style="background: rgba(229, 72, 77, 0.2)"></i></span></li>
+  </ul>
+  <script src="../../extraction.js"></script>
+  <script src="harness.js"></script>
+</body>
+</html>

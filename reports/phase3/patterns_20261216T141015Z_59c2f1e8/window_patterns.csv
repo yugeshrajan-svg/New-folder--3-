@@ -1,0 +1,232 @@
+window,window_label,complete,field,pattern,value
+5,Complete · 5 of 5 records · no missing periods,True,number,ABAB,0
+5,Complete · 5 of 5 records · no missing periods,True,number,AABB,0
+5,Complete · 5 of 5 records · no missing periods,True,number,ABB,0
+5,Complete · 5 of 5 records · no missing periods,True,number,ABBB,0
+5,Complete · 5 of 5 records · no missing periods,True,number,ABCABC,0
+5,Complete · 5 of 5 records · no missing periods,True,number,ABCDABCD,0
+5,Complete · 5 of 5 records · no missing periods,True,number,Mirror ABA,1
+5,Complete · 5 of 5 records · no missing periods,True,number,Mirror ABBA,0
+5,Complete · 5 of 5 records · no missing periods,True,number,Mirror 5 wide,0
+5,Complete · 5 of 5 records · no missing periods,True,number,Mirror 6 wide,0
+5,Complete · 5 of 5 records · no missing periods,True,number,Longest streak,1
+5,Complete · 5 of 5 records · no missing periods,True,colour,ABAB,0
+5,Complete · 5 of 5 records · no missing periods,True,colour,AABB,0
+5,Complete · 5 of 5 records · no missing periods,True,colour,ABB,0
+5,Complete · 5 of 5 records · no missing periods,True,colour,ABBB,0
+5,Complete · 5 of 5 records · no missing periods,True,colour,ABCABC,0
+5,Complete · 5 of 5 records · no missing periods,True,colour,ABCDABCD,0
+5,Complete · 5 of 5 records · no missing periods,True,colour,Mirror ABA,1
+5,Complete · 5 of 5 records · no missing periods,True,colour,Mirror ABBA,0
+5,Complete · 5 of 5 records · no missing periods,True,colour,Mirror 5 wide,0
+5,Complete · 5 of 5 records · no missing periods,True,colour,Mirror 6 wide,0
+5,Complete · 5 of 5 records · no missing periods,True,colour,Longest streak,1
+5,Complete · 5 of 5 records · no missing periods,True,size,ABAB,0
+5,Complete · 5 of 5 records · no missing periods,True,size,AABB,1
+5,Complete · 5 of 5 records · no missing periods,True,size,ABB,1
+5,Complete · 5 of 5 records · no missing periods,True,size,ABBB,1
+5,Complete · 5 of 5 records · no missing periods,True,size,ABCABC,0
+5,Complete · 5 of 5 records · no missing periods,True,size,ABCDABCD,0
+5,Complete · 5 of 5 records · no missing periods,True,size,Mirror ABA,0
+5,Complete · 5 of 5 records · no missing periods,True,size,Mirror ABBA,0
+5,Complete · 5 of 5 records · no missing periods,True,size,Mirror 5 wide,0
+5,Complete · 5 of 5 records · no missing periods,True,size,Mirror 6 wide,0
+5,Complete · 5 of 5 records · no missing periods,True,size,Longest streak,3
+10,Complete · 10 of 10 records · no missing periods,True,number,ABAB,0
+10,Complete · 10 of 10 records · no missing periods,True,number,AABB,0
+10,Complete · 10 of 10 records · no missing periods,True,number,ABB,0
+10,Complete · 10 of 10 records · no missing periods,True,number,ABBB,0
+10,Complete · 10 of 10 records · no missing periods,True,number,ABCABC,0
+10,Complete · 10 of 10 records · no missing periods,True,number,ABCDABCD,0
+10,Complete · 10 of 10 records · no missing periods,True,number,Mirror ABA,2
+10,Complete · 10 of 10 records · no missing periods,True,number,Mirror ABBA,0
+10,Complete · 10 of 10 records · no missing periods,True,number,Mirror 5 wide,0
+10,Complete · 10 of 10 records · no missing periods,True,number,Mirror 6 wide,0
+10,Complete · 10 of 10 records · no missing periods,True,number,Longest streak,1
+10,Complete · 10 of 10 records · no missing periods,True,colour,ABAB,0
+10,Complete · 10 of 10 records · no missing periods,True,colour,AABB,0
+10,Complete · 10 of 10 records · no missing periods,True,colour,ABB,1
+10,Complete · 10 of 10 records · no missing periods,True,colour,ABBB,0
+10,Complete · 10 of 10 records · no missing periods,True,colour,ABCABC,0
+10,Complete · 10 of 10 records · no missing periods,True,colour,ABCDABCD,0
+10,Complete · 10 of 10 records · no missing periods,True,colour,Mirror ABA,2
+10,Complete · 10 of 10 records · no missing periods,True,colour,Mirror ABBA,0
+10,Complete · 10 of 10 records · no missing periods,True,colour,Mirror 5 wide,0
+10,Complete · 10 of 10 records · no missing periods,True,colour,Mirror 6 wide,0
+10,Complete · 10 of 10 records · no missing periods,True,colour,Longest streak,2
+10,Complete · 10 of 10 records · no missing periods,True,size,ABAB,2
+10,Complete · 10 of 10 records · no missing periods,True,size,AABB,1
+10,Complete · 10 of 10 records · no missing periods,True,size,ABB,2
+10,Complete · 10 of 10 records · no missing periods,True,size,ABBB,1
+10,Complete · 10 of 10 records · no missing periods,True,size,ABCABC,0
+10,Complete · 10 of 10 records · no missing periods,True,size,ABCDABCD,0
+10,Complete · 10 of 10 records · no missing periods,True,size,Mirror ABA,3
+10,Complete · 10 of 10 records · no missing periods,True,size,Mirror ABBA,1
+10,Complete · 10 of 10 records · no missing periods,True,size,Mirror 5 wide,1
+10,Complete · 10 of 10 records · no missing periods,True,size,Mirror 6 wide,0
+10,Complete · 10 of 10 records · no missing periods,True,size,Longest streak,3
+20,Complete · 20 of 20 records · no missing periods,True,number,ABAB,1
+20,Complete · 20 of 20 records · no missing periods,True,number,AABB,0
+20,Complete · 20 of 20 records · no missing periods,True,number,ABB,0
+20,Complete · 20 of 20 records · no missing periods,True,number,ABBB,0
+20,Complete · 20 of 20 records · no missing periods,True,number,ABCABC,0
+20,Complete · 20 of 20 records · no missing periods,True,number,ABCDABCD,0
+20,Complete · 20 of 20 records · no missing periods,True,number,Mirror ABA,4
+20,Complete · 20 of 20 records · no missing periods,True,number,Mirror ABBA,0
+20,Complete · 20 of 20 records · no missing periods,True,number,Mirror 5 wide,0
+20,Complete · 20 of 20 records · no missing periods,True,number,Mirror 6 wide,0
+20,Complete · 20 of 20 records · no missing periods,True,number,Longest streak,1
+20,Complete · 20 of 20 records · no missing periods,True,colour,ABAB,3
+20,Complete · 20 of 20 records · no missing periods,True,colour,AABB,0
+20,Complete · 20 of 20 records · no missing periods,True,colour,ABB,3
+20,Complete · 20 of 20 records · no missing periods,True,colour,ABBB,0
+20,Complete · 20 of 20 records · no missing periods,True,colour,ABCABC,0
+20,Complete · 20 of 20 records · no missing periods,True,colour,ABCDABCD,0
+20,Complete · 20 of 20 records · no missing periods,True,colour,Mirror ABA,8
+20,Complete · 20 of 20 records · no missing periods,True,colour,Mirror ABBA,0
+20,Complete · 20 of 20 records · no missing periods,True,colour,Mirror 5 wide,1
+20,Complete · 20 of 20 records · no missing periods,True,colour,Mirror 6 wide,0
+20,Complete · 20 of 20 records · no missing periods,True,colour,Longest streak,2
+20,Complete · 20 of 20 records · no missing periods,True,size,ABAB,2
+20,Complete · 20 of 20 records · no missing periods,True,size,AABB,2
+20,Complete · 20 of 20 records · no missing periods,True,size,ABB,4
+20,Complete · 20 of 20 records · no missing periods,True,size,ABBB,2
+20,Complete · 20 of 20 records · no missing periods,True,size,ABCABC,2
+20,Complete · 20 of 20 records · no missing periods,True,size,ABCDABCD,0
+20,Complete · 20 of 20 records · no missing periods,True,size,Mirror ABA,4
+20,Complete · 20 of 20 records · no missing periods,True,size,Mirror ABBA,2
+20,Complete · 20 of 20 records · no missing periods,True,size,Mirror 5 wide,2
+20,Complete · 20 of 20 records · no missing periods,True,size,Mirror 6 wide,2
+20,Complete · 20 of 20 records · no missing periods,True,size,Longest streak,5
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,number,ABAB,1
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,number,AABB,0
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,number,ABB,1
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,number,ABBB,0
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,number,ABCABC,0
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,number,ABCDABCD,0
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,number,Mirror ABA,6
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,number,Mirror ABBA,0
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,number,Mirror 5 wide,0
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,number,Mirror 6 wide,0
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,number,Longest streak,2
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,colour,ABAB,3
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,colour,AABB,1
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,colour,ABB,9
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,colour,ABBB,1
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,colour,ABCABC,0
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,colour,ABCDABCD,0
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,colour,Mirror ABA,13
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,colour,Mirror ABBA,2
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,colour,Mirror 5 wide,3
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,colour,Mirror 6 wide,0
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,colour,Longest streak,3
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,size,ABAB,7
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,size,AABB,2
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,size,ABB,11
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,size,ABBB,4
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,size,ABCABC,10
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,size,ABCDABCD,2
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,size,Mirror ABA,16
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,size,Mirror ABBA,7
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,size,Mirror 5 wide,8
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,size,Mirror 6 wide,6
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,size,Longest streak,5
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,number,ABAB,1
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,number,AABB,0
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,number,ABB,5
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,number,ABBB,0
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,number,ABCABC,0
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,number,ABCDABCD,0
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,number,Mirror ABA,11
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,number,Mirror ABBA,1
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,number,Mirror 5 wide,0
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,number,Mirror 6 wide,0
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,number,Longest streak,2
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,colour,ABAB,7
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,colour,AABB,3
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,colour,ABB,20
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,colour,ABBB,4
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,colour,ABCABC,1
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,colour,ABCDABCD,0
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,colour,Mirror ABA,24
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,colour,Mirror ABBA,6
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,colour,Mirror 5 wide,7
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,colour,Mirror 6 wide,1
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,colour,Longest streak,3
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,size,ABAB,9
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,size,AABB,6
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,size,ABB,22
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,size,ABBB,11
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,size,ABCABC,13
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,size,ABCDABCD,5
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,size,Mirror ABA,24
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,size,Mirror ABBA,11
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,size,Mirror 5 wide,17
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,size,Mirror 6 wide,6
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,size,Longest streak,7
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,number,ABAB,2
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,number,AABB,0
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,number,ABB,8
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,number,ABBB,0
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,number,ABCABC,0
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,number,ABCDABCD,0
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,number,Mirror ABA,15
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,number,Mirror ABBA,1
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,number,Mirror 5 wide,1
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,number,Mirror 6 wide,0
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,number,Longest streak,2
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,colour,ABAB,8
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,colour,AABB,4
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,colour,ABB,23
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,colour,ABBB,5
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,colour,ABCABC,1
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,colour,ABCDABCD,0
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,colour,Mirror ABA,30
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,colour,Mirror ABBA,6
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,colour,Mirror 5 wide,8
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,colour,Mirror 6 wide,1
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,colour,Longest streak,5
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,size,ABAB,13
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,size,AABB,8
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,size,ABB,28
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,size,ABBB,13
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,size,ABCABC,16
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,size,ABCDABCD,5
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,size,Mirror ABA,31
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,size,Mirror ABBA,14
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,size,Mirror 5 wide,21
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,size,Mirror 6 wide,8
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,size,Longest streak,7
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,number,ABAB,2
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,number,AABB,0
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,number,ABB,8
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,number,ABBB,0
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,number,ABCABC,0
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,number,ABCDABCD,0
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,number,Mirror ABA,15
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,number,Mirror ABBA,1
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,number,Mirror 5 wide,1
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,number,Mirror 6 wide,0
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,number,Longest streak,2
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,colour,ABAB,8
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,colour,AABB,4
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,colour,ABB,23
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,colour,ABBB,5
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,colour,ABCABC,1
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,colour,ABCDABCD,0
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,colour,Mirror ABA,30
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,colour,Mirror ABBA,6
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,colour,Mirror 5 wide,8
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,colour,Mirror 6 wide,1
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,colour,Longest streak,5
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,size,ABAB,13
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,size,AABB,8
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,size,ABB,28
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,size,ABBB,13
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,size,ABCABC,16
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,size,ABCDABCD,5
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,size,Mirror ABA,31
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,size,Mirror ABBA,14
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,size,Mirror 5 wide,21
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,size,Mirror 6 wide,8
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,size,Longest streak,7

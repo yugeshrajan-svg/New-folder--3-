@@ -1,37 +1,91 @@
-# Read-only displayed-history Chrome extension
+# Phase 5B automatic history synchronization
 
-This optional Manifest V3 extension reads **visible completed rows in a standard HTML history table** on one explicitly authorized HTTPS page. It sends them only to the local WinGo desktop bridge. It never clicks, changes a form, paginates, reloads a website, calls website APIs, reads cookies/tokens, or bypasses a login or website restriction. Use it only where the website permits this collection. Unsupported page layouts should use authorized CSV/JSON/HTML exports or screenshot import instead.
+The Manifest V3 extension reads completed rows in a visible HTML history table after you authorize the current tab. It sends them to the localhost desktop receiver. It does not click, scroll, navigate, paginate, call website APIs, read authentication data, or take gambling actions.
 
-## Set up
+## Website permission check
 
-1. In the desktop application enter the **exact current HTTPS history URL** and confirm you have permission. Click **Start Collection**. Copy the displayed local address and session token.
-2. In Chrome open `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select this `chrome_extension` folder. No paid service or Chrome debugger flags are needed.
-3. Open the authorized history page yourself. Display the relevant completed history table. Click the extension action while that tab is active.
-4. Paste the desktop bridge address and session token. Leave the selector as `table` for automatic supported-table detection, or enter a CSS selector targeting the visible HTML table, such as `table.history`.
-5. Confirm the permission checkbox and click **Start displayed collection**. The popup shows accepted rows, duplicates, conflicts, and collection errors. The desktop shows persisted totals.
-6. Use **Stop** in the extension or **Stop Collection** in the desktop to finish. Restarting desktop collection generates a new token; paste that new token when starting the extension again.
+The intended source is the [WinGo 30-second history page on bdgin9.com](https://bdgin9.com/#/saasLottery/WinGo?gameCode=WinGo_30S&lottery=WinGo). The public page and robots information could not be accessed during the check. A search for terms or an authorized collection interface for the exact domain found no public evidence permitting the proposed automation. The reported Cloudflare block was respected. The demonstration uses the simulated local page. CSV, JSON, saved HTML, and screenshot import remain available for history you are permitted to export or otherwise collect.
 
-The reader checks every 10 seconds **while the authorized tab is visible**; browser scheduling can delay this. It reads only rows/cells intersecting the viewport. Scroll manually to display other authorized history. A header needs explicit period, number, colour/color, and size/big-small fields. A timestamp is optional; the importer records collection time separately and does not claim it is a game event time. Current/pending rows without a single completed number 0–9 are skipped. Colours and size are never inferred from the number or CSS.
+## Run the local demonstration
 
-Any change to the complete URL, including query or hash route, stops that session. Reauthorize the changed page. Reloading can remove the injected reader; use the extension action to start again. The full URL is used only in browser session memory and desktop scope checks. Stored source provenance omits query and fragment values to avoid persisting private URL parameters. Event timestamp/number/colour/size are validated again in the desktop importer.
+**Start research session** starts the desktop simulator, synchronizes completed rounds directly to its synthetic database every 10 seconds, and opens the floating dashboard. The desktop defaults to one round every 30 seconds. **Accelerated** uses one round per second. Automatic training is enabled when this workflow is first configured. Later changes to the training toggle and simulation pace are saved.
 
-## Permissions and failures
+For Chrome, open **Open simulated page** in the desktop app. Reload the installed extension after an update. On the simulator tab, confirm permission and click **Start Collection** once. On a Mac with the native pairing host registered, Chrome retrieves the local simulator key directly. The same popup can also be opened as a Chrome tab for local simulator setup, using the installed extension ID. Elsewhere, paste the desktop pairing key before starting. The extension detects the local address and visible layout and defaults to a 10-second scan. It retains the simulator pairing in extension-private storage and verifies the receiver before reconnecting. **Stop Collection** in the popup forgets the saved pairing and keeps queued records.
 
-`activeTab` temporarily authorizes the selected page after the user invokes the action; `scripting` reads its displayed DOM in Chrome's isolated extension world. There are **no website host permissions**, broad URL grants, content scripts installed on every page, debugger permissions, or request interception. The sole host permission is `http://127.0.0.1/*`, allowing the extension service worker to send to the local application. `storage.session` retains the chosen session across worker suspension, disappears when the browser closes, and is not exposed to page scripts. The token is cleared on Stop and is never sent to the website.
+The standalone demo commands below exercise collection through Chrome with a temporary database.
 
-The Python listener binds to `127.0.0.1`, checks the HTTP Host and Chrome-extension Origin, requires the random bearer token, bounds payload size and row count, and accepts only the authorized exact page URL. Imports are serialized. The extension retries transient local errors up to three attempts; repeat rows remain safe because SQLite deduplicates period IDs. Permission or validation errors stop collection with an actionable status. Nothing resumes automatically after an application/browser restart. A transaction already accepted before Stop may finish; committed history stays saved.
+1. From the repository root, run the demo with the project's Python environment.
 
-Chrome may request permission for local network access, and managed browsers can disable unpacked extensions or site access. Respect those restrictions; use file imports when collection is unavailable. Never expose the listener through a public interface, proxy, or tunnel. The session token authorizes local imports, so paste it only in this extension.
+   **macOS or Linux**
 
-Official implementation references: [activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab), [programmatic content scripts](https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts), and [extension cross-origin requests](https://developer.chrome.com/docs/extensions/develop/concepts/network-requests).
+   ~~~sh
+   PYTHONPATH=src python scripts/demo_chrome_collection.py
+   ~~~
 
-## Tests
+   **Windows PowerShell**
 
-From the project directory:
+   ~~~powershell
+   $env:PYTHONPATH = "src"
+   .\.venv\Scripts\python.exe scripts\demo_chrome_collection.py
+   ~~~
 
-```powershell
-.\.venv\Scripts\python.exe -m pytest tests\test_collection.py
-node --test chrome_extension\tests\*.test.js
-```
+2. Open Chrome's extension management page, enable **Developer mode**, choose **Load unpacked**, and select the `chrome_extension` folder.
+3. Open the printed URL ending in `/phase5a-demo.html`. The demo uses a separate temporary SQLite database with automatic retraining disabled.
+4. Invoke the extension on the simulated tab. Paste the printed loopback address and token, keep the selector as `table`, and choose a sync interval between 2 and 300 seconds. Confirm permission and click **Start Collection**.
+5. Check the database count in the popup. The first scan saves three periods and reports a pending row, an invalid colour, a repeated row, and missing periods. Select **Reveal newly completed history** on the simulated page. The next scans bring the database count to six and advance the latest period to `000107`. **Reveal a second batch** brings the count to nine and fills the remaining gap. Scroll any rows below the viewport into view for the next scan.
 
-The Python tests use actual temporary localhost listeners with mocked import callbacks. JavaScript tests cover plain-text extraction rules, pending rows, header ambiguity, narrow manifest permissions, worker authorization/scope, retries, and Stop behavior. Live Chrome/site behavior must be checked on the user's permitted page; tests do not access or log into a real game website.
+To demonstrate temporary receiver failure, start the simulator with `--pause-after-first 20` and reveal newly completed history soon after the first sync. The popup shows queued records while uploads are unavailable. It synchronizes them automatically when the same listener resumes. To restart the simulator and keep its database, run the same command with `--resume` followed by the printed workspace path. It reuses the saved port and pairing key, and generates a fresh connection credential.
+
+For a future permitted HTTPS page, use the desktop **Chrome collection** tab. Enter the exact authorized URL and a Game ID, confirm permission, start the desktop listener, and use its local address and token in the extension. Keep one game per database. The Chrome worker checks the receiver's game, source, and page fingerprint before injecting the reader. If the table shows a Game ID, it must match the pairing. The legacy upload format is still available for an unnamed game with a table that omits a Game ID column.
+
+## History layouts (version 0.6.0)
+
+The reader recognizes two layouts. It reads only rows that are visible, and only after you authorize the tab:
+
+| Layout | How it is found |
+| --- | --- |
+| HTML table | A `<table>` with a header row naming Period, Number, Colour and Big/Small. This is unchanged from earlier versions and is the default (`table` selector). |
+| Repeated rows | Any element, such as a `div` list. Inside the container, the first visible row whose cells name the four fields is the header. The rows after it with the same shape are the history. |
+
+Open **History layout** in the popup to configure it:
+
+- **Container selector:** the element that holds the history. For example, `.history` for a DIV layout.
+- **Layout:** Automatic (table or repeated rows), HTML table only, or Repeated rows only.
+- **Row and cell selectors:** optional. Use them when the rows or cells cannot be found automatically, for example when separators sit between the values.
+- **Colour from:**
+  - Automatic: the text when it names a colour, otherwise visual indicators.
+  - Text only.
+  - Visual indicators only. These are colour words in a mark's `data-colour`, `aria-label`, `title` or class names (`dot red`, `bg-green`), or a strongly red, green or violet fill on a small mark without text. Two marks give two colours, such as `red+violet`.
+- **Column order:** for rows without a header, one label per displayed column, left to right. For example, `period, number, big/small, colour`. Any other label skips a column.
+
+**Field validation.** Text fields are checked exactly as before and sent as shown. A colour read from indicators is a visual inference, so it is kept only when it matches the number under the standard 0–9 profile (0 red+violet, 5 green+violet, other even red, other odd green). Conflicting marks, such as red and green together, are rejected.
+
+**Duplicate prevention.**
+- Hidden and off-screen rows are skipped.
+- Nested matches count once.
+- Identical rows in one scan count once.
+- Rows already queued or sent are not queued again.
+- A period shown with two different results is sent both ways, so the desktop records the conflict.
+
+**Diagnostics.** The popup's **Layout** line shows the layout found, the fields recognized, the rows read and the colours read from indicators. It also counts each kind of rejection: period, number, colour missing or not recognised, conflicting indicators, indicator colour not matching the number, Big/Small, status, game and time. When nothing is read, the status says why: no visible container, not an HTML table, no recognizable header, or no repeated rows.
+
+The layout settings do not change what may be collected. Collection still needs your click on the tab and both permission confirmations. The desktop must also have the exact authorized address. Pages other than the local simulator stay unauthorized until permission to collect from them is verified. The synthetic test pages are in `tests/fixtures` and are not part of the installed extension.
+
+## Recovery and permissions
+
+The extension asks for temporary tab access and scripting access, plus storage for the session and a bounded retry queue. The only standing host permission is IPv4 loopback. The current tab is checked again when it sends a scan. A reload, route change, or closing the tab ends collection. Start again from the intended tab to authorize it. The Chrome permissions and storage behavior are documented in [Chrome's activeTab guide](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab) and [storage API](https://developer.chrome.com/docs/extensions/reference/api/storage).
+
+The popup shows the listener connection, last synchronization, queued records, database count, latest completed period, and both visible and database gaps. The polling interval controls scans while the authorized tab is visible. The collector sends newly observed results and retains conflicting observations for the desktop to resolve. Missing periods stay visible as gaps.
+
+Versioned collection saves batches in Chrome's local, extension-only queue. Temporary local failures trigger automatic retries while the same session remains authorized. After a browser restart, HTTPS tab reload, or new receiver token, pair again from the authorized page. Recovery requires the same local endpoint, exact source page, game, and source. Stable batch IDs let the receiver recognize a batch it already committed if its earlier acknowledgment was lost. The queue contains no pairing token or full page URL. The token stays in session storage. **Stop Collection** stops new collection and retains queued work for a later authorized Start. An upload the receiver already accepted may finish after Stop. [Transactional batch receipts](../docs/phase4e-receiver.md)
+
+The local queue holds up to 8 MiB. If it fills during an interruption, the popup reports it and later scans can capture additional rows that are still visible once space becomes available. The popup also shows recent batches rejected by the receiver. Those are held separately so subsequent valid batches can synchronize.
+
+The desktop commits accepted records to SQLite, refreshes historical features, wakes the existing training controller when enough results are available, and keeps its automatic local backups. Model evaluation uses offline historical data. The simulator keeps automatic retraining off and uses a separate temporary database.
+
+## Focused checks
+
+~~~sh
+node --test chrome_extension/tests/*.test.js   # layout tests run the fixtures in headless Chrome when it is installed
+python -m pytest tests/test_collection.py
+~~~

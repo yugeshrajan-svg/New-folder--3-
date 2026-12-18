@@ -1,0 +1,13 @@
+source,field,name,p_value,adjusted_p_value,verdict,reason
+Phase 2,number,Number uniformity chi-square test,0.28245560063394554,0.8473668019018366,consistent with chance,
+Phase 2,size,Big/Small exact binomial test,0.5886880630911524,1.0,consistent with chance,
+Phase 2,size,Gap-aware conditional binary runs test,0.7776812330672442,1.0,consistent with chance,
+Phase 3A,number,Strongest link at any lag up to 10,0.8334,1.0,consistent with chance,
+Phase 3A,number,Next depends on last result,0.299,1.0,consistent with chance,
+Phase 3A,number,Next depends on last two,0.775,1.0,consistent with chance,
+Phase 3A,colour,Strongest link at any lag up to 10,0.9408,1.0,consistent with chance,
+Phase 3A,colour,Next depends on last result,0.0914,1.0,consistent with chance,
+Phase 3A,colour,Next depends on last two,0.6412,1.0,consistent with chance,
+Phase 3A,size,Strongest link at any lag up to 10,0.708,1.0,consistent with chance,
+Phase 3A,size,Next depends on last result,0.548,1.0,consistent with chance,
+Phase 3A,size,Next depends on last two,0.9734,1.0,consistent with chance,

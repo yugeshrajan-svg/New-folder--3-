@@ -1,0 +1,4 @@
+time,event,model,details
+2026-12-16T17:55:09.274342+00:00,Champion kept,Equal chances v1,"Champion kept. On 50 rounds neither model had seen, the challenger fitted the results 0.91 times as well as the champion; 40 times is required."
+2026-12-16T17:55:09.141633+00:00,Training started,Big/Small pattern v1,first training
+2026-12-16T17:55:09.138604+00:00,First champion,Equal chances v1,Every other model has to beat equal chances first.

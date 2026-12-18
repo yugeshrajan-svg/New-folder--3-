@@ -14,7 +14,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .backup import BackupManager
-from .domain import ResultRecord
+from .domain import HistoricalBatch, ResultRecord
 
 SCHEMA_VERSION = 2
 
@@ -25,6 +25,10 @@ _PERIOD_ORDER = "length(ltrim(period_id, '0')), ltrim(period_id, '0'), length(pe
 
 class DatabaseError(RuntimeError):
     """The database is uninitialized or has an unsupported schema."""
+
+
+class BatchIdentityConflict(ValueError):
+    """A sender reused an accepted batch ID for different content."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -309,9 +313,237 @@ class HistoryRepository:
         finally:
             connection.close()
 
+    @staticmethod
+    def _integration_schema(connection: sqlite3.Connection) -> None:
+        """Add receiver metadata without changing the existing schema or prediction keys."""
+        connection.execute(
+            """CREATE TABLE IF NOT EXISTS history_stream (
+                id INTEGER PRIMARY KEY CHECK(id=1), game_id TEXT NOT NULL
+            )"""
+        )
+        connection.execute(
+            """CREATE TABLE IF NOT EXISTS history_receipts (
+                import_run_id INTEGER PRIMARY KEY REFERENCES import_runs(id),
+                source_id TEXT NOT NULL,
+                game_id TEXT,
+                batch_id TEXT,
+                payload_sha256 TEXT,
+                collected_at TEXT NOT NULL,
+                synchronized_at TEXT NOT NULL,
+                invalid_rows INTEGER NOT NULL CHECK(invalid_rows >= 0),
+                UNIQUE(source_id, batch_id)
+            )"""
+        )
+        connection.execute(
+            """CREATE TABLE IF NOT EXISTS history_record_origin (
+                period_id TEXT PRIMARY KEY REFERENCES results(period_id),
+                import_run_id INTEGER NOT NULL REFERENCES history_receipts(import_run_id)
+            )"""
+        )
+        connection.execute(
+            """CREATE TABLE IF NOT EXISTS history_sync_errors (
+                id INTEGER PRIMARY KEY, occurred_at TEXT NOT NULL,
+                source_id TEXT NOT NULL, kind TEXT NOT NULL, message TEXT NOT NULL
+            )"""
+        )
+
+    @staticmethod
+    def _has_integration(connection: sqlite3.Connection) -> bool:
+        return (
+            connection.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='history_receipts'"
+            ).fetchone()
+            is not None
+        )
+
+    @staticmethod
+    def _find_receipt(
+        connection: sqlite3.Connection, batch: HistoricalBatch
+    ) -> InsertReport | None:
+        if batch.batch_id is None:
+            return None
+        row = connection.execute(
+            "SELECT b.payload_sha256, i.inserted, i.duplicates, i.conflicts "
+            "FROM history_receipts b JOIN import_runs i ON i.id=b.import_run_id "
+            "WHERE b.source_id=? AND b.batch_id=?",
+            (batch.source_id, batch.batch_id),
+        ).fetchone()
+        if row is None:
+            return None
+        if row["payload_sha256"] != batch.payload_sha256:
+            raise BatchIdentityConflict(
+                "This batch ID was already accepted with different content."
+            )
+        return InsertReport(row["inserted"], row["duplicates"], row["conflicts"])
+
+    def receipt(self, batch: HistoricalBatch) -> InsertReport | None:
+        if batch.batch_id is None or not self.path.is_file():
+            return None
+        connection = self._connect(readonly=True)
+        try:
+            self._check_schema(connection)
+            return (
+                self._find_receipt(connection, batch) if self._has_integration(connection) else None
+            )
+        finally:
+            connection.close()
+
+    def integration_status(
+        self, period_id: str | None = None, *, source_id: str | None = None
+    ) -> dict:
+        """Persisted receiver facts, without carrying any pairing secrets or live-session state."""
+        result = {
+            "game_id": None,
+            "last_sync": None,
+            "last_error": None,
+            "latest_origin": None,
+            "recent_errors": [],
+            "revision": (0, 0),
+        }
+        if not self.path.is_file():
+            return result
+        connection = self._connect(readonly=True)
+        try:
+            self._check_schema(connection)
+            if not self._has_integration(connection):
+                return result
+            with connection:
+                connection.execute("BEGIN")
+                parameters = () if source_id is None else (source_id,)
+                receipt_filter = "" if source_id is None else "WHERE b.source_id=? "
+                error_filter = "" if source_id is None else "WHERE source_id=? "
+                stream = connection.execute(
+                    "SELECT game_id FROM history_stream WHERE id=1"
+                ).fetchone()
+                last = connection.execute(
+                    "SELECT b.*, i.inserted, i.duplicates, "
+                    "i.conflicts FROM history_receipts b "
+                    "JOIN import_runs i ON i.id=b.import_run_id "
+                    f"{receipt_filter}ORDER BY b.import_run_id DESC LIMIT 1",
+                    parameters,
+                ).fetchone()
+                errors = [
+                    dict(row)
+                    for row in connection.execute(
+                        "SELECT id, occurred_at, source_id, kind, message FROM history_sync_errors "
+                        f"{error_filter}ORDER BY id DESC LIMIT 10",
+                        parameters,
+                    )
+                ]
+                origin = (
+                    connection.execute(
+                        "SELECT b.game_id, b.source_id FROM history_record_origin o "
+                        "JOIN history_receipts b USING (import_run_id) WHERE o.period_id=?",
+                        (period_id,),
+                    ).fetchone()
+                    if period_id is not None
+                    else None
+                )
+            return {
+                "game_id": stream["game_id"] if stream else None,
+                "last_sync": {
+                    key: last[key]
+                    for key in (
+                        "source_id",
+                        "game_id",
+                        "batch_id",
+                        "collected_at",
+                        "synchronized_at",
+                        "inserted",
+                        "duplicates",
+                        "conflicts",
+                        "invalid_rows",
+                    )
+                }
+                if last
+                else None,
+                "last_error": errors[0] if errors else None,
+                "recent_errors": errors,
+                "revision": (
+                    last["import_run_id"] if last else 0,
+                    errors[0]["id"] if errors else 0,
+                ),
+                "latest_origin": dict(origin) if origin else None,
+            }
+        finally:
+            connection.close()
+
+    def collection_revision(self) -> tuple[int, tuple[int, int]]:
+        """Lightweight signal for new history and for syncs that only rejected rows."""
+        connection = self._connect(readonly=True)
+        try:
+            self._check_schema(connection)
+            with connection:
+                connection.execute("BEGIN")
+                count = connection.execute("SELECT COUNT(*) FROM results").fetchone()[0]
+                if not self._has_integration(connection):
+                    return count, (0, 0)
+                receipt, error = connection.execute(
+                    "SELECT COALESCE((SELECT MAX(import_run_id) FROM history_receipts), 0), "
+                    "COALESCE((SELECT MAX(id) FROM history_sync_errors), 0)"
+                ).fetchone()
+                return count, (receipt, error)
+        finally:
+            connection.close()
+
+    def record_sync_error(self, source_id: str, kind: str, message: str) -> None:
+        self.initialize()
+        connection = self._connect()
+        try:
+            with connection:
+                connection.execute("BEGIN IMMEDIATE")
+                self._integration_schema(connection)
+                connection.execute(
+                    "INSERT INTO history_sync_errors(occurred_at, source_id, kind, message) "
+                    "VALUES (?, ?, ?, ?)",
+                    (
+                        datetime.now(UTC).isoformat(timespec="microseconds"),
+                        source_id,
+                        kind,
+                        message,
+                    ),
+                )
+        finally:
+            connection.close()
+
+    def check_receiver_integrity(self) -> None:
+        """Check the database before opening an external collection session."""
+        self.initialize()
+        connection = self._connect(readonly=True)
+        try:
+            with connection:
+                connection.execute("BEGIN")
+                healthy = all(row[0] == "ok" for row in connection.execute("PRAGMA quick_check"))
+                broken_ref = connection.execute("PRAGMA foreign_key_check").fetchone()
+                missing_origin = connection.execute(
+                    "SELECT 1 FROM results r LEFT JOIN result_provenance p USING (period_id) "
+                    "WHERE p.period_id IS NULL LIMIT 1"
+                ).fetchone()
+                if not healthy or broken_ref or missing_origin:
+                    raise DatabaseError("The history database failed its integrity check.")
+        finally:
+            connection.close()
+
     def import_records(
         self, records: Iterable[ResultRecord], source_name: str = ""
     ) -> InsertReport:
+        return self._import_records(records, source_name, None)[0]
+
+    def receive_records(
+        self,
+        records: Iterable[ResultRecord],
+        source_name: str,
+        batch: HistoricalBatch,
+    ) -> tuple[InsertReport, bool]:
+        """Commit history, first-seen provenance, and an optional retry receipt atomically."""
+        return self._import_records(records, source_name, batch)
+
+    def _import_records(
+        self,
+        records: Iterable[ResultRecord],
+        source_name: str,
+        batch: HistoricalBatch | None,
+    ) -> tuple[InsertReport, bool]:
         """Validate the entire batch, then insert in one transaction.
 
         Identical records are duplicates. A previously stored period with
@@ -348,12 +580,43 @@ class HistoryRepository:
             self._check_schema(connection)
             with connection:
                 connection.execute("BEGIN IMMEDIATE")
+                if batch is not None:
+                    self._integration_schema(connection)
+                    previous = self._find_receipt(connection, batch)
+                    if previous is not None:
+                        return previous, True
+                    stream = connection.execute(
+                        "SELECT game_id FROM history_stream WHERE id=1"
+                    ).fetchone()
+                    if stream and batch.game_id != stream["game_id"]:
+                        raise ValueError("This database is paired with a different game ID.")
+                    if stream is None and batch.game_id is not None:
+                        connection.execute(
+                            "INSERT INTO history_stream VALUES (1, ?)", (batch.game_id,)
+                        )
                 run_id = connection.execute(
                     "INSERT INTO import_runs"
                     "(started_at, source_name, inserted, duplicates, conflicts) "
                     "VALUES (?, ?, 0, 0, 0)",
                     (imported_at, source_name),
                 ).lastrowid
+                if batch is not None:
+                    connection.execute(
+                        "INSERT INTO history_receipts "
+                        "(import_run_id, source_id, game_id, batch_id, payload_sha256, "
+                        "collected_at, "
+                        "synchronized_at, invalid_rows) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                        (
+                            run_id,
+                            batch.source_id,
+                            batch.game_id,
+                            batch.batch_id,
+                            batch.payload_sha256,
+                            batch.collected_at.isoformat(timespec="microseconds"),
+                            imported_at,
+                            batch.invalid_rows,
+                        ),
+                    )
                 for record in validated:
                     values = (
                         record.period_id,
@@ -381,6 +644,11 @@ class HistoryRepository:
                                 record.timestamp_kind,
                             ),
                         )
+                        if batch is not None:
+                            connection.execute(
+                                "INSERT INTO history_record_origin VALUES (?, ?)",
+                                (record.period_id, run_id),
+                            )
                         inserted += 1
                         continue
                     existing = connection.execute(
@@ -401,6 +669,12 @@ class HistoryRepository:
                     )
                     if same_payload and same_time:
                         duplicates += 1
+                        if batch is not None:
+                            connection.execute(
+                                "INSERT INTO history_record_origin VALUES (?, ?) "
+                                "ON CONFLICT(period_id) DO NOTHING",
+                                (record.period_id, run_id),
+                            )
                     else:
                         conflicts += 1
                         if existing is None:
@@ -420,9 +694,27 @@ class HistoryRepository:
                     "UPDATE import_runs SET inserted=?, duplicates=?, conflicts=? WHERE id=?",
                     (inserted, duplicates, conflicts, run_id),
                 )
+                if batch is not None:
+                    connection.execute(
+                        "UPDATE history_receipts SET synchronized_at=? WHERE import_run_id=?",
+                        (datetime.now(UTC).isoformat(timespec="microseconds"), run_id),
+                    )
         finally:
             connection.close()
-        return InsertReport(inserted, duplicates, conflicts)
+        return InsertReport(inserted, duplicates, conflicts), False
+
+    def latest_record(self, period_id: str) -> ResultRecord | None:
+        connection = self._connect(readonly=True)
+        try:
+            self._check_schema(connection)
+            row = connection.execute(
+                "SELECT r.*, p.collection_timestamp, p.timestamp_kind "
+                "FROM results r JOIN result_provenance p USING (period_id) WHERE r.period_id=?",
+                (period_id,),
+            ).fetchone()
+            return self._from_row(row) if row else None
+        finally:
+            connection.close()
 
     def fetch_records(self, limit: int | None = None) -> list[ResultRecord]:
         """Return results in numeric period order (oldest IDs first).

@@ -1,0 +1,5 @@
+definition,colour,length,start_period,end_period,cut_off_by_gap_or_end,may_have_started_earlier
+exact colour,red,5,20261216100050924,20261216100050928,False,False
+includes red,red,7,20261216100050922,20261216100050928,False,False
+includes green,green,5,20261216100050929,20261216100050933,False,False
+includes green,green,5,20261216100050959,20261216100050963,False,False

@@ -1,0 +1,619 @@
+feature,group,past_results_needed,window,description,labels,in_training_sets
+lag_1_number,previous_results,1,,Number of the latest result,,5 10 20 50 100 500
+lag_1_exact_colour,previous_results,1,,Exact colour of the latest result,red green violet red+violet green+violet,5 10 20 50 100 500
+lag_1_size,previous_results,1,,Big or Small of the latest result,small big,5 10 20 50 100 500
+lag_1_member_red,previous_results,1,,1 if the latest result includes red,,5 10 20 50 100 500
+lag_1_member_green,previous_results,1,,1 if the latest result includes green,,5 10 20 50 100 500
+lag_1_member_violet,previous_results,1,,1 if the latest result includes violet,,5 10 20 50 100 500
+lag_2_number,previous_results,2,,Number of the result 2 rounds back,,5 10 20 50 100 500
+lag_2_exact_colour,previous_results,2,,Exact colour of the result 2 rounds back,red green violet red+violet green+violet,5 10 20 50 100 500
+lag_2_size,previous_results,2,,Big or Small of the result 2 rounds back,small big,5 10 20 50 100 500
+lag_2_member_red,previous_results,2,,1 if the result 2 rounds back includes red,,5 10 20 50 100 500
+lag_2_member_green,previous_results,2,,1 if the result 2 rounds back includes green,,5 10 20 50 100 500
+lag_2_member_violet,previous_results,2,,1 if the result 2 rounds back includes violet,,5 10 20 50 100 500
+lag_3_number,previous_results,3,,Number of the result 3 rounds back,,5 10 20 50 100 500
+lag_3_exact_colour,previous_results,3,,Exact colour of the result 3 rounds back,red green violet red+violet green+violet,5 10 20 50 100 500
+lag_3_size,previous_results,3,,Big or Small of the result 3 rounds back,small big,5 10 20 50 100 500
+lag_3_member_red,previous_results,3,,1 if the result 3 rounds back includes red,,5 10 20 50 100 500
+lag_3_member_green,previous_results,3,,1 if the result 3 rounds back includes green,,5 10 20 50 100 500
+lag_3_member_violet,previous_results,3,,1 if the result 3 rounds back includes violet,,5 10 20 50 100 500
+lag_4_number,previous_results,4,,Number of the result 4 rounds back,,5 10 20 50 100 500
+lag_4_exact_colour,previous_results,4,,Exact colour of the result 4 rounds back,red green violet red+violet green+violet,5 10 20 50 100 500
+lag_4_size,previous_results,4,,Big or Small of the result 4 rounds back,small big,5 10 20 50 100 500
+lag_4_member_red,previous_results,4,,1 if the result 4 rounds back includes red,,5 10 20 50 100 500
+lag_4_member_green,previous_results,4,,1 if the result 4 rounds back includes green,,5 10 20 50 100 500
+lag_4_member_violet,previous_results,4,,1 if the result 4 rounds back includes violet,,5 10 20 50 100 500
+lag_5_number,previous_results,5,,Number of the result 5 rounds back,,5 10 20 50 100 500
+lag_5_exact_colour,previous_results,5,,Exact colour of the result 5 rounds back,red green violet red+violet green+violet,5 10 20 50 100 500
+lag_5_size,previous_results,5,,Big or Small of the result 5 rounds back,small big,5 10 20 50 100 500
+lag_5_member_red,previous_results,5,,1 if the result 5 rounds back includes red,,5 10 20 50 100 500
+lag_5_member_green,previous_results,5,,1 if the result 5 rounds back includes green,,5 10 20 50 100 500
+lag_5_member_violet,previous_results,5,,1 if the result 5 rounds back includes violet,,5 10 20 50 100 500
+lag_6_number,previous_results,6,,Number of the result 6 rounds back,,10 20 50 100 500
+lag_6_exact_colour,previous_results,6,,Exact colour of the result 6 rounds back,red green violet red+violet green+violet,10 20 50 100 500
+lag_6_size,previous_results,6,,Big or Small of the result 6 rounds back,small big,10 20 50 100 500
+lag_6_member_red,previous_results,6,,1 if the result 6 rounds back includes red,,10 20 50 100 500
+lag_6_member_green,previous_results,6,,1 if the result 6 rounds back includes green,,10 20 50 100 500
+lag_6_member_violet,previous_results,6,,1 if the result 6 rounds back includes violet,,10 20 50 100 500
+lag_7_number,previous_results,7,,Number of the result 7 rounds back,,10 20 50 100 500
+lag_7_exact_colour,previous_results,7,,Exact colour of the result 7 rounds back,red green violet red+violet green+violet,10 20 50 100 500
+lag_7_size,previous_results,7,,Big or Small of the result 7 rounds back,small big,10 20 50 100 500
+lag_7_member_red,previous_results,7,,1 if the result 7 rounds back includes red,,10 20 50 100 500
+lag_7_member_green,previous_results,7,,1 if the result 7 rounds back includes green,,10 20 50 100 500
+lag_7_member_violet,previous_results,7,,1 if the result 7 rounds back includes violet,,10 20 50 100 500
+lag_8_number,previous_results,8,,Number of the result 8 rounds back,,10 20 50 100 500
+lag_8_exact_colour,previous_results,8,,Exact colour of the result 8 rounds back,red green violet red+violet green+violet,10 20 50 100 500
+lag_8_size,previous_results,8,,Big or Small of the result 8 rounds back,small big,10 20 50 100 500
+lag_8_member_red,previous_results,8,,1 if the result 8 rounds back includes red,,10 20 50 100 500
+lag_8_member_green,previous_results,8,,1 if the result 8 rounds back includes green,,10 20 50 100 500
+lag_8_member_violet,previous_results,8,,1 if the result 8 rounds back includes violet,,10 20 50 100 500
+lag_9_number,previous_results,9,,Number of the result 9 rounds back,,10 20 50 100 500
+lag_9_exact_colour,previous_results,9,,Exact colour of the result 9 rounds back,red green violet red+violet green+violet,10 20 50 100 500
+lag_9_size,previous_results,9,,Big or Small of the result 9 rounds back,small big,10 20 50 100 500
+lag_9_member_red,previous_results,9,,1 if the result 9 rounds back includes red,,10 20 50 100 500
+lag_9_member_green,previous_results,9,,1 if the result 9 rounds back includes green,,10 20 50 100 500
+lag_9_member_violet,previous_results,9,,1 if the result 9 rounds back includes violet,,10 20 50 100 500
+lag_10_number,previous_results,10,,Number of the result 10 rounds back,,10 20 50 100 500
+lag_10_exact_colour,previous_results,10,,Exact colour of the result 10 rounds back,red green violet red+violet green+violet,10 20 50 100 500
+lag_10_size,previous_results,10,,Big or Small of the result 10 rounds back,small big,10 20 50 100 500
+lag_10_member_red,previous_results,10,,1 if the result 10 rounds back includes red,,10 20 50 100 500
+lag_10_member_green,previous_results,10,,1 if the result 10 rounds back includes green,,10 20 50 100 500
+lag_10_member_violet,previous_results,10,,1 if the result 10 rounds back includes violet,,10 20 50 100 500
+share_number_0_w5,rolling_shares,5,5,Share of number 0 in the last 5,,5 10 20 50 100 500
+share_number_1_w5,rolling_shares,5,5,Share of number 1 in the last 5,,5 10 20 50 100 500
+share_number_2_w5,rolling_shares,5,5,Share of number 2 in the last 5,,5 10 20 50 100 500
+share_number_3_w5,rolling_shares,5,5,Share of number 3 in the last 5,,5 10 20 50 100 500
+share_number_4_w5,rolling_shares,5,5,Share of number 4 in the last 5,,5 10 20 50 100 500
+share_number_5_w5,rolling_shares,5,5,Share of number 5 in the last 5,,5 10 20 50 100 500
+share_number_6_w5,rolling_shares,5,5,Share of number 6 in the last 5,,5 10 20 50 100 500
+share_number_7_w5,rolling_shares,5,5,Share of number 7 in the last 5,,5 10 20 50 100 500
+share_number_8_w5,rolling_shares,5,5,Share of number 8 in the last 5,,5 10 20 50 100 500
+share_number_9_w5,rolling_shares,5,5,Share of number 9 in the last 5,,5 10 20 50 100 500
+share_exact_colour_red_w5,rolling_shares,5,5,Share of exact colour red in the last 5,,5 10 20 50 100 500
+share_exact_colour_green_w5,rolling_shares,5,5,Share of exact colour green in the last 5,,5 10 20 50 100 500
+share_exact_colour_violet_w5,rolling_shares,5,5,Share of exact colour violet in the last 5,,5 10 20 50 100 500
+share_exact_colour_red_violet_w5,rolling_shares,5,5,Share of exact colour red+violet in the last 5,,5 10 20 50 100 500
+share_exact_colour_green_violet_w5,rolling_shares,5,5,Share of exact colour green+violet in the last 5,,5 10 20 50 100 500
+share_member_red_w5,rolling_shares,5,5,Share of results that include red in the last 5,,5 10 20 50 100 500
+share_member_green_w5,rolling_shares,5,5,Share of results that include green in the last 5,,5 10 20 50 100 500
+share_member_violet_w5,rolling_shares,5,5,Share of results that include violet in the last 5,,5 10 20 50 100 500
+share_size_big_w5,rolling_shares,5,5,Share of Big in the last 5,,5 10 20 50 100 500
+rounds_since_number_0_w5,recurrence,5,5,Rounds since 0 appeared; 6 means not in the last 5,,5
+rounds_since_number_1_w5,recurrence,5,5,Rounds since 1 appeared; 6 means not in the last 5,,5
+rounds_since_number_2_w5,recurrence,5,5,Rounds since 2 appeared; 6 means not in the last 5,,5
+rounds_since_number_3_w5,recurrence,5,5,Rounds since 3 appeared; 6 means not in the last 5,,5
+rounds_since_number_4_w5,recurrence,5,5,Rounds since 4 appeared; 6 means not in the last 5,,5
+rounds_since_number_5_w5,recurrence,5,5,Rounds since 5 appeared; 6 means not in the last 5,,5
+rounds_since_number_6_w5,recurrence,5,5,Rounds since 6 appeared; 6 means not in the last 5,,5
+rounds_since_number_7_w5,recurrence,5,5,Rounds since 7 appeared; 6 means not in the last 5,,5
+rounds_since_number_8_w5,recurrence,5,5,Rounds since 8 appeared; 6 means not in the last 5,,5
+rounds_since_number_9_w5,recurrence,5,5,Rounds since 9 appeared; 6 means not in the last 5,,5
+last_number_previous_gap_w5,recurrence,5,5,Rounds between the latest number and its previous appearance; 5 means none in the last 5,,5
+after_last_number_0_w5,transitions,5,5,Times 0 followed the current latest number in the last 5,,5 10 20 50 100 500
+after_last_number_1_w5,transitions,5,5,Times 1 followed the current latest number in the last 5,,5 10 20 50 100 500
+after_last_number_2_w5,transitions,5,5,Times 2 followed the current latest number in the last 5,,5 10 20 50 100 500
+after_last_number_3_w5,transitions,5,5,Times 3 followed the current latest number in the last 5,,5 10 20 50 100 500
+after_last_number_4_w5,transitions,5,5,Times 4 followed the current latest number in the last 5,,5 10 20 50 100 500
+after_last_number_5_w5,transitions,5,5,Times 5 followed the current latest number in the last 5,,5 10 20 50 100 500
+after_last_number_6_w5,transitions,5,5,Times 6 followed the current latest number in the last 5,,5 10 20 50 100 500
+after_last_number_7_w5,transitions,5,5,Times 7 followed the current latest number in the last 5,,5 10 20 50 100 500
+after_last_number_8_w5,transitions,5,5,Times 8 followed the current latest number in the last 5,,5 10 20 50 100 500
+after_last_number_9_w5,transitions,5,5,Times 9 followed the current latest number in the last 5,,5 10 20 50 100 500
+after_last_exact_colour_red_w5,transitions,5,5,Times red followed the current latest exact colour in the last 5,,5 10 20 50 100 500
+after_last_exact_colour_green_w5,transitions,5,5,Times green followed the current latest exact colour in the last 5,,5 10 20 50 100 500
+after_last_exact_colour_violet_w5,transitions,5,5,Times violet followed the current latest exact colour in the last 5,,5 10 20 50 100 500
+after_last_exact_colour_red_violet_w5,transitions,5,5,Times red+violet followed the current latest exact colour in the last 5,,5 10 20 50 100 500
+after_last_exact_colour_green_violet_w5,transitions,5,5,Times green+violet followed the current latest exact colour in the last 5,,5 10 20 50 100 500
+pair_size_small_small_w5,transitions,5,5,Share of small followed by small in the last 5,,5 10 20 50 100 500
+pair_size_small_big_w5,transitions,5,5,Share of small followed by big in the last 5,,5 10 20 50 100 500
+pair_size_big_small_w5,transitions,5,5,Share of big followed by small in the last 5,,5 10 20 50 100 500
+pair_size_big_big_w5,transitions,5,5,Share of big followed by big in the last 5,,5 10 20 50 100 500
+after_last_size_small_w5,transitions,5,5,Times small followed the current latest size in the last 5,,5 10 20 50 100 500
+after_last_size_big_w5,transitions,5,5,Times big followed the current latest size in the last 5,,5 10 20 50 100 500
+rate_ABAB_number_w5,pattern_rates,5,5,Share of positions in the last 5 that form ABAB by number,,5 10 20 50 100 500
+rate_AABB_number_w5,pattern_rates,5,5,Share of positions in the last 5 that form AABB by number,,5 10 20 50 100 500
+rate_ABB_number_w5,pattern_rates,5,5,Share of positions in the last 5 that form ABB by number,,5 10 20 50 100 500
+rate_ABBB_number_w5,pattern_rates,5,5,Share of positions in the last 5 that form ABBB by number,,5 10 20 50 100 500
+rate_mirror_ABA_number_w5,pattern_rates,5,5,Share of positions in the last 5 that form mirror ABA by number,,5 10 20 50 100 500
+rate_mirror_ABBA_number_w5,pattern_rates,5,5,Share of positions in the last 5 that form mirror ABBA by number,,5 10 20 50 100 500
+rate_ABAB_exact_colour_w5,pattern_rates,5,5,Share of positions in the last 5 that form ABAB by exact colour,,5 10 20 50 100 500
+rate_AABB_exact_colour_w5,pattern_rates,5,5,Share of positions in the last 5 that form AABB by exact colour,,5 10 20 50 100 500
+rate_ABB_exact_colour_w5,pattern_rates,5,5,Share of positions in the last 5 that form ABB by exact colour,,5 10 20 50 100 500
+rate_ABBB_exact_colour_w5,pattern_rates,5,5,Share of positions in the last 5 that form ABBB by exact colour,,5 10 20 50 100 500
+rate_mirror_ABA_exact_colour_w5,pattern_rates,5,5,Share of positions in the last 5 that form mirror ABA by exact colour,,5 10 20 50 100 500
+rate_mirror_ABBA_exact_colour_w5,pattern_rates,5,5,Share of positions in the last 5 that form mirror ABBA by exact colour,,5 10 20 50 100 500
+rate_ABAB_size_w5,pattern_rates,5,5,Share of positions in the last 5 that form ABAB by size,,5 10 20 50 100 500
+rate_AABB_size_w5,pattern_rates,5,5,Share of positions in the last 5 that form AABB by size,,5 10 20 50 100 500
+rate_ABB_size_w5,pattern_rates,5,5,Share of positions in the last 5 that form ABB by size,,5 10 20 50 100 500
+rate_ABBB_size_w5,pattern_rates,5,5,Share of positions in the last 5 that form ABBB by size,,5 10 20 50 100 500
+rate_mirror_ABA_size_w5,pattern_rates,5,5,Share of positions in the last 5 that form mirror ABA by size,,5 10 20 50 100 500
+rate_mirror_ABBA_size_w5,pattern_rates,5,5,Share of positions in the last 5 that form mirror ABBA by size,,5 10 20 50 100 500
+entropy_number_w5,distribution,5,5,"Entropy of number in the last 5, in bits",,5 10 20 50 100 500
+entropy_exact_colour_w5,distribution,5,5,"Entropy of exact colour in the last 5, in bits",,5 10 20 50 100 500
+entropy_size_w5,distribution,5,5,"Entropy of size in the last 5, in bits",,5 10 20 50 100 500
+number_mean_w5,distribution,5,5,Average number in the last 5,,5 10 20 50 100 500
+number_std_w5,distribution,5,5,Standard deviation of the numbers in the last 5,,5 10 20 50 100 500
+distinct_numbers_w5,distribution,5,5,How many different numbers appeared in the last 5,,5 10 20 50 100 500
+hot_count_w5,hot_cold,5,5,Count of the hottest number in the last 5,,5 10 20 50 100 500
+cold_count_w5,hot_cold,5,5,Count of the coldest number in the last 5,,5 10 20 50 100 500
+hot_ties_w5,hot_cold,5,5,Numbers tied as hottest in the last 5,,5 10 20 50 100 500
+cold_ties_w5,hot_cold,5,5,Numbers tied as coldest in the last 5,,5 10 20 50 100 500
+last_number_is_hot_w5,hot_cold,5,5,1 if the latest number is a hottest one in the last 5,,5 10 20 50 100 500
+last_number_is_cold_w5,hot_cold,5,5,1 if the latest number is a coldest one in the last 5,,5 10 20 50 100 500
+streak_number_w5,streaks,5,5,"Current streak of the same number, up to 5",,5
+longest_streak_number_w5,streaks,5,5,Longest streak of the same number in the last 5,,5 10 20 50 100 500
+streak_exact_colour_w5,streaks,5,5,"Current streak of the same exact colour, up to 5",,5
+longest_streak_exact_colour_w5,streaks,5,5,Longest streak of the same exact colour in the last 5,,5 10 20 50 100 500
+streak_size_w5,streaks,5,5,"Current streak of the same size, up to 5",,5
+longest_streak_size_w5,streaks,5,5,Longest streak of the same size in the last 5,,5 10 20 50 100 500
+streak_member_red_w5,streaks,5,5,"Current streak of results including red, up to 5",,5
+longest_streak_member_red_w5,streaks,5,5,Longest streak of results including red in the last 5,,5 10 20 50 100 500
+streak_member_green_w5,streaks,5,5,"Current streak of results including green, up to 5",,5
+longest_streak_member_green_w5,streaks,5,5,Longest streak of results including green in the last 5,,5 10 20 50 100 500
+streak_member_violet_w5,streaks,5,5,"Current streak of results including violet, up to 5",,5
+longest_streak_member_violet_w5,streaks,5,5,Longest streak of results including violet in the last 5,,5 10 20 50 100 500
+share_number_0_w10,rolling_shares,10,10,Share of number 0 in the last 10,,10 20 50 100 500
+share_number_1_w10,rolling_shares,10,10,Share of number 1 in the last 10,,10 20 50 100 500
+share_number_2_w10,rolling_shares,10,10,Share of number 2 in the last 10,,10 20 50 100 500
+share_number_3_w10,rolling_shares,10,10,Share of number 3 in the last 10,,10 20 50 100 500
+share_number_4_w10,rolling_shares,10,10,Share of number 4 in the last 10,,10 20 50 100 500
+share_number_5_w10,rolling_shares,10,10,Share of number 5 in the last 10,,10 20 50 100 500
+share_number_6_w10,rolling_shares,10,10,Share of number 6 in the last 10,,10 20 50 100 500
+share_number_7_w10,rolling_shares,10,10,Share of number 7 in the last 10,,10 20 50 100 500
+share_number_8_w10,rolling_shares,10,10,Share of number 8 in the last 10,,10 20 50 100 500
+share_number_9_w10,rolling_shares,10,10,Share of number 9 in the last 10,,10 20 50 100 500
+share_exact_colour_red_w10,rolling_shares,10,10,Share of exact colour red in the last 10,,10 20 50 100 500
+share_exact_colour_green_w10,rolling_shares,10,10,Share of exact colour green in the last 10,,10 20 50 100 500
+share_exact_colour_violet_w10,rolling_shares,10,10,Share of exact colour violet in the last 10,,10 20 50 100 500
+share_exact_colour_red_violet_w10,rolling_shares,10,10,Share of exact colour red+violet in the last 10,,10 20 50 100 500
+share_exact_colour_green_violet_w10,rolling_shares,10,10,Share of exact colour green+violet in the last 10,,10 20 50 100 500
+share_member_red_w10,rolling_shares,10,10,Share of results that include red in the last 10,,10 20 50 100 500
+share_member_green_w10,rolling_shares,10,10,Share of results that include green in the last 10,,10 20 50 100 500
+share_member_violet_w10,rolling_shares,10,10,Share of results that include violet in the last 10,,10 20 50 100 500
+share_size_big_w10,rolling_shares,10,10,Share of Big in the last 10,,10 20 50 100 500
+rounds_since_number_0_w10,recurrence,10,10,Rounds since 0 appeared; 11 means not in the last 10,,10
+rounds_since_number_1_w10,recurrence,10,10,Rounds since 1 appeared; 11 means not in the last 10,,10
+rounds_since_number_2_w10,recurrence,10,10,Rounds since 2 appeared; 11 means not in the last 10,,10
+rounds_since_number_3_w10,recurrence,10,10,Rounds since 3 appeared; 11 means not in the last 10,,10
+rounds_since_number_4_w10,recurrence,10,10,Rounds since 4 appeared; 11 means not in the last 10,,10
+rounds_since_number_5_w10,recurrence,10,10,Rounds since 5 appeared; 11 means not in the last 10,,10
+rounds_since_number_6_w10,recurrence,10,10,Rounds since 6 appeared; 11 means not in the last 10,,10
+rounds_since_number_7_w10,recurrence,10,10,Rounds since 7 appeared; 11 means not in the last 10,,10
+rounds_since_number_8_w10,recurrence,10,10,Rounds since 8 appeared; 11 means not in the last 10,,10
+rounds_since_number_9_w10,recurrence,10,10,Rounds since 9 appeared; 11 means not in the last 10,,10
+last_number_previous_gap_w10,recurrence,10,10,Rounds between the latest number and its previous appearance; 10 means none in the last 10,,10
+after_last_number_0_w10,transitions,10,10,Times 0 followed the current latest number in the last 10,,10 20 50 100 500
+after_last_number_1_w10,transitions,10,10,Times 1 followed the current latest number in the last 10,,10 20 50 100 500
+after_last_number_2_w10,transitions,10,10,Times 2 followed the current latest number in the last 10,,10 20 50 100 500
+after_last_number_3_w10,transitions,10,10,Times 3 followed the current latest number in the last 10,,10 20 50 100 500
+after_last_number_4_w10,transitions,10,10,Times 4 followed the current latest number in the last 10,,10 20 50 100 500
+after_last_number_5_w10,transitions,10,10,Times 5 followed the current latest number in the last 10,,10 20 50 100 500
+after_last_number_6_w10,transitions,10,10,Times 6 followed the current latest number in the last 10,,10 20 50 100 500
+after_last_number_7_w10,transitions,10,10,Times 7 followed the current latest number in the last 10,,10 20 50 100 500
+after_last_number_8_w10,transitions,10,10,Times 8 followed the current latest number in the last 10,,10 20 50 100 500
+after_last_number_9_w10,transitions,10,10,Times 9 followed the current latest number in the last 10,,10 20 50 100 500
+after_last_exact_colour_red_w10,transitions,10,10,Times red followed the current latest exact colour in the last 10,,10 20 50 100 500
+after_last_exact_colour_green_w10,transitions,10,10,Times green followed the current latest exact colour in the last 10,,10 20 50 100 500
+after_last_exact_colour_violet_w10,transitions,10,10,Times violet followed the current latest exact colour in the last 10,,10 20 50 100 500
+after_last_exact_colour_red_violet_w10,transitions,10,10,Times red+violet followed the current latest exact colour in the last 10,,10 20 50 100 500
+after_last_exact_colour_green_violet_w10,transitions,10,10,Times green+violet followed the current latest exact colour in the last 10,,10 20 50 100 500
+pair_size_small_small_w10,transitions,10,10,Share of small followed by small in the last 10,,10 20 50 100 500
+pair_size_small_big_w10,transitions,10,10,Share of small followed by big in the last 10,,10 20 50 100 500
+pair_size_big_small_w10,transitions,10,10,Share of big followed by small in the last 10,,10 20 50 100 500
+pair_size_big_big_w10,transitions,10,10,Share of big followed by big in the last 10,,10 20 50 100 500
+after_last_size_small_w10,transitions,10,10,Times small followed the current latest size in the last 10,,10 20 50 100 500
+after_last_size_big_w10,transitions,10,10,Times big followed the current latest size in the last 10,,10 20 50 100 500
+rate_ABAB_number_w10,pattern_rates,10,10,Share of positions in the last 10 that form ABAB by number,,10 20 50 100 500
+rate_AABB_number_w10,pattern_rates,10,10,Share of positions in the last 10 that form AABB by number,,10 20 50 100 500
+rate_ABB_number_w10,pattern_rates,10,10,Share of positions in the last 10 that form ABB by number,,10 20 50 100 500
+rate_ABBB_number_w10,pattern_rates,10,10,Share of positions in the last 10 that form ABBB by number,,10 20 50 100 500
+rate_mirror_ABA_number_w10,pattern_rates,10,10,Share of positions in the last 10 that form mirror ABA by number,,10 20 50 100 500
+rate_mirror_ABBA_number_w10,pattern_rates,10,10,Share of positions in the last 10 that form mirror ABBA by number,,10 20 50 100 500
+rate_ABAB_exact_colour_w10,pattern_rates,10,10,Share of positions in the last 10 that form ABAB by exact colour,,10 20 50 100 500
+rate_AABB_exact_colour_w10,pattern_rates,10,10,Share of positions in the last 10 that form AABB by exact colour,,10 20 50 100 500
+rate_ABB_exact_colour_w10,pattern_rates,10,10,Share of positions in the last 10 that form ABB by exact colour,,10 20 50 100 500
+rate_ABBB_exact_colour_w10,pattern_rates,10,10,Share of positions in the last 10 that form ABBB by exact colour,,10 20 50 100 500
+rate_mirror_ABA_exact_colour_w10,pattern_rates,10,10,Share of positions in the last 10 that form mirror ABA by exact colour,,10 20 50 100 500
+rate_mirror_ABBA_exact_colour_w10,pattern_rates,10,10,Share of positions in the last 10 that form mirror ABBA by exact colour,,10 20 50 100 500
+rate_ABAB_size_w10,pattern_rates,10,10,Share of positions in the last 10 that form ABAB by size,,10 20 50 100 500
+rate_AABB_size_w10,pattern_rates,10,10,Share of positions in the last 10 that form AABB by size,,10 20 50 100 500
+rate_ABB_size_w10,pattern_rates,10,10,Share of positions in the last 10 that form ABB by size,,10 20 50 100 500
+rate_ABBB_size_w10,pattern_rates,10,10,Share of positions in the last 10 that form ABBB by size,,10 20 50 100 500
+rate_mirror_ABA_size_w10,pattern_rates,10,10,Share of positions in the last 10 that form mirror ABA by size,,10 20 50 100 500
+rate_mirror_ABBA_size_w10,pattern_rates,10,10,Share of positions in the last 10 that form mirror ABBA by size,,10 20 50 100 500
+entropy_number_w10,distribution,10,10,"Entropy of number in the last 10, in bits",,10 20 50 100 500
+entropy_exact_colour_w10,distribution,10,10,"Entropy of exact colour in the last 10, in bits",,10 20 50 100 500
+entropy_size_w10,distribution,10,10,"Entropy of size in the last 10, in bits",,10 20 50 100 500
+number_mean_w10,distribution,10,10,Average number in the last 10,,10 20 50 100 500
+number_std_w10,distribution,10,10,Standard deviation of the numbers in the last 10,,10 20 50 100 500
+distinct_numbers_w10,distribution,10,10,How many different numbers appeared in the last 10,,10 20 50 100 500
+hot_count_w10,hot_cold,10,10,Count of the hottest number in the last 10,,10 20 50 100 500
+cold_count_w10,hot_cold,10,10,Count of the coldest number in the last 10,,10 20 50 100 500
+hot_ties_w10,hot_cold,10,10,Numbers tied as hottest in the last 10,,10 20 50 100 500
+cold_ties_w10,hot_cold,10,10,Numbers tied as coldest in the last 10,,10 20 50 100 500
+last_number_is_hot_w10,hot_cold,10,10,1 if the latest number is a hottest one in the last 10,,10 20 50 100 500
+last_number_is_cold_w10,hot_cold,10,10,1 if the latest number is a coldest one in the last 10,,10 20 50 100 500
+streak_number_w10,streaks,10,10,"Current streak of the same number, up to 10",,10
+longest_streak_number_w10,streaks,10,10,Longest streak of the same number in the last 10,,10 20 50 100 500
+streak_exact_colour_w10,streaks,10,10,"Current streak of the same exact colour, up to 10",,10
+longest_streak_exact_colour_w10,streaks,10,10,Longest streak of the same exact colour in the last 10,,10 20 50 100 500
+streak_size_w10,streaks,10,10,"Current streak of the same size, up to 10",,10
+longest_streak_size_w10,streaks,10,10,Longest streak of the same size in the last 10,,10 20 50 100 500
+streak_member_red_w10,streaks,10,10,"Current streak of results including red, up to 10",,10
+longest_streak_member_red_w10,streaks,10,10,Longest streak of results including red in the last 10,,10 20 50 100 500
+streak_member_green_w10,streaks,10,10,"Current streak of results including green, up to 10",,10
+longest_streak_member_green_w10,streaks,10,10,Longest streak of results including green in the last 10,,10 20 50 100 500
+streak_member_violet_w10,streaks,10,10,"Current streak of results including violet, up to 10",,10
+longest_streak_member_violet_w10,streaks,10,10,Longest streak of results including violet in the last 10,,10 20 50 100 500
+share_number_0_w20,rolling_shares,20,20,Share of number 0 in the last 20,,20 50 100 500
+share_number_1_w20,rolling_shares,20,20,Share of number 1 in the last 20,,20 50 100 500
+share_number_2_w20,rolling_shares,20,20,Share of number 2 in the last 20,,20 50 100 500
+share_number_3_w20,rolling_shares,20,20,Share of number 3 in the last 20,,20 50 100 500
+share_number_4_w20,rolling_shares,20,20,Share of number 4 in the last 20,,20 50 100 500
+share_number_5_w20,rolling_shares,20,20,Share of number 5 in the last 20,,20 50 100 500
+share_number_6_w20,rolling_shares,20,20,Share of number 6 in the last 20,,20 50 100 500
+share_number_7_w20,rolling_shares,20,20,Share of number 7 in the last 20,,20 50 100 500
+share_number_8_w20,rolling_shares,20,20,Share of number 8 in the last 20,,20 50 100 500
+share_number_9_w20,rolling_shares,20,20,Share of number 9 in the last 20,,20 50 100 500
+share_exact_colour_red_w20,rolling_shares,20,20,Share of exact colour red in the last 20,,20 50 100 500
+share_exact_colour_green_w20,rolling_shares,20,20,Share of exact colour green in the last 20,,20 50 100 500
+share_exact_colour_violet_w20,rolling_shares,20,20,Share of exact colour violet in the last 20,,20 50 100 500
+share_exact_colour_red_violet_w20,rolling_shares,20,20,Share of exact colour red+violet in the last 20,,20 50 100 500
+share_exact_colour_green_violet_w20,rolling_shares,20,20,Share of exact colour green+violet in the last 20,,20 50 100 500
+share_member_red_w20,rolling_shares,20,20,Share of results that include red in the last 20,,20 50 100 500
+share_member_green_w20,rolling_shares,20,20,Share of results that include green in the last 20,,20 50 100 500
+share_member_violet_w20,rolling_shares,20,20,Share of results that include violet in the last 20,,20 50 100 500
+share_size_big_w20,rolling_shares,20,20,Share of Big in the last 20,,20 50 100 500
+rounds_since_number_0_w20,recurrence,20,20,Rounds since 0 appeared; 21 means not in the last 20,,20
+rounds_since_number_1_w20,recurrence,20,20,Rounds since 1 appeared; 21 means not in the last 20,,20
+rounds_since_number_2_w20,recurrence,20,20,Rounds since 2 appeared; 21 means not in the last 20,,20
+rounds_since_number_3_w20,recurrence,20,20,Rounds since 3 appeared; 21 means not in the last 20,,20
+rounds_since_number_4_w20,recurrence,20,20,Rounds since 4 appeared; 21 means not in the last 20,,20
+rounds_since_number_5_w20,recurrence,20,20,Rounds since 5 appeared; 21 means not in the last 20,,20
+rounds_since_number_6_w20,recurrence,20,20,Rounds since 6 appeared; 21 means not in the last 20,,20
+rounds_since_number_7_w20,recurrence,20,20,Rounds since 7 appeared; 21 means not in the last 20,,20
+rounds_since_number_8_w20,recurrence,20,20,Rounds since 8 appeared; 21 means not in the last 20,,20
+rounds_since_number_9_w20,recurrence,20,20,Rounds since 9 appeared; 21 means not in the last 20,,20
+last_number_previous_gap_w20,recurrence,20,20,Rounds between the latest number and its previous appearance; 20 means none in the last 20,,20
+after_last_number_0_w20,transitions,20,20,Times 0 followed the current latest number in the last 20,,20 50 100 500
+after_last_number_1_w20,transitions,20,20,Times 1 followed the current latest number in the last 20,,20 50 100 500
+after_last_number_2_w20,transitions,20,20,Times 2 followed the current latest number in the last 20,,20 50 100 500
+after_last_number_3_w20,transitions,20,20,Times 3 followed the current latest number in the last 20,,20 50 100 500
+after_last_number_4_w20,transitions,20,20,Times 4 followed the current latest number in the last 20,,20 50 100 500
+after_last_number_5_w20,transitions,20,20,Times 5 followed the current latest number in the last 20,,20 50 100 500
+after_last_number_6_w20,transitions,20,20,Times 6 followed the current latest number in the last 20,,20 50 100 500
+after_last_number_7_w20,transitions,20,20,Times 7 followed the current latest number in the last 20,,20 50 100 500
+after_last_number_8_w20,transitions,20,20,Times 8 followed the current latest number in the last 20,,20 50 100 500
+after_last_number_9_w20,transitions,20,20,Times 9 followed the current latest number in the last 20,,20 50 100 500
+after_last_exact_colour_red_w20,transitions,20,20,Times red followed the current latest exact colour in the last 20,,20 50 100 500
+after_last_exact_colour_green_w20,transitions,20,20,Times green followed the current latest exact colour in the last 20,,20 50 100 500
+after_last_exact_colour_violet_w20,transitions,20,20,Times violet followed the current latest exact colour in the last 20,,20 50 100 500
+after_last_exact_colour_red_violet_w20,transitions,20,20,Times red+violet followed the current latest exact colour in the last 20,,20 50 100 500
+after_last_exact_colour_green_violet_w20,transitions,20,20,Times green+violet followed the current latest exact colour in the last 20,,20 50 100 500
+pair_size_small_small_w20,transitions,20,20,Share of small followed by small in the last 20,,20 50 100 500
+pair_size_small_big_w20,transitions,20,20,Share of small followed by big in the last 20,,20 50 100 500
+pair_size_big_small_w20,transitions,20,20,Share of big followed by small in the last 20,,20 50 100 500
+pair_size_big_big_w20,transitions,20,20,Share of big followed by big in the last 20,,20 50 100 500
+after_last_size_small_w20,transitions,20,20,Times small followed the current latest size in the last 20,,20 50 100 500
+after_last_size_big_w20,transitions,20,20,Times big followed the current latest size in the last 20,,20 50 100 500
+rate_ABAB_number_w20,pattern_rates,20,20,Share of positions in the last 20 that form ABAB by number,,20 50 100 500
+rate_AABB_number_w20,pattern_rates,20,20,Share of positions in the last 20 that form AABB by number,,20 50 100 500
+rate_ABB_number_w20,pattern_rates,20,20,Share of positions in the last 20 that form ABB by number,,20 50 100 500
+rate_ABBB_number_w20,pattern_rates,20,20,Share of positions in the last 20 that form ABBB by number,,20 50 100 500
+rate_mirror_ABA_number_w20,pattern_rates,20,20,Share of positions in the last 20 that form mirror ABA by number,,20 50 100 500
+rate_mirror_ABBA_number_w20,pattern_rates,20,20,Share of positions in the last 20 that form mirror ABBA by number,,20 50 100 500
+rate_ABAB_exact_colour_w20,pattern_rates,20,20,Share of positions in the last 20 that form ABAB by exact colour,,20 50 100 500
+rate_AABB_exact_colour_w20,pattern_rates,20,20,Share of positions in the last 20 that form AABB by exact colour,,20 50 100 500
+rate_ABB_exact_colour_w20,pattern_rates,20,20,Share of positions in the last 20 that form ABB by exact colour,,20 50 100 500
+rate_ABBB_exact_colour_w20,pattern_rates,20,20,Share of positions in the last 20 that form ABBB by exact colour,,20 50 100 500
+rate_mirror_ABA_exact_colour_w20,pattern_rates,20,20,Share of positions in the last 20 that form mirror ABA by exact colour,,20 50 100 500
+rate_mirror_ABBA_exact_colour_w20,pattern_rates,20,20,Share of positions in the last 20 that form mirror ABBA by exact colour,,20 50 100 500
+rate_ABAB_size_w20,pattern_rates,20,20,Share of positions in the last 20 that form ABAB by size,,20 50 100 500
+rate_AABB_size_w20,pattern_rates,20,20,Share of positions in the last 20 that form AABB by size,,20 50 100 500
+rate_ABB_size_w20,pattern_rates,20,20,Share of positions in the last 20 that form ABB by size,,20 50 100 500
+rate_ABBB_size_w20,pattern_rates,20,20,Share of positions in the last 20 that form ABBB by size,,20 50 100 500
+rate_mirror_ABA_size_w20,pattern_rates,20,20,Share of positions in the last 20 that form mirror ABA by size,,20 50 100 500
+rate_mirror_ABBA_size_w20,pattern_rates,20,20,Share of positions in the last 20 that form mirror ABBA by size,,20 50 100 500
+entropy_number_w20,distribution,20,20,"Entropy of number in the last 20, in bits",,20 50 100 500
+entropy_exact_colour_w20,distribution,20,20,"Entropy of exact colour in the last 20, in bits",,20 50 100 500
+entropy_size_w20,distribution,20,20,"Entropy of size in the last 20, in bits",,20 50 100 500
+number_mean_w20,distribution,20,20,Average number in the last 20,,20 50 100 500
+number_std_w20,distribution,20,20,Standard deviation of the numbers in the last 20,,20 50 100 500
+distinct_numbers_w20,distribution,20,20,How many different numbers appeared in the last 20,,20 50 100 500
+hot_count_w20,hot_cold,20,20,Count of the hottest number in the last 20,,20 50 100 500
+cold_count_w20,hot_cold,20,20,Count of the coldest number in the last 20,,20 50 100 500
+hot_ties_w20,hot_cold,20,20,Numbers tied as hottest in the last 20,,20 50 100 500
+cold_ties_w20,hot_cold,20,20,Numbers tied as coldest in the last 20,,20 50 100 500
+last_number_is_hot_w20,hot_cold,20,20,1 if the latest number is a hottest one in the last 20,,20 50 100 500
+last_number_is_cold_w20,hot_cold,20,20,1 if the latest number is a coldest one in the last 20,,20 50 100 500
+streak_number_w20,streaks,20,20,"Current streak of the same number, up to 20",,20
+longest_streak_number_w20,streaks,20,20,Longest streak of the same number in the last 20,,20 50 100 500
+streak_exact_colour_w20,streaks,20,20,"Current streak of the same exact colour, up to 20",,20
+longest_streak_exact_colour_w20,streaks,20,20,Longest streak of the same exact colour in the last 20,,20 50 100 500
+streak_size_w20,streaks,20,20,"Current streak of the same size, up to 20",,20
+longest_streak_size_w20,streaks,20,20,Longest streak of the same size in the last 20,,20 50 100 500
+streak_member_red_w20,streaks,20,20,"Current streak of results including red, up to 20",,20
+longest_streak_member_red_w20,streaks,20,20,Longest streak of results including red in the last 20,,20 50 100 500
+streak_member_green_w20,streaks,20,20,"Current streak of results including green, up to 20",,20
+longest_streak_member_green_w20,streaks,20,20,Longest streak of results including green in the last 20,,20 50 100 500
+streak_member_violet_w20,streaks,20,20,"Current streak of results including violet, up to 20",,20
+longest_streak_member_violet_w20,streaks,20,20,Longest streak of results including violet in the last 20,,20 50 100 500
+share_number_0_w50,rolling_shares,50,50,Share of number 0 in the last 50,,50 100 500
+share_number_1_w50,rolling_shares,50,50,Share of number 1 in the last 50,,50 100 500
+share_number_2_w50,rolling_shares,50,50,Share of number 2 in the last 50,,50 100 500
+share_number_3_w50,rolling_shares,50,50,Share of number 3 in the last 50,,50 100 500
+share_number_4_w50,rolling_shares,50,50,Share of number 4 in the last 50,,50 100 500
+share_number_5_w50,rolling_shares,50,50,Share of number 5 in the last 50,,50 100 500
+share_number_6_w50,rolling_shares,50,50,Share of number 6 in the last 50,,50 100 500
+share_number_7_w50,rolling_shares,50,50,Share of number 7 in the last 50,,50 100 500
+share_number_8_w50,rolling_shares,50,50,Share of number 8 in the last 50,,50 100 500
+share_number_9_w50,rolling_shares,50,50,Share of number 9 in the last 50,,50 100 500
+share_exact_colour_red_w50,rolling_shares,50,50,Share of exact colour red in the last 50,,50 100 500
+share_exact_colour_green_w50,rolling_shares,50,50,Share of exact colour green in the last 50,,50 100 500
+share_exact_colour_violet_w50,rolling_shares,50,50,Share of exact colour violet in the last 50,,50 100 500
+share_exact_colour_red_violet_w50,rolling_shares,50,50,Share of exact colour red+violet in the last 50,,50 100 500
+share_exact_colour_green_violet_w50,rolling_shares,50,50,Share of exact colour green+violet in the last 50,,50 100 500
+share_member_red_w50,rolling_shares,50,50,Share of results that include red in the last 50,,50 100 500
+share_member_green_w50,rolling_shares,50,50,Share of results that include green in the last 50,,50 100 500
+share_member_violet_w50,rolling_shares,50,50,Share of results that include violet in the last 50,,50 100 500
+share_size_big_w50,rolling_shares,50,50,Share of Big in the last 50,,50 100 500
+rounds_since_number_0_w50,recurrence,50,50,Rounds since 0 appeared; 51 means not in the last 50,,50
+rounds_since_number_1_w50,recurrence,50,50,Rounds since 1 appeared; 51 means not in the last 50,,50
+rounds_since_number_2_w50,recurrence,50,50,Rounds since 2 appeared; 51 means not in the last 50,,50
+rounds_since_number_3_w50,recurrence,50,50,Rounds since 3 appeared; 51 means not in the last 50,,50
+rounds_since_number_4_w50,recurrence,50,50,Rounds since 4 appeared; 51 means not in the last 50,,50
+rounds_since_number_5_w50,recurrence,50,50,Rounds since 5 appeared; 51 means not in the last 50,,50
+rounds_since_number_6_w50,recurrence,50,50,Rounds since 6 appeared; 51 means not in the last 50,,50
+rounds_since_number_7_w50,recurrence,50,50,Rounds since 7 appeared; 51 means not in the last 50,,50
+rounds_since_number_8_w50,recurrence,50,50,Rounds since 8 appeared; 51 means not in the last 50,,50
+rounds_since_number_9_w50,recurrence,50,50,Rounds since 9 appeared; 51 means not in the last 50,,50
+last_number_previous_gap_w50,recurrence,50,50,Rounds between the latest number and its previous appearance; 50 means none in the last 50,,50
+after_last_number_0_w50,transitions,50,50,Times 0 followed the current latest number in the last 50,,50 100 500
+after_last_number_1_w50,transitions,50,50,Times 1 followed the current latest number in the last 50,,50 100 500
+after_last_number_2_w50,transitions,50,50,Times 2 followed the current latest number in the last 50,,50 100 500
+after_last_number_3_w50,transitions,50,50,Times 3 followed the current latest number in the last 50,,50 100 500
+after_last_number_4_w50,transitions,50,50,Times 4 followed the current latest number in the last 50,,50 100 500
+after_last_number_5_w50,transitions,50,50,Times 5 followed the current latest number in the last 50,,50 100 500
+after_last_number_6_w50,transitions,50,50,Times 6 followed the current latest number in the last 50,,50 100 500
+after_last_number_7_w50,transitions,50,50,Times 7 followed the current latest number in the last 50,,50 100 500
+after_last_number_8_w50,transitions,50,50,Times 8 followed the current latest number in the last 50,,50 100 500
+after_last_number_9_w50,transitions,50,50,Times 9 followed the current latest number in the last 50,,50 100 500
+after_last_exact_colour_red_w50,transitions,50,50,Times red followed the current latest exact colour in the last 50,,50 100 500
+after_last_exact_colour_green_w50,transitions,50,50,Times green followed the current latest exact colour in the last 50,,50 100 500
+after_last_exact_colour_violet_w50,transitions,50,50,Times violet followed the current latest exact colour in the last 50,,50 100 500
+after_last_exact_colour_red_violet_w50,transitions,50,50,Times red+violet followed the current latest exact colour in the last 50,,50 100 500
+after_last_exact_colour_green_violet_w50,transitions,50,50,Times green+violet followed the current latest exact colour in the last 50,,50 100 500
+pair_size_small_small_w50,transitions,50,50,Share of small followed by small in the last 50,,50 100 500
+pair_size_small_big_w50,transitions,50,50,Share of small followed by big in the last 50,,50 100 500
+pair_size_big_small_w50,transitions,50,50,Share of big followed by small in the last 50,,50 100 500
+pair_size_big_big_w50,transitions,50,50,Share of big followed by big in the last 50,,50 100 500
+after_last_size_small_w50,transitions,50,50,Times small followed the current latest size in the last 50,,50 100 500
+after_last_size_big_w50,transitions,50,50,Times big followed the current latest size in the last 50,,50 100 500
+rate_ABAB_number_w50,pattern_rates,50,50,Share of positions in the last 50 that form ABAB by number,,50 100 500
+rate_AABB_number_w50,pattern_rates,50,50,Share of positions in the last 50 that form AABB by number,,50 100 500
+rate_ABB_number_w50,pattern_rates,50,50,Share of positions in the last 50 that form ABB by number,,50 100 500
+rate_ABBB_number_w50,pattern_rates,50,50,Share of positions in the last 50 that form ABBB by number,,50 100 500
+rate_mirror_ABA_number_w50,pattern_rates,50,50,Share of positions in the last 50 that form mirror ABA by number,,50 100 500
+rate_mirror_ABBA_number_w50,pattern_rates,50,50,Share of positions in the last 50 that form mirror ABBA by number,,50 100 500
+rate_ABAB_exact_colour_w50,pattern_rates,50,50,Share of positions in the last 50 that form ABAB by exact colour,,50 100 500
+rate_AABB_exact_colour_w50,pattern_rates,50,50,Share of positions in the last 50 that form AABB by exact colour,,50 100 500
+rate_ABB_exact_colour_w50,pattern_rates,50,50,Share of positions in the last 50 that form ABB by exact colour,,50 100 500
+rate_ABBB_exact_colour_w50,pattern_rates,50,50,Share of positions in the last 50 that form ABBB by exact colour,,50 100 500
+rate_mirror_ABA_exact_colour_w50,pattern_rates,50,50,Share of positions in the last 50 that form mirror ABA by exact colour,,50 100 500
+rate_mirror_ABBA_exact_colour_w50,pattern_rates,50,50,Share of positions in the last 50 that form mirror ABBA by exact colour,,50 100 500
+rate_ABAB_size_w50,pattern_rates,50,50,Share of positions in the last 50 that form ABAB by size,,50 100 500
+rate_AABB_size_w50,pattern_rates,50,50,Share of positions in the last 50 that form AABB by size,,50 100 500
+rate_ABB_size_w50,pattern_rates,50,50,Share of positions in the last 50 that form ABB by size,,50 100 500
+rate_ABBB_size_w50,pattern_rates,50,50,Share of positions in the last 50 that form ABBB by size,,50 100 500
+rate_mirror_ABA_size_w50,pattern_rates,50,50,Share of positions in the last 50 that form mirror ABA by size,,50 100 500
+rate_mirror_ABBA_size_w50,pattern_rates,50,50,Share of positions in the last 50 that form mirror ABBA by size,,50 100 500
+entropy_number_w50,distribution,50,50,"Entropy of number in the last 50, in bits",,50 100 500
+entropy_exact_colour_w50,distribution,50,50,"Entropy of exact colour in the last 50, in bits",,50 100 500
+entropy_size_w50,distribution,50,50,"Entropy of size in the last 50, in bits",,50 100 500
+number_mean_w50,distribution,50,50,Average number in the last 50,,50 100 500
+number_std_w50,distribution,50,50,Standard deviation of the numbers in the last 50,,50 100 500
+distinct_numbers_w50,distribution,50,50,How many different numbers appeared in the last 50,,50 100 500
+hot_count_w50,hot_cold,50,50,Count of the hottest number in the last 50,,50 100 500
+cold_count_w50,hot_cold,50,50,Count of the coldest number in the last 50,,50 100 500
+hot_ties_w50,hot_cold,50,50,Numbers tied as hottest in the last 50,,50 100 500
+cold_ties_w50,hot_cold,50,50,Numbers tied as coldest in the last 50,,50 100 500
+last_number_is_hot_w50,hot_cold,50,50,1 if the latest number is a hottest one in the last 50,,50 100 500
+last_number_is_cold_w50,hot_cold,50,50,1 if the latest number is a coldest one in the last 50,,50 100 500
+streak_number_w50,streaks,50,50,"Current streak of the same number, up to 50",,50
+longest_streak_number_w50,streaks,50,50,Longest streak of the same number in the last 50,,50 100 500
+streak_exact_colour_w50,streaks,50,50,"Current streak of the same exact colour, up to 50",,50
+longest_streak_exact_colour_w50,streaks,50,50,Longest streak of the same exact colour in the last 50,,50 100 500
+streak_size_w50,streaks,50,50,"Current streak of the same size, up to 50",,50
+longest_streak_size_w50,streaks,50,50,Longest streak of the same size in the last 50,,50 100 500
+streak_member_red_w50,streaks,50,50,"Current streak of results including red, up to 50",,50
+longest_streak_member_red_w50,streaks,50,50,Longest streak of results including red in the last 50,,50 100 500
+streak_member_green_w50,streaks,50,50,"Current streak of results including green, up to 50",,50
+longest_streak_member_green_w50,streaks,50,50,Longest streak of results including green in the last 50,,50 100 500
+streak_member_violet_w50,streaks,50,50,"Current streak of results including violet, up to 50",,50
+longest_streak_member_violet_w50,streaks,50,50,Longest streak of results including violet in the last 50,,50 100 500
+share_number_0_w100,rolling_shares,100,100,Share of number 0 in the last 100,,100 500
+share_number_1_w100,rolling_shares,100,100,Share of number 1 in the last 100,,100 500
+share_number_2_w100,rolling_shares,100,100,Share of number 2 in the last 100,,100 500
+share_number_3_w100,rolling_shares,100,100,Share of number 3 in the last 100,,100 500
+share_number_4_w100,rolling_shares,100,100,Share of number 4 in the last 100,,100 500
+share_number_5_w100,rolling_shares,100,100,Share of number 5 in the last 100,,100 500
+share_number_6_w100,rolling_shares,100,100,Share of number 6 in the last 100,,100 500
+share_number_7_w100,rolling_shares,100,100,Share of number 7 in the last 100,,100 500
+share_number_8_w100,rolling_shares,100,100,Share of number 8 in the last 100,,100 500
+share_number_9_w100,rolling_shares,100,100,Share of number 9 in the last 100,,100 500
+share_exact_colour_red_w100,rolling_shares,100,100,Share of exact colour red in the last 100,,100 500
+share_exact_colour_green_w100,rolling_shares,100,100,Share of exact colour green in the last 100,,100 500
+share_exact_colour_violet_w100,rolling_shares,100,100,Share of exact colour violet in the last 100,,100 500
+share_exact_colour_red_violet_w100,rolling_shares,100,100,Share of exact colour red+violet in the last 100,,100 500
+share_exact_colour_green_violet_w100,rolling_shares,100,100,Share of exact colour green+violet in the last 100,,100 500
+share_member_red_w100,rolling_shares,100,100,Share of results that include red in the last 100,,100 500
+share_member_green_w100,rolling_shares,100,100,Share of results that include green in the last 100,,100 500
+share_member_violet_w100,rolling_shares,100,100,Share of results that include violet in the last 100,,100 500
+share_size_big_w100,rolling_shares,100,100,Share of Big in the last 100,,100 500
+rounds_since_number_0_w100,recurrence,100,100,Rounds since 0 appeared; 101 means not in the last 100,,100
+rounds_since_number_1_w100,recurrence,100,100,Rounds since 1 appeared; 101 means not in the last 100,,100
+rounds_since_number_2_w100,recurrence,100,100,Rounds since 2 appeared; 101 means not in the last 100,,100
+rounds_since_number_3_w100,recurrence,100,100,Rounds since 3 appeared; 101 means not in the last 100,,100
+rounds_since_number_4_w100,recurrence,100,100,Rounds since 4 appeared; 101 means not in the last 100,,100
+rounds_since_number_5_w100,recurrence,100,100,Rounds since 5 appeared; 101 means not in the last 100,,100
+rounds_since_number_6_w100,recurrence,100,100,Rounds since 6 appeared; 101 means not in the last 100,,100
+rounds_since_number_7_w100,recurrence,100,100,Rounds since 7 appeared; 101 means not in the last 100,,100
+rounds_since_number_8_w100,recurrence,100,100,Rounds since 8 appeared; 101 means not in the last 100,,100
+rounds_since_number_9_w100,recurrence,100,100,Rounds since 9 appeared; 101 means not in the last 100,,100
+last_number_previous_gap_w100,recurrence,100,100,Rounds between the latest number and its previous appearance; 100 means none in the last 100,,100
+after_last_number_0_w100,transitions,100,100,Times 0 followed the current latest number in the last 100,,100 500
+after_last_number_1_w100,transitions,100,100,Times 1 followed the current latest number in the last 100,,100 500
+after_last_number_2_w100,transitions,100,100,Times 2 followed the current latest number in the last 100,,100 500
+after_last_number_3_w100,transitions,100,100,Times 3 followed the current latest number in the last 100,,100 500
+after_last_number_4_w100,transitions,100,100,Times 4 followed the current latest number in the last 100,,100 500
+after_last_number_5_w100,transitions,100,100,Times 5 followed the current latest number in the last 100,,100 500
+after_last_number_6_w100,transitions,100,100,Times 6 followed the current latest number in the last 100,,100 500
+after_last_number_7_w100,transitions,100,100,Times 7 followed the current latest number in the last 100,,100 500
+after_last_number_8_w100,transitions,100,100,Times 8 followed the current latest number in the last 100,,100 500
+after_last_number_9_w100,transitions,100,100,Times 9 followed the current latest number in the last 100,,100 500
+after_last_exact_colour_red_w100,transitions,100,100,Times red followed the current latest exact colour in the last 100,,100 500
+after_last_exact_colour_green_w100,transitions,100,100,Times green followed the current latest exact colour in the last 100,,100 500
+after_last_exact_colour_violet_w100,transitions,100,100,Times violet followed the current latest exact colour in the last 100,,100 500
+after_last_exact_colour_red_violet_w100,transitions,100,100,Times red+violet followed the current latest exact colour in the last 100,,100 500
+after_last_exact_colour_green_violet_w100,transitions,100,100,Times green+violet followed the current latest exact colour in the last 100,,100 500
+pair_size_small_small_w100,transitions,100,100,Share of small followed by small in the last 100,,100 500
+pair_size_small_big_w100,transitions,100,100,Share of small followed by big in the last 100,,100 500
+pair_size_big_small_w100,transitions,100,100,Share of big followed by small in the last 100,,100 500
+pair_size_big_big_w100,transitions,100,100,Share of big followed by big in the last 100,,100 500
+after_last_size_small_w100,transitions,100,100,Times small followed the current latest size in the last 100,,100 500
+after_last_size_big_w100,transitions,100,100,Times big followed the current latest size in the last 100,,100 500
+rate_ABAB_number_w100,pattern_rates,100,100,Share of positions in the last 100 that form ABAB by number,,100 500
+rate_AABB_number_w100,pattern_rates,100,100,Share of positions in the last 100 that form AABB by number,,100 500
+rate_ABB_number_w100,pattern_rates,100,100,Share of positions in the last 100 that form ABB by number,,100 500
+rate_ABBB_number_w100,pattern_rates,100,100,Share of positions in the last 100 that form ABBB by number,,100 500
+rate_mirror_ABA_number_w100,pattern_rates,100,100,Share of positions in the last 100 that form mirror ABA by number,,100 500
+rate_mirror_ABBA_number_w100,pattern_rates,100,100,Share of positions in the last 100 that form mirror ABBA by number,,100 500
+rate_ABAB_exact_colour_w100,pattern_rates,100,100,Share of positions in the last 100 that form ABAB by exact colour,,100 500
+rate_AABB_exact_colour_w100,pattern_rates,100,100,Share of positions in the last 100 that form AABB by exact colour,,100 500
+rate_ABB_exact_colour_w100,pattern_rates,100,100,Share of positions in the last 100 that form ABB by exact colour,,100 500
+rate_ABBB_exact_colour_w100,pattern_rates,100,100,Share of positions in the last 100 that form ABBB by exact colour,,100 500
+rate_mirror_ABA_exact_colour_w100,pattern_rates,100,100,Share of positions in the last 100 that form mirror ABA by exact colour,,100 500
+rate_mirror_ABBA_exact_colour_w100,pattern_rates,100,100,Share of positions in the last 100 that form mirror ABBA by exact colour,,100 500
+rate_ABAB_size_w100,pattern_rates,100,100,Share of positions in the last 100 that form ABAB by size,,100 500
+rate_AABB_size_w100,pattern_rates,100,100,Share of positions in the last 100 that form AABB by size,,100 500
+rate_ABB_size_w100,pattern_rates,100,100,Share of positions in the last 100 that form ABB by size,,100 500
+rate_ABBB_size_w100,pattern_rates,100,100,Share of positions in the last 100 that form ABBB by size,,100 500
+rate_mirror_ABA_size_w100,pattern_rates,100,100,Share of positions in the last 100 that form mirror ABA by size,,100 500
+rate_mirror_ABBA_size_w100,pattern_rates,100,100,Share of positions in the last 100 that form mirror ABBA by size,,100 500
+entropy_number_w100,distribution,100,100,"Entropy of number in the last 100, in bits",,100 500
+entropy_exact_colour_w100,distribution,100,100,"Entropy of exact colour in the last 100, in bits",,100 500
+entropy_size_w100,distribution,100,100,"Entropy of size in the last 100, in bits",,100 500
+number_mean_w100,distribution,100,100,Average number in the last 100,,100 500
+number_std_w100,distribution,100,100,Standard deviation of the numbers in the last 100,,100 500
+distinct_numbers_w100,distribution,100,100,How many different numbers appeared in the last 100,,100 500
+hot_count_w100,hot_cold,100,100,Count of the hottest number in the last 100,,100 500
+cold_count_w100,hot_cold,100,100,Count of the coldest number in the last 100,,100 500
+hot_ties_w100,hot_cold,100,100,Numbers tied as hottest in the last 100,,100 500
+cold_ties_w100,hot_cold,100,100,Numbers tied as coldest in the last 100,,100 500
+last_number_is_hot_w100,hot_cold,100,100,1 if the latest number is a hottest one in the last 100,,100 500
+last_number_is_cold_w100,hot_cold,100,100,1 if the latest number is a coldest one in the last 100,,100 500
+streak_number_w100,streaks,100,100,"Current streak of the same number, up to 100",,100
+longest_streak_number_w100,streaks,100,100,Longest streak of the same number in the last 100,,100 500
+streak_exact_colour_w100,streaks,100,100,"Current streak of the same exact colour, up to 100",,100
+longest_streak_exact_colour_w100,streaks,100,100,Longest streak of the same exact colour in the last 100,,100 500
+streak_size_w100,streaks,100,100,"Current streak of the same size, up to 100",,100
+longest_streak_size_w100,streaks,100,100,Longest streak of the same size in the last 100,,100 500
+streak_member_red_w100,streaks,100,100,"Current streak of results including red, up to 100",,100
+longest_streak_member_red_w100,streaks,100,100,Longest streak of results including red in the last 100,,100 500
+streak_member_green_w100,streaks,100,100,"Current streak of results including green, up to 100",,100
+longest_streak_member_green_w100,streaks,100,100,Longest streak of results including green in the last 100,,100 500
+streak_member_violet_w100,streaks,100,100,"Current streak of results including violet, up to 100",,100
+longest_streak_member_violet_w100,streaks,100,100,Longest streak of results including violet in the last 100,,100 500
+share_number_0_w500,rolling_shares,500,500,Share of number 0 in the last 500,,500
+share_number_1_w500,rolling_shares,500,500,Share of number 1 in the last 500,,500
+share_number_2_w500,rolling_shares,500,500,Share of number 2 in the last 500,,500
+share_number_3_w500,rolling_shares,500,500,Share of number 3 in the last 500,,500
+share_number_4_w500,rolling_shares,500,500,Share of number 4 in the last 500,,500
+share_number_5_w500,rolling_shares,500,500,Share of number 5 in the last 500,,500
+share_number_6_w500,rolling_shares,500,500,Share of number 6 in the last 500,,500
+share_number_7_w500,rolling_shares,500,500,Share of number 7 in the last 500,,500
+share_number_8_w500,rolling_shares,500,500,Share of number 8 in the last 500,,500
+share_number_9_w500,rolling_shares,500,500,Share of number 9 in the last 500,,500
+share_exact_colour_red_w500,rolling_shares,500,500,Share of exact colour red in the last 500,,500
+share_exact_colour_green_w500,rolling_shares,500,500,Share of exact colour green in the last 500,,500
+share_exact_colour_violet_w500,rolling_shares,500,500,Share of exact colour violet in the last 500,,500
+share_exact_colour_red_violet_w500,rolling_shares,500,500,Share of exact colour red+violet in the last 500,,500
+share_exact_colour_green_violet_w500,rolling_shares,500,500,Share of exact colour green+violet in the last 500,,500
+share_member_red_w500,rolling_shares,500,500,Share of results that include red in the last 500,,500
+share_member_green_w500,rolling_shares,500,500,Share of results that include green in the last 500,,500
+share_member_violet_w500,rolling_shares,500,500,Share of results that include violet in the last 500,,500
+share_size_big_w500,rolling_shares,500,500,Share of Big in the last 500,,500
+rounds_since_number_0_w500,recurrence,500,500,Rounds since 0 appeared; 501 means not in the last 500,,500
+rounds_since_number_1_w500,recurrence,500,500,Rounds since 1 appeared; 501 means not in the last 500,,500
+rounds_since_number_2_w500,recurrence,500,500,Rounds since 2 appeared; 501 means not in the last 500,,500
+rounds_since_number_3_w500,recurrence,500,500,Rounds since 3 appeared; 501 means not in the last 500,,500
+rounds_since_number_4_w500,recurrence,500,500,Rounds since 4 appeared; 501 means not in the last 500,,500
+rounds_since_number_5_w500,recurrence,500,500,Rounds since 5 appeared; 501 means not in the last 500,,500
+rounds_since_number_6_w500,recurrence,500,500,Rounds since 6 appeared; 501 means not in the last 500,,500
+rounds_since_number_7_w500,recurrence,500,500,Rounds since 7 appeared; 501 means not in the last 500,,500
+rounds_since_number_8_w500,recurrence,500,500,Rounds since 8 appeared; 501 means not in the last 500,,500
+rounds_since_number_9_w500,recurrence,500,500,Rounds since 9 appeared; 501 means not in the last 500,,500
+last_number_previous_gap_w500,recurrence,500,500,Rounds between the latest number and its previous appearance; 500 means none in the last 500,,500
+after_last_number_0_w500,transitions,500,500,Times 0 followed the current latest number in the last 500,,500
+after_last_number_1_w500,transitions,500,500,Times 1 followed the current latest number in the last 500,,500
+after_last_number_2_w500,transitions,500,500,Times 2 followed the current latest number in the last 500,,500
+after_last_number_3_w500,transitions,500,500,Times 3 followed the current latest number in the last 500,,500
+after_last_number_4_w500,transitions,500,500,Times 4 followed the current latest number in the last 500,,500
+after_last_number_5_w500,transitions,500,500,Times 5 followed the current latest number in the last 500,,500
+after_last_number_6_w500,transitions,500,500,Times 6 followed the current latest number in the last 500,,500
+after_last_number_7_w500,transitions,500,500,Times 7 followed the current latest number in the last 500,,500
+after_last_number_8_w500,transitions,500,500,Times 8 followed the current latest number in the last 500,,500
+after_last_number_9_w500,transitions,500,500,Times 9 followed the current latest number in the last 500,,500
+after_last_exact_colour_red_w500,transitions,500,500,Times red followed the current latest exact colour in the last 500,,500
+after_last_exact_colour_green_w500,transitions,500,500,Times green followed the current latest exact colour in the last 500,,500
+after_last_exact_colour_violet_w500,transitions,500,500,Times violet followed the current latest exact colour in the last 500,,500
+after_last_exact_colour_red_violet_w500,transitions,500,500,Times red+violet followed the current latest exact colour in the last 500,,500
+after_last_exact_colour_green_violet_w500,transitions,500,500,Times green+violet followed the current latest exact colour in the last 500,,500
+pair_size_small_small_w500,transitions,500,500,Share of small followed by small in the last 500,,500
+pair_size_small_big_w500,transitions,500,500,Share of small followed by big in the last 500,,500
+pair_size_big_small_w500,transitions,500,500,Share of big followed by small in the last 500,,500
+pair_size_big_big_w500,transitions,500,500,Share of big followed by big in the last 500,,500
+after_last_size_small_w500,transitions,500,500,Times small followed the current latest size in the last 500,,500
+after_last_size_big_w500,transitions,500,500,Times big followed the current latest size in the last 500,,500
+rate_ABAB_number_w500,pattern_rates,500,500,Share of positions in the last 500 that form ABAB by number,,500
+rate_AABB_number_w500,pattern_rates,500,500,Share of positions in the last 500 that form AABB by number,,500
+rate_ABB_number_w500,pattern_rates,500,500,Share of positions in the last 500 that form ABB by number,,500
+rate_ABBB_number_w500,pattern_rates,500,500,Share of positions in the last 500 that form ABBB by number,,500
+rate_mirror_ABA_number_w500,pattern_rates,500,500,Share of positions in the last 500 that form mirror ABA by number,,500
+rate_mirror_ABBA_number_w500,pattern_rates,500,500,Share of positions in the last 500 that form mirror ABBA by number,,500
+rate_ABAB_exact_colour_w500,pattern_rates,500,500,Share of positions in the last 500 that form ABAB by exact colour,,500
+rate_AABB_exact_colour_w500,pattern_rates,500,500,Share of positions in the last 500 that form AABB by exact colour,,500
+rate_ABB_exact_colour_w500,pattern_rates,500,500,Share of positions in the last 500 that form ABB by exact colour,,500
+rate_ABBB_exact_colour_w500,pattern_rates,500,500,Share of positions in the last 500 that form ABBB by exact colour,,500
+rate_mirror_ABA_exact_colour_w500,pattern_rates,500,500,Share of positions in the last 500 that form mirror ABA by exact colour,,500
+rate_mirror_ABBA_exact_colour_w500,pattern_rates,500,500,Share of positions in the last 500 that form mirror ABBA by exact colour,,500
+rate_ABAB_size_w500,pattern_rates,500,500,Share of positions in the last 500 that form ABAB by size,,500
+rate_AABB_size_w500,pattern_rates,500,500,Share of positions in the last 500 that form AABB by size,,500
+rate_ABB_size_w500,pattern_rates,500,500,Share of positions in the last 500 that form ABB by size,,500
+rate_ABBB_size_w500,pattern_rates,500,500,Share of positions in the last 500 that form ABBB by size,,500
+rate_mirror_ABA_size_w500,pattern_rates,500,500,Share of positions in the last 500 that form mirror ABA by size,,500
+rate_mirror_ABBA_size_w500,pattern_rates,500,500,Share of positions in the last 500 that form mirror ABBA by size,,500
+entropy_number_w500,distribution,500,500,"Entropy of number in the last 500, in bits",,500
+entropy_exact_colour_w500,distribution,500,500,"Entropy of exact colour in the last 500, in bits",,500
+entropy_size_w500,distribution,500,500,"Entropy of size in the last 500, in bits",,500
+number_mean_w500,distribution,500,500,Average number in the last 500,,500
+number_std_w500,distribution,500,500,Standard deviation of the numbers in the last 500,,500
+distinct_numbers_w500,distribution,500,500,How many different numbers appeared in the last 500,,500
+hot_count_w500,hot_cold,500,500,Count of the hottest number in the last 500,,500
+cold_count_w500,hot_cold,500,500,Count of the coldest number in the last 500,,500
+hot_ties_w500,hot_cold,500,500,Numbers tied as hottest in the last 500,,500
+cold_ties_w500,hot_cold,500,500,Numbers tied as coldest in the last 500,,500
+last_number_is_hot_w500,hot_cold,500,500,1 if the latest number is a hottest one in the last 500,,500
+last_number_is_cold_w500,hot_cold,500,500,1 if the latest number is a coldest one in the last 500,,500
+streak_number_w500,streaks,500,500,"Current streak of the same number, up to 500",,500
+longest_streak_number_w500,streaks,500,500,Longest streak of the same number in the last 500,,500
+streak_exact_colour_w500,streaks,500,500,"Current streak of the same exact colour, up to 500",,500
+longest_streak_exact_colour_w500,streaks,500,500,Longest streak of the same exact colour in the last 500,,500
+streak_size_w500,streaks,500,500,"Current streak of the same size, up to 500",,500
+longest_streak_size_w500,streaks,500,500,Longest streak of the same size in the last 500,,500
+streak_member_red_w500,streaks,500,500,"Current streak of results including red, up to 500",,500
+longest_streak_member_red_w500,streaks,500,500,Longest streak of results including red in the last 500,,500
+streak_member_green_w500,streaks,500,500,"Current streak of results including green, up to 500",,500
+longest_streak_member_green_w500,streaks,500,500,Longest streak of results including green in the last 500,,500
+streak_member_violet_w500,streaks,500,500,"Current streak of results including violet, up to 500",,500
+longest_streak_member_violet_w500,streaks,500,500,Longest streak of results including violet in the last 500,,500

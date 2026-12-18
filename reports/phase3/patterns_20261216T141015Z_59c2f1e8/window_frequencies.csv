@@ -1,0 +1,113 @@
+window,window_label,complete,spans_missing_periods,start_period,end_period,field,label,count,share
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,number,0,2,0.4
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,number,1,0,0.0
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,number,2,1,0.2
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,number,3,0,0.0
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,number,4,0,0.0
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,number,5,1,0.2
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,number,6,0,0.0
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,number,7,1,0.2
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,number,8,0,0.0
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,number,9,0,0.0
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,colour,red,1,0.2
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,colour,green,1,0.2
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,colour,red+violet,2,0.4
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,colour,green+violet,1,0.2
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,size,small,3,0.6
+5,Complete · 5 of 5 records · no missing periods,True,False,20261216100051069,20261216100051073,size,big,2,0.4
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,number,0,2,0.2
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,number,1,1,0.1
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,number,2,1,0.1
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,number,3,0,0.0
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,number,4,1,0.1
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,number,5,2,0.2
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,number,6,2,0.2
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,number,7,1,0.1
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,number,8,0,0.0
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,number,9,0,0.0
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,colour,red,4,0.4
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,colour,green,2,0.2
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,colour,red+violet,2,0.2
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,colour,green+violet,2,0.2
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,size,small,5,0.5
+10,Complete · 10 of 10 records · no missing periods,True,False,20261216100051064,20261216100051073,size,big,5,0.5
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,number,0,4,0.2
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,number,1,2,0.1
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,number,2,2,0.1
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,number,3,2,0.1
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,number,4,1,0.05
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,number,5,2,0.1
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,number,6,3,0.15
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,number,7,2,0.1
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,number,8,1,0.05
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,number,9,1,0.05
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,colour,red,7,0.35
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,colour,green,7,0.35
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,colour,red+violet,4,0.2
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,colour,green+violet,2,0.1
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,size,small,11,0.55
+20,Complete · 20 of 20 records · no missing periods,True,False,20261216100051054,20261216100051073,size,big,9,0.45
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,number,0,8,0.16
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,number,1,5,0.1
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,number,2,6,0.12
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,number,3,5,0.1
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,number,4,3,0.06
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,number,5,3,0.06
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,number,6,8,0.16
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,number,7,2,0.04
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,number,8,6,0.12
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,number,9,4,0.08
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,colour,red,23,0.46
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,colour,green,16,0.32
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,colour,red+violet,8,0.16
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,colour,green+violet,3,0.06
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,size,small,27,0.54
+50,Complete · 50 of 50 records · SPANS 4 MISSING PERIODS in 1 break,True,True,20261216100051020,20261216100051073,size,big,23,0.46
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,number,0,11,0.11
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,number,1,10,0.1
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,number,2,10,0.1
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,number,3,9,0.09
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,number,4,7,0.07
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,number,5,10,0.1
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,number,6,18,0.18
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,number,7,4,0.04
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,number,8,12,0.12
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,number,9,9,0.09
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,colour,red,47,0.47
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,colour,green,32,0.32
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,colour,red+violet,11,0.11
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,colour,green+violet,10,0.1
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,size,small,47,0.47
+100,Complete · 100 of 100 records · SPANS 16 MISSING PERIODS in 3 breaks,True,True,20261216100050958,20261216100051073,size,big,53,0.53
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,number,0,12,0.0975609756097561
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,number,1,11,0.08943089430894309
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,number,2,11,0.08943089430894309
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,number,3,13,0.10569105691056911
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,number,4,11,0.08943089430894309
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,number,5,13,0.10569105691056911
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,number,6,19,0.15447154471544716
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,number,7,6,0.04878048780487805
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,number,8,18,0.14634146341463414
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,number,9,9,0.07317073170731707
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,colour,red,59,0.4796747967479675
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,colour,green,39,0.3170731707317073
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,colour,red+violet,12,0.0975609756097561
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,colour,green+violet,13,0.10569105691056911
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,size,small,58,0.4715447154471545
+500,INCOMPLETE · 123 of 500 records · SPANS 35 MISSING PERIODS in 4 breaks,False,True,20261216100050916,20261216100051073,size,big,65,0.5284552845528455
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,number,0,12,0.0975609756097561
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,number,1,11,0.08943089430894309
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,number,2,11,0.08943089430894309
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,number,3,13,0.10569105691056911
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,number,4,11,0.08943089430894309
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,number,5,13,0.10569105691056911
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,number,6,19,0.15447154471544716
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,number,7,6,0.04878048780487805
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,number,8,18,0.14634146341463414
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,number,9,9,0.07317073170731707
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,colour,red,59,0.4796747967479675
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,colour,green,39,0.3170731707317073
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,colour,red+violet,12,0.0975609756097561
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,colour,green+violet,13,0.10569105691056911
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,size,small,58,0.4715447154471545
+all,All history · 123 records · SPANS 35 MISSING PERIODS in 4 breaks,True,True,20261216100050916,20261216100051073,size,big,65,0.5284552845528455

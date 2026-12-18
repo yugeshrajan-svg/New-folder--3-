@@ -12,3 +12,11 @@ dist/
 *.db
 *.log
 
+
+*.pairing
+*.sqlite3.lock
+*.receiver-active
+
+# Machine-local simulator setup (launchd plist, pairing host, databases)
+local-simulation/
+.DS_Store

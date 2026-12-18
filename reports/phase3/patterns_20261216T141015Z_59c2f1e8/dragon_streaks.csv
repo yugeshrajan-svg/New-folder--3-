@@ -1,0 +1,6 @@
+field,value,length,start_period,end_period,cut_off_by_gap_or_end,may_have_started_earlier
+colour,red,5,20261216100050924,20261216100050928,False,False
+size,big,7,20261216100050969,20261216100050975,False,False
+size,small,5,20261216100050979,20261216100050983,False,False
+size,big,6,20261216100051007,20261216100051012,False,False
+size,small,5,20261216100051054,20261216100051058,False,False
