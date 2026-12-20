@@ -8,12 +8,16 @@ const DEFAULT_INTERVAL = 10;
 const SIMULATOR_HOST = "local.wingo_ai_research.simulator";
 const SIMULATOR_KEY = "wingoPairedSimulator";
 const SIMULATOR_ALARM = "wingoSimulatorReconnect";
+const COLLECTION_ALARM = "wingoCollectionResume";
 const SIMULATOR_PORTS = [8765, 8766, 8767, 8768];
 const SIMULATOR_SELECTOR = "table.history, .history-rows";
 const OUTBOX_LIMIT = 8 * 1024 * 1024;
 const REJECTED_LIMIT = 1024 * 1024;
 const ROWS_PER_BATCH = 500;
 const RECENT_LIMIT = 10000;
+// Imports also refresh existing research/feature state. Stay below Chrome's
+// 30-second fetch-response limit without abandoning a durably saved batch at 5s.
+const REQUEST_TIMEOUT = 25000;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const COLOURS = new Set(["red", "green", "violet", "red+violet", "green+violet"]);
 const EMPTY_SCAN = {pending: 0, invalid: 0, repeats: 0, gaps: "0", tableFound: false};
@@ -28,6 +32,8 @@ const LAYOUT_PROBLEMS = {
   not_table: "The history container is not an HTML table. Choose Automatic or Repeated rows",
   header: "History rows are visible, but no Period, Number, Colour and Big/Small header. Set the column order",
   rows: "No repeated history rows are visible in the container",
+  rows_hidden: "History row candidates are outside the visible area. Bring completed Game History rows into view",
+  rows_unmatched: "No visible rows match the configured Period column. Show completed history rows or check the row selector and column order",
 };
 let operations = Promise.resolve();
 let privateOutbox;
@@ -36,6 +42,7 @@ let delivery;
 let deliveryRequested;
 let reconnecting;
 let lastPopupReconnect = 0;
+let panelRefresh;
 
 function exclusive(task) {
   const next = operations.then(task);
@@ -108,6 +115,7 @@ async function stopSession(reason, {id, error = "", forgetSimulator = false} = {
     }
     const current = await getSession();
     if (!current || (id && current.id !== id)) return;
+    await chrome.alarms?.clear(COLLECTION_ALARM);
     if (requestInFlight?.id === current.id) requestInFlight.controller.abort();
     await saveSession({...current, running: false, connection: "Stopped", status: reason,
       token: "", error});
@@ -145,6 +153,7 @@ function permanent(error) {
 }
 async function request(session, path, payload) {
   const controller = new AbortController();
+  const deadline = AbortSignal.timeout(REQUEST_TIMEOUT);
   requestInFlight = {controller, id: session.id};
   try {
     let response;
@@ -153,9 +162,12 @@ async function request(session, path, payload) {
         method: "POST", credentials: "omit", cache: "no-store", redirect: "error",
         headers: {"Content-Type": "application/json", Authorization: "Bearer " + session.token},
         body: JSON.stringify(payload),
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]),
+        signal: AbortSignal.any([controller.signal, deadline]),
       });
     } catch {
+      if (deadline.aborted) throw new ReceiverError(path === "/collect"
+        ? "The receiver did not acknowledge within 25 seconds. The batch is kept locally for a safe retry."
+        : "The receiver health response timed out after 25 seconds. Check whether the desktop is busy.");
       throw new ReceiverError(responseError(0));
     }
     if (!response.ok) throw new ReceiverError(responseError(response.status), response.status);
@@ -171,6 +183,124 @@ async function request(session, path, payload) {
 
 function nonnegative(value) {
   return Number.isSafeInteger(value) && value >= 0 ? value : null;
+}
+
+function previewProjection(raw, period) {
+  const targets = ["colour", "size", "number"];
+  const probability = value => typeof value === "number" && Number.isFinite(value) &&
+    value >= 0 && value <= 1 ? value : null;
+  const validLabels = row => row && Number.isInteger(row.number) && row.number >= 0 &&
+    row.number <= 9 && COLOURS.has(row.colour) && ["small", "big"].includes(row.size);
+  const scores = values => Object.fromEntries(targets.map(key => [key, probability(values?.[key])]));
+  const cleanRow = row => {
+    if (!validLabels(row) || typeof row.period_id !== "string" || !/^\d{1,64}$/.test(row.period_id)) return null;
+    const actual = {};
+    for (const target of targets) {
+      const value = row.actual?.[target];
+      actual[target] = target === "number" ? (Number.isInteger(value) && value >= 0 && value <= 9 ? value : null)
+        : target === "colour" ? (COLOURS.has(value) ? value : null)
+        : ["small", "big"].includes(value) ? value : null;
+    }
+    return {period_id: row.period_id, number: row.number, colour: row.colour, size: row.size,
+      probability_text: Object.fromEntries(targets.map(key => [key,
+        typeof row.probability_text?.[key] === "string" && /^\d{1,3}\.\d{2}%$/.test(row.probability_text[key])
+          ? row.probability_text[key] : null])),
+      probabilities: scores(row.probabilities), actual,
+      status: Object.fromEntries(targets.map(key => [key, actual[key] !== null
+        ? (actual[key] === row[key] ? "Correct" : "Wrong")
+        : Date.parse(row.expires_at) <= Date.now() ? "Expired" : "Pending"]))};
+  };
+  const metrics = {};
+  for (const target of targets) {
+    const row = raw.wrong_streaks?.[target] || {};
+    metrics[target] = Object.fromEntries(["minimum", "maximum", "average", "current", "evaluated", "completed_runs"]
+      .map(key => [key, typeof row[key] === "number" && Number.isFinite(row[key]) && row[key] >= 0
+        ? row[key] : null]));
+  }
+  const projection = {mode: "research_preview", validation: "unvalidated_research",
+    model_name: "Selected Features", model_version: 4,
+    notice: "Research Preview · Unvalidated model estimates", period_id: period,
+    after_period: period ? (BigInt(period) - 1n).toString().padStart(period.length, "0") : null,
+    number: null, colour: null, size: null, probabilities: {}, state: "waiting", expires_at: null,
+    reason: typeof raw.reason === "string" ? raw.reason.slice(0, 240) : "Waiting for a fresh original result.",
+    results: (Array.isArray(raw.results) ? raw.results : []).slice(0, 10).map(cleanRow).filter(Boolean),
+    last_result: cleanRow(raw.last_result), wrong_streaks: metrics,
+    snapshot_id: nonnegative(raw.snapshot_id)};
+  const chances = scores(raw.probabilities);
+  if (period && raw.period_id !== period && raw.state === "expired") {
+    projection.reason = "The stored preview target is stale; waiting for a fresh research estimate.";
+  }
+  if (period && raw.period_id === period && validLabels(raw) && ["ready", "expired"].includes(raw.state) &&
+      typeof raw.expires_at === "string" && Number.isFinite(Date.parse(raw.expires_at)) &&
+      targets.every(key => chances[key] !== null)) {
+    Object.assign(projection, {number: raw.number, colour: raw.colour, size: raw.size,
+      probability_text: Object.fromEntries(targets.map(key => [key,
+        typeof raw.probability_text?.[key] === "string" && /^\d{1,3}\.\d{2}%$/.test(raw.probability_text[key])
+          ? raw.probability_text[key] : (chances[key] * 100).toFixed(2) + "%"])),
+      tied: Object.fromEntries(targets.map(key => [key, raw.tied?.[key] === true])),
+      probabilities: chances, expires_at: raw.expires_at,
+      state: raw.state === "expired" || Date.parse(raw.expires_at) <= Date.now() ? "expired" : "ready"});
+  }
+  return projection;
+}
+
+function panelPrediction(raw, latest) {
+  let period = null;
+  if (typeof latest === "string" && /^\d{1,64}$/.test(latest)) {
+    const next = (BigInt(latest) + 1n).toString().padStart(latest.length, "0");
+    if (next.length <= 64) period = next;
+  }
+  if (raw?.mode === "research_preview" && raw.model_name === "Selected Features" &&
+      raw.model_version === 4 && raw.validation === "unvalidated_research") {
+    return previewProjection(raw, period);
+  }
+  const waiting = {period_id: period, number: null, colour: null, size: null,
+    expires_at: null, state: "waiting", reason: raw?.state === "waiting" &&
+      typeof raw.reason === "string" ? raw.reason.slice(0, 180)
+      : "Waiting for a fresh, qualified model estimate."};
+  if (!period || !raw || raw.state !== "ready" || raw.period_id !== period ||
+      !Number.isInteger(raw.number) || raw.number < 0 || raw.number > 9 ||
+      typeof raw.expires_at !== "string" || !Number.isFinite(Date.parse(raw.expires_at)) ||
+      Date.parse(raw.expires_at) <= Date.now()) return waiting;
+  const colour = raw.number === 0 ? "red+violet" : raw.number === 5 ? "green+violet"
+    : raw.number % 2 ? "green" : "red";
+  const size = raw.number < 5 ? "small" : "big";
+  if (raw.colour !== colour || raw.size !== size) return waiting;
+  return {...waiting, number: raw.number, colour, size, expires_at: raw.expires_at,
+    state: "ready", reason: "Waiting for the matching result."};
+}
+
+function panelState(session) {
+  const history = session?.panelHistory || [];
+  let latest = session?.database?.latest;
+  const visible = history[0]?.period_id;
+  const preview = session?.prediction?.mode === "research_preview";
+  if (!preview && typeof visible === "string" && /^\d{1,64}$/.test(visible) &&
+      (!latest || BigInt(visible) > BigInt(latest))) latest = visible;
+  return {running: session?.running === true, connection: session?.connection || "Stopped",
+    collection: collectionStatus(session),
+    prediction: panelPrediction(preview || (session?.running && session.connection === "Connected")
+      ? session.prediction : null, latest),
+    lastSync: session?.database?.lastSync || session?.lastSync || null,
+    history};
+}
+
+function collectionStatus(session) {
+  if (!session?.running) return "Stopped";
+  const limit = Math.max(90000, (session.intervalSeconds || DEFAULT_INTERVAL) * 2000);
+  if (Date.now() - (session.lastContentContactAt || session.lastScanAt || session.startedAt || session.checkedAt) > limit) {
+    return "Collector stale — reopen the authorized tab or start collection again";
+  }
+  if (session.captureError) return session.captureError;
+  if (session.pageVisibility === "hidden") return "Collection paused — authorized tab is hidden";
+  if (!session.lastScanAt) return "Receiver reachable — waiting for the first visible scan";
+  if (LAYOUT_PROBLEMS[session.scan?.layout?.problem]) return LAYOUT_PROBLEMS[session.scan.layout.problem];
+  if (session.scan?.invalid && session.scan.invalid >= (session.scan.layout?.rows || session.scan.invalid)) {
+    return "Visible history rows failed validation — check layout diagnostics";
+  }
+  if (!session.lastSync) return "Scanning — no batch acknowledged in this session";
+  if (Date.now() - Date.parse(session.lastSync) > limit) return "Scanning — no recent batch acknowledged";
+  return "Collection verified — batch acknowledged";
 }
 
 // Layout settings come from the popup; only known keys and plain values reach the page.
@@ -198,10 +328,12 @@ function layoutSettings(raw) {
     const used = new Set();
     columns = {};
     for (const [field, index] of Object.entries(raw.columns)) {
-      if (!LAYOUT_FIELDS.has(field) || !Number.isInteger(index) || index < 0 || index > 49 || used.has(index)) {
+      const derivedColour = field === "colour" && index === -1;
+      if (!LAYOUT_FIELDS.has(field) || !Number.isInteger(index) ||
+          (!derivedColour && (index < 0 || index > 49)) || used.has(index)) {
         throw new Error("The column order is not valid.");
       }
-      used.add(index);
+      if (!derivedColour) used.add(index);
       columns[field] = index;
     }
     if (!["period_id", "number", "colour", "size"].every(field => Object.hasOwn(columns, field))) {
@@ -220,7 +352,7 @@ function layoutDiagnostics(raw) {
     const count = nonnegative(raw.reasons?.[reason]);
     if (count) reasons[reason] = count;
   }
-  return {
+  const diagnostics = {
     kind: LAYOUT_KINDS.has(raw.kind) ? raw.kind : "none",
     problem: Object.hasOwn(LAYOUT_PROBLEMS, raw.problem) ? raw.problem : "",
     fields: Array.isArray(raw.fields) ? [...new Set(raw.fields.filter(field => LAYOUT_FIELDS.has(field)))] : [],
@@ -230,6 +362,11 @@ function layoutDiagnostics(raw) {
     colourFromIndicators: nonnegative(raw.colourFromIndicators) ?? 0,
     reasons,
   };
+  for (const key of ["candidates", "visibleCandidates", "groups", "selectedRows"]) {
+    const count = nonnegative(raw[key]);
+    if (count !== null) diagnostics[key] = count;
+  }
+  return diagnostics;
 }
 async function health(session) {
   const data = await request(session, "/health", {version: 1});
@@ -250,6 +387,7 @@ async function health(session) {
   const syncError = data.last_error || data.sync_error?.message || data.sync_error;
   return {
     version, demo, game: version ? data.game_id : null, source: version ? data.source_id : null,
+    prediction: panelPrediction(data.prediction, data.latest_completed_period),
     database: {
       count: nonnegative(data.database_count),
       latest: typeof data.latest_completed_period === "string" && /^\d{1,64}$/.test(data.latest_completed_period)
@@ -268,8 +406,26 @@ async function checkPairing(session) {
       pairing.version !== session.version) {
     throw new ReceiverError("The receiver's game or source changed. Authorize the pairing again.", 403);
   }
-  return updateSession(session.id, {database: pairing.database, checkedAt: Date.now(),
+  return updateSession(session.id, {database: pairing.database, prediction: pairing.prediction,
+    checkedAt: Date.now(),
     connection: "Connected", error: "", retryAfter: 0});
+}
+
+async function freshPanelSession(session) {
+  if (!session?.running || !session.scope || delivery || requestInFlight ||
+      Date.now() - session.checkedAt < 2000) return session;
+  panelRefresh ??= checkPairing(session).catch(async error => {
+    if (permanent(error)) await stopSession("Collection stopped", {id: session.id, error: error.message});
+    else await updateSession(session.id, {connection: "Retrying", prediction: null,
+      error: error.message, checkedAt: Date.now()});
+  }).finally(() => {
+    panelRefresh = null;
+    const next = deliveryRequested;
+    deliveryRequested = null;
+    if (next) kickDelivery(next);
+  });
+  await panelRefresh;
+  return getSession();
 }
 
 async function simulatorProof(endpoint, pairingKey) {
@@ -303,7 +459,8 @@ async function simulatorProof(endpoint, pairingKey) {
 }
 
 async function attach(session) {
-  await chrome.scripting.executeScript({target: {tabId: session.tabId}, files: ["extraction.js", "content.js"]});
+  await chrome.scripting.executeScript({target: {tabId: session.tabId},
+    files: ["extraction.js", "panel-ui.js", "content.js"]});
   const latest = await getSession();
   if (!latest?.running || latest.id !== session.id) return false;
   const {id, url, selector, layout, game, demo, intervalSeconds} = session;
@@ -412,7 +569,7 @@ async function startSession(message, setupTab = false) {
   const session = {
     id: crypto.randomUUID(), tabId: tab.id, url, endpoint, token,
     selector: localSimulator ? SIMULATOR_SELECTOR : (message.selector.trim() || "table"), layout, running: true, connection: "Pairing",
-    status: "Checking the desktop receiver…", scan: EMPTY_SCAN, intervalSeconds,
+    status: "Checking the desktop receiver…", scan: EMPTY_SCAN, intervalSeconds, startedAt: Date.now(),
   };
   await exclusive(() => saveSession(session));
   try {
@@ -427,6 +584,7 @@ async function startSession(message, setupTab = false) {
     const legacyScope = localSimulator
       ? await digest(JSON.stringify([endpoint, url, pairing.game, pairing.source])) : null;
     if (!await attach({...session, ...pairing})) return {ok: false};
+    await chrome.alarms?.create(COLLECTION_ALARM, {periodInMinutes: 0.5});
     await exclusive(async () => {
       const latest = await getSession();
       if (!latest?.running || latest.id !== session.id) return;
@@ -529,15 +687,33 @@ async function stage(session, message) {
     if (accepted) await savePending(batches);
     const captureError = accepted < fresh.length
       ? "The local queue is full. Some new visible rows are waiting for queue space."
-      : accepted ? "" : current.captureError;
+      : "";
     let status = current.status;
     if (accepted && current.connection === "Connected") status = "New results queued";
     else if (!rows.length && !batches.some(batch => batch.scope === current.scope && !batch.rejected) &&
         current.connection === "Connected") {
-      status = scan.tableFound ? "No completed visible rows"
-        : LAYOUT_PROBLEMS[scan.layout?.problem] || "Waiting for a supported visible table";
+      status = LAYOUT_PROBLEMS[scan.layout?.problem] || (scan.invalid
+        ? "Visible history rows failed validation. Check the column order and colour diagnostics."
+        : scan.pending ? "Only pending history rows are visible"
+        : scan.tableFound ? "No completed visible rows" : "Waiting for a supported visible table");
     }
-    await saveSession({...current, scan, status, captureError});
+    if (scan.layout?.problem && scan.layout.problem !== current.scan?.layout?.problem) {
+      console.warn("WinGo collector: " + (LAYOUT_PROBLEMS[scan.layout.problem] || "Check history layout diagnostics."));
+    }
+    const history = new Map();
+    const conflicts = new Set();
+    for (const row of rows) {
+      const previous = history.get(row.period_id);
+      if (previous && (previous.number !== row.number || previous.colour !== row.colour ||
+          previous.size !== row.size)) conflicts.add(row.period_id);
+      history.set(row.period_id, {period_id: row.period_id, number: row.number,
+        colour: row.colour, size: row.size});
+    }
+    const panelHistory = [...history.values()].filter(row => !conflicts.has(row.period_id))
+      .sort((a, b) => BigInt(a.period_id) > BigInt(b.period_id) ? -1 : 1).slice(0, 10);
+    await saveSession({...current, scan, status, captureError, lastScanAt: Date.now(),
+      lastContentContactAt: Date.now(), pageVisibility: "visible",
+      panelHistory: rows.length ? panelHistory : current.panelHistory || []});
     return true;
   });
 }
@@ -589,6 +765,25 @@ async function upload(session, batch) {
   return false;
 }
 
+function nextPendingBatch(batches, scope) {
+  let selected;
+  let newest = -1n;
+  const earlier = new Set();
+  for (const batch of batches) {
+    if (batch.scope !== scope || batch.rejected) continue;
+    const periods = batch.rows.map(row => row.period_id);
+    // Preserve first-observed order when two batches disagree about a period.
+    const blocked = periods.some(period => earlier.has(period));
+    const latest = periods.reduce((high, period) => {
+      const value = BigInt(period);
+      return value > high ? value : high;
+    }, -1n);
+    if (!blocked && latest > newest) { selected = batch; newest = latest; }
+    for (const period of periods) earlier.add(period);
+  }
+  return selected;
+}
+
 async function drain(id) {
   let session = await getSession();
   if (!session?.running || session.id !== id || !session.scope || session.retryAfter > Date.now()) return;
@@ -598,7 +793,17 @@ async function drain(id) {
     }
     let delivered = false;
     while (session?.running && session.id === id) {
-      const next = (await pendingBatches()).find(batch => batch.scope === session.scope && !batch.rejected);
+      // A backlog may take minutes to drain. Refresh the public database and
+      // preview snapshot during delivery, rather than showing the first period
+      // until every older batch has finished.
+      if (Date.now() - session.checkedAt >= 30000) {
+        if (!await checkPairing(session)) return;
+        session = await getSession();
+        if (!session?.running || session.id !== id) return;
+      }
+      // Keep every captured batch, but let newly visible history catch up first.
+      // Receiver idempotency is per batch ID and does not require FIFO delivery.
+      const next = nextPendingBatch(await pendingBatches(), session.scope);
       if (!next) break;
       if (!await upload(session, next)) return;
       delivered = true;
@@ -620,7 +825,7 @@ async function drain(id) {
   }
 }
 function kickDelivery(id) {
-  if (delivery) {
+  if (delivery || panelRefresh) {
     deliveryRequested = id;
     return;
   }
@@ -635,7 +840,9 @@ function kickDelivery(id) {
 async function handleMessage(message, sender) {
   const fromPopup = sender.url === chrome.runtime.getURL("popup.html");
   if (fromPopup && message.type === "wingo:status") {
-    const current = await getSession();
+    let current = await getSession();
+    current = await freshPanelSession(current);
+    if (current?.running && current.scope) kickDelivery(current.id);
     const batches = await pendingBatches();
     let pending = 0;
     let rejected = 0;
@@ -662,7 +869,8 @@ async function handleMessage(message, sender) {
     return {running, status, connection, scan, stats, lastSync: database?.lastSync || lastSync,
       game, source, demo, error: error || captureError || database?.error, replayed, pending, rejected,
       database, endpoint: demo ? current.endpoint : undefined,
-      selector: demo ? current.selector : undefined, intervalSeconds: intervalSeconds ?? DEFAULT_INTERVAL};
+      selector: demo ? current.selector : undefined, intervalSeconds: intervalSeconds ?? DEFAULT_INTERVAL,
+      ...panelState(current)};
   }
   if (fromPopup && message.type === "wingo:stop-request") {
     await stopSession("Stopped by user", {forgetSimulator: true});
@@ -682,8 +890,21 @@ async function handleMessage(message, sender) {
       error: "Check the history layout selectors and make sure the history headers are unambiguous."});
     return {continue: false};
   }
+  if (message.type === "wingo:scan-error" || message.type === "wingo:panel-error") {
+    await updateSession(session.id, {captureError: message.type === "wingo:scan-error"
+      ? "The visible history scan failed. Check the layout and extension errors."
+      : "The floating panel failed. History collection continues."});
+    return {continue: true};
+  }
   if (!session.scope) return {continue: false};
+  if (message.type === "wingo:panel") {
+    const current = await freshPanelSession(session);
+    if (!current?.running || current.id !== session.id) return {continue: false};
+    return {continue: true, ...panelState(current)};
+  }
   if (message.type === "wingo:sync") {
+    if (message.visibility === "hidden") await updateSession(session.id,
+      {pageVisibility: "hidden", lastContentContactAt: Date.now()});
     kickDelivery(session.id);
     return {continue: true};
   }
@@ -701,6 +922,10 @@ async function handleMessage(message, sender) {
 }
 
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
+  // Do not claim unrelated internal messages or leave their response ports open.
+  if (!message || !["wingo:status", "wingo:start", "wingo:stop-request", "wingo:scope-changed",
+    "wingo:read-error", "wingo:scan-error", "wingo:panel-error", "wingo:panel", "wingo:sync",
+    "wingo:batch"].includes(message.type)) return false;
   handleMessage(message, sender).then(respond).catch(error => respond({error: error.message}));
   return true;
 });
@@ -728,7 +953,21 @@ chrome.tabs.onUpdated.addListener((tabId, changes, tab) => {
 
 chrome.alarms?.onAlarm.addListener(alarm => {
   if (alarm.name === SIMULATOR_ALARM) void recoverSimulator();
+  if (alarm.name === COLLECTION_ALARM) void resumeCollection().catch(() => {});
 });
+async function resumeCollection() {
+  const session = await getSession();
+  if (!session?.running || !session.scope) return;
+  // Worker globals vanish on suspension; the durable outbox and session survive.
+  kickDelivery(session.id);
+  const reply = await chrome.tabs.sendMessage(session.tabId, {
+    type: "wingo:ping", sessionId: session.id,
+  }).catch(() => null);
+  if (!reply?.ok || reply.sessionId !== session.id) {
+    await updateSession(session.id, {captureError:
+      "Receiver reachable, collector inactive. Reopen the authorized tab and start collection again."});
+  }
+}
 async function restoreSimulator() {
   if (!(await (await outbox()).get(SIMULATOR_KEY))[SIMULATOR_KEY]) return;
   await chrome.alarms.create(SIMULATOR_ALARM, {periodInMinutes: 0.5});

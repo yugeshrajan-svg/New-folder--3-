@@ -55,6 +55,10 @@ function describeLayout(layout) {
   const parts = [layout.kind === "table" ? "HTML table" : "Repeated rows",
     layout.fields.map(name => FIELD_NAMES[name] || name).join(", "),
     layout.rows.toLocaleString() + " visible rows read"];
+  if (Number.isSafeInteger(layout.candidates)) {
+    parts.push((layout.visibleCandidates ?? "?") + " / " + layout.candidates + " visible candidates; " +
+      (layout.selectedRows ?? "?") + " selected rows");
+  }
   if (layout.colourFromIndicators) {
     parts.push(layout.colourFromIndicators.toLocaleString() + " colours from indicators");
   }
@@ -70,10 +74,26 @@ const stop = field("stop");
 let busy = false;
 let actionError = "";
 let intervalEdited = false;
+let livePanel = null;
+const liveContainer = optional("live-panel");
+if (liveContainer && globalThis.WinGoPanelUI) {
+  const style = document.createElement("style");
+  style.textContent = globalThis.WinGoPanelUI.style;
+  document.head.append(style);
+  livePanel = globalThis.WinGoPanelUI.create(document);
+  liveContainer.append(livePanel);
+}
 field("interval").addEventListener("input", () => { intervalEdited = true; });
 
 function render(current) {
+  globalThis.WinGoPanelUI?.render(livePanel, current);
+  const settings = optional("collection-settings");
+  if (settings && !current.running && !settings.dataset.initialized) {
+    settings.open = true;
+    settings.dataset.initialized = "true";
+  }
   field("connection").textContent = current.connection || "Stopped";
+  if (optional("collection")) optional("collection").textContent = current.collection || "No batch acknowledged";
   field("pairing").textContent = current.game
     ? current.game + " · " + current.source + (current.demo ? " · Simulation" : "")
     : current.running ? "Game ID unset" : "—";

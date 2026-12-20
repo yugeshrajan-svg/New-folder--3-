@@ -1,0 +1,339 @@
+{
+  "snapshot_utc": "2026-12-20T08:59:52Z",
+  "backup": "C:\\Users\\yuges\\WinGo-audit-backups\\20261220T085952Z",
+  "export": "C:\\Users\\yuges\\OneDrive\\Documents\\GitHub\\New-folder--3-\\local-simulation\\model-audit-20261220\\final-export\\learning_20261220T091437Z_fc1a42d7",
+  "feature_store_current": true,
+  "training": {
+    "status": "waiting",
+    "message": "175 more evaluable rounds are needed before the next training.",
+    "rounds_needed": 175,
+    "automatic": true,
+    "job": {
+      "id": 8,
+      "created_at": "2026-12-20T05:09:34.958674+00:00",
+      "updated_at": "2026-12-20T05:10:02.865398+00:00",
+      "state": "finished",
+      "manual": true,
+      "pid": 17416,
+      "stage": "Predicting rounds no model has seen",
+      "done": 157,
+      "total": 157,
+      "stop_requested": false,
+      "resources": {
+        "profile": "balanced",
+        "gpu": false,
+        "cpu_threads": 2,
+        "trial_limit": 20,
+        "time_limit": 90,
+        "ram_mib": 1536,
+        "threads": 4,
+        "memory_mib": 2048,
+        "trials": 15,
+        "seconds": 60
+      },
+      "result": {
+        "status": "retained",
+        "message": "Champion kept. On 157 rounds neither model had seen, the challenger fitted the results 1.3 times as well as the champion; 1,440 times is required.",
+        "causes": [
+          "requested"
+        ],
+        "scored_predictions": 1413,
+        "rounds_needed": 0,
+        "run_id": "d923c3e6-ba01-4106-a61a-64b6f50a3e7f",
+        "decision": {
+          "rounds": 157,
+          "champion_log_loss": 2.3025850929940455,
+          "challenger_log_loss": 2.301028087107296,
+          "average_gain": 0.0015570058867492304,
+          "lower_bound": -0.010088891505704408,
+          "times_better": 1.2769187179220474,
+          "required_times_better": 1440.0,
+          "required_gain": 0.01,
+          "error_allowance": 0.0006944444444444445,
+          "improved": false,
+          "beats_champion": false,
+          "beats_equal_chances": false,
+          "eligible_for_promotion": true,
+          "champion_id": "equal_chances-v1",
+          "challenger_id": "frequency-v8",
+          "equal_chances_id": "equal_chances-v1",
+          "against_equal_chances": {
+            "rounds": 157,
+            "champion_log_loss": 2.3025850929940463,
+            "challenger_log_loss": 2.301028087107296,
+            "average_gain": 0.0015570058867496745,
+            "lower_bound": -0.010088891505703964,
+            "times_better": 1.2769187179221364,
+            "required_times_better": 1440.0,
+            "required_gain": 0.01,
+            "error_allowance": 0.0006944444444444445,
+            "improved": false
+          }
+        },
+        "verification": null
+      },
+      "command": null,
+      "usage": {
+        "ram_mib": 179.38671875,
+        "peak_ram_mib": 192.80078125,
+        "cpu_seconds": 21.77,
+        "cpu_percent": 96.0
+      },
+      "device": "cpu",
+      "device_note": "",
+      "recovery_of": null
+    },
+    "job_state": "finished",
+    "last_trained_at": "2026-12-20T05:10:02.802321+00:00",
+    "total_models": 19,
+    "active_models": 10,
+    "inactive_models": 9,
+    "retrain_every": 0,
+    "finished_cycles": 8
+  },
+  "eligible_training_rounds": 1721,
+  "next_threshold": 188,
+  "new_evaluable": 13,
+  "v4_stored_cycle_report": {
+    "model_version": 4,
+    "training_records": 656,
+    "fitted_rounds": 656,
+    "scores": {
+      "number": {
+        "evaluated": 163,
+        "correct": 18,
+        "incorrect": 145,
+        "accuracy": 0.11042944785276074,
+        "interval_95": [
+          0.07100212258869046,
+          0.16779618990695888
+        ],
+        "chance_rate": 0.09999999999999998,
+        "chance_hits_95": [
+          9,
+          24
+        ],
+        "p_value": 0.7304494662505717,
+        "log_loss": 2.299816464615955,
+        "chance_log_loss": 2.3025850929940455,
+        "brier": 0.8994517410173385,
+        "chance_brier": 0.9000000000000002
+      },
+      "colour": {
+        "evaluated": 163,
+        "correct": 74,
+        "incorrect": 89,
+        "accuracy": 0.4539877300613497,
+        "interval_95": [
+          0.37949234479706717,
+          0.5306019440803718
+        ],
+        "chance_rate": 0.3999999999999999,
+        "chance_hits_95": [
+          53,
+          78
+        ],
+        "p_value": 0.18564079135201478,
+        "log_loss": 1.179155054619611,
+        "chance_log_loss": 1.1799418066883671,
+        "brier": 0.6535873645077231,
+        "chance_brier": 0.6541104294478528
+      },
+      "size": {
+        "evaluated": 163,
+        "correct": 88,
+        "incorrect": 75,
+        "accuracy": 0.5398773006134969,
+        "interval_95": [
+          0.46332594269756666,
+          0.6145923402753197
+        ],
+        "chance_rate": 0.5,
+        "chance_hits_95": [
+          69,
+          94
+        ],
+        "p_value": 0.3472932090967588,
+        "log_loss": 0.6925144042681155,
+        "chance_log_loss": 0.6931471805599454,
+        "brier": 0.49936729595088475,
+        "chance_brier": 0.5
+      }
+    }
+  },
+  "v4_diagnostic_comparison": {
+    "rounds": 163,
+    "champion_log_loss": 2.3025850929940455,
+    "challenger_log_loss": 2.299816464615955,
+    "average_gain": 0.0027686283780909166,
+    "lower_bound": -0.002352448536511253,
+    "times_better": 1.5703310007289948,
+    "required_times_better": 400.0,
+    "required_gain": 0.01,
+    "error_allowance": 0.0025,
+    "improved": false
+  },
+  "official_cycle4_decision": {
+    "rounds": 163,
+    "champion_log_loss": 2.3025850929940455,
+    "challenger_log_loss": 2.2985921399601534,
+    "average_gain": 0.003992953033892153,
+    "lower_bound": -0.006886994596874863,
+    "times_better": 1.9171723085870427,
+    "required_times_better": 400.0,
+    "required_gain": 0.01,
+    "error_allowance": 0.0025,
+    "improved": false,
+    "beats_champion": false,
+    "beats_equal_chances": false,
+    "eligible_for_promotion": true,
+    "champion_id": "equal_chances-v1",
+    "challenger_id": "frequency-v4",
+    "equal_chances_id": "equal_chances-v1",
+    "against_equal_chances": {
+      "rounds": 163,
+      "champion_log_loss": 2.3025850929940463,
+      "challenger_log_loss": 2.2985921399601534,
+      "average_gain": 0.003992953033892597,
+      "lower_bound": -0.006886994596874419,
+      "times_better": 1.9171723085871815,
+      "required_times_better": 400.0,
+      "required_gain": 0.01,
+      "error_allowance": 0.0025,
+      "improved": false
+    }
+  },
+  "quality": {
+    "Historical simulation": {
+      "archived inputs differs": 5121,
+      "historical timing": 4176
+    },
+    "Live preview ledger (unvalidated)": {
+      "issue-time history": 945,
+      "issued before checkpoint creation": 132,
+      "archived inputs differs": 322
+    }
+  },
+  "exclusions": {},
+  "unresolved": [
+    {
+      "period_id": "20261219100052269",
+      "original_present": 1,
+      "forecasts": 7
+    },
+    {
+      "period_id": "20261220100050625",
+      "original_present": 0,
+      "forecasts": 11
+    },
+    {
+      "period_id": "20261220100051045",
+      "original_present": 0,
+      "forecasts": 11
+    }
+  ],
+  "clean_v4": [
+    [
+      "Historical simulation",
+      "number",
+      163,
+      18
+    ],
+    [
+      "Historical simulation",
+      "colour",
+      163,
+      74
+    ],
+    [
+      "Historical simulation",
+      "size",
+      163,
+      88
+    ],
+    [
+      "Live preview ledger (unvalidated)",
+      "number",
+      167,
+      12
+    ],
+    [
+      "Live preview ledger (unvalidated)",
+      "colour",
+      167,
+      57
+    ],
+    [
+      "Live preview ledger (unvalidated)",
+      "size",
+      167,
+      82
+    ]
+  ],
+  "preview": {
+    "state": "expired",
+    "after_period": "20261220100051044",
+    "period_id": "20261220100051045",
+    "snapshot_id": 3087,
+    "model_version": 4,
+    "expires_at": "2026-12-20T08:42:29.207000+00:00",
+    "last_result": {
+      "id": 3076,
+      "period_id": "20261220100051044",
+      "number": 1,
+      "colour": "green",
+      "size": "small",
+      "probabilities": {
+        "number": 0.10663268084386768,
+        "colour": 0.4035818619947325,
+        "size": 0.5083276729517388
+      },
+      "probability_text": {
+        "number": "10.66%",
+        "colour": "40.36%",
+        "size": "50.83%"
+      },
+      "tied": {
+        "number": false,
+        "colour": false,
+        "size": false
+      },
+      "estimated_at": "2026-12-20T08:41:32.495162+00:00",
+      "expires_at": "2026-12-20T08:41:58.615000+00:00",
+      "actual": {
+        "number": 3,
+        "colour": "green",
+        "size": "small"
+      },
+      "status": {
+        "number": "Wrong",
+        "colour": "Correct",
+        "size": "Correct"
+      }
+    }
+  },
+  "verification": {
+    "predictions": 12422,
+    "evaluated": 12422,
+    "waiting": 0,
+    "with_features": 12422,
+    "targets": {
+      "number": {
+        "correct": 1219,
+        "incorrect": 11203
+      },
+      "colour": {
+        "correct": 5085,
+        "incorrect": 7337
+      },
+      "size": {
+        "correct": 6287,
+        "incorrect": 6135
+      }
+    },
+    "problems": {
+      "not_offline": 4176
+    },
+    "verified": false
+  }
+}

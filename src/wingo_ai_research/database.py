@@ -15,6 +15,7 @@ from pathlib import Path
 
 from .backup import BackupManager
 from .domain import HistoricalBatch, ResultRecord
+from .periods import period_distance
 
 SCHEMA_VERSION = 2
 
@@ -57,6 +58,7 @@ class MissingPeriodReport:
     ranges: tuple[MissingPeriodRange, ...]
     total_missing: int
     ambiguous_numeric_ids: tuple[tuple[str, ...], ...] = ()
+    unquantified_boundaries: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -105,14 +107,15 @@ def _missing_report(period_ids: Iterable[str]) -> MissingPeriodReport:
     """Analyze ordered numeric IDs without enumerating absent periods.
 
     Leading-zero aliases retain separate DB identities, but count as one
-    numeric position for gap analysis. Gaps assume a continuous counter;
-    date-prefixed periods with resets need source-specific interpretation.
+    numeric position for gap analysis. Date/series resets are unquantified
+    boundaries, never a numeric interval to backfill.
     """
     ranges: list[MissingPeriodRange] = []
     aliases: list[tuple[str, ...]] = []
     previous: int | None = None
     current_group: list[str] = []
     missing = 0
+    boundaries = 0
     for period_id in period_ids:
         numeric_id = int(period_id)
         if previous is not None and numeric_id == previous:
@@ -120,15 +123,19 @@ def _missing_report(period_ids: Iterable[str]) -> MissingPeriodReport:
             continue
         if len(current_group) > 1:
             aliases.append(tuple(current_group))
-        if previous is not None and numeric_id > previous + 1:
-            gap = MissingPeriodRange(previous + 1, numeric_id - 1)
-            ranges.append(gap)
-            missing += gap.count
+        if previous is not None:
+            distance = period_distance(current_group[0], period_id)
+            if distance is None:
+                boundaries += 1
+            elif distance > 1:
+                gap = MissingPeriodRange(previous + 1, numeric_id - 1)
+                ranges.append(gap)
+                missing += gap.count
         previous = numeric_id
         current_group = [period_id]
     if len(current_group) > 1:
         aliases.append(tuple(current_group))
-    return MissingPeriodReport(tuple(ranges), missing, tuple(aliases))
+    return MissingPeriodReport(tuple(ranges), missing, tuple(aliases), boundaries)
 
 
 class HistoryRepository:
@@ -716,8 +723,10 @@ class HistoryRepository:
         finally:
             connection.close()
 
-    def fetch_records(self, limit: int | None = None) -> list[ResultRecord]:
-        """Return results in numeric period order (oldest IDs first).
+    def fetch_records(
+        self, limit: int | None = None, *, newest_first: bool = False
+    ) -> list[ResultRecord]:
+        """Return results in numeric period order (oldest IDs first by default).
 
         If supplied, limit selects the first N records in that order.
         """
@@ -730,7 +739,14 @@ class HistoryRepository:
                 "SELECT r.*, p.collection_timestamp, p.timestamp_kind FROM results r "
                 "JOIN result_provenance p USING (period_id) "
             )
-            query += f"ORDER BY {_PERIOD_ORDER}"
+            # Use the same digit-string order in both directions, including IDs
+            # longer than a SQLite integer. Apply the limit after ordering.
+            order = (
+                "length(ltrim(period_id, '0')) DESC, ltrim(period_id, '0') DESC, "
+                "length(period_id) DESC, period_id DESC"
+                if newest_first else _PERIOD_ORDER
+            )
+            query += f"ORDER BY {order}"
             rows = (
                 connection.execute(query, ())
                 if limit is None

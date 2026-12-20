@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import logging
 import os
 import re
 import secrets
@@ -20,6 +21,7 @@ from collections.abc import Callable, Mapping
 from contextlib import suppress
 from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from time import monotonic
 from typing import Any
 from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
@@ -32,6 +34,7 @@ _COLLECTION_TIME = re.compile(
     r"(?:\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])\Z"
 )
 _VERSION = 1
+_LOGGER = logging.getLogger(__name__)
 DEMO_PATH = "/phase5a-demo.html"
 _DEMO_SCRIPT = "/phase5a-demo.js"
 _DEMO_HISTORY = "/phase5a-demo-history"
@@ -156,6 +159,7 @@ class _Server(ThreadingHTTPServer):
 
     def __init__(self, *args, **kwargs):
         self._connections = threading.BoundedSemaphore(8)
+        self._last_capacity_warning = float("-inf")
         super().__init__(*args, **kwargs)
 
     def get_request(self):
@@ -165,6 +169,10 @@ class _Server(ThreadingHTTPServer):
 
     def process_request(self, request, client_address):
         if not self._connections.acquire(blocking=False):
+            now = monotonic()
+            if now - self._last_capacity_warning >= 15:
+                _LOGGER.warning("Receiver request capacity reached (8); new connection closed.")
+                self._last_capacity_warning = now
             self.shutdown_request(request)
             return
         try:
@@ -209,6 +217,7 @@ class CollectionBridge:
         demo_script: bytes | None = None,
         demo_history: Callable[[], dict] | None = None,
         status_provider: Callable[[], Mapping[str, Any]] | None = None,
+        prediction_provider: Callable[[], Mapping[str, Any]] | None = None,
     ):
         for name, callback in (
             ("on_batch", on_batch),
@@ -216,6 +225,7 @@ class CollectionBridge:
             ("on_error", on_error),
             ("demo_history", demo_history),
             ("status_provider", status_provider),
+            ("prediction_provider", prediction_provider),
         ):
             if (name == "on_batch" or callback is not None) and not callable(callback):
                 raise TypeError(f"{name} must be callable")
@@ -246,6 +256,7 @@ class CollectionBridge:
         self._on_envelope = on_envelope
         self._on_error = on_error
         self._status_provider = status_provider
+        self._prediction_provider = prediction_provider
         self.game_id = history_identifier(game_id, "Game ID") if game_id is not None else None
         self.source_id = (
             history_identifier(source_id, "Source ID") if source_id is not None else None
@@ -267,6 +278,8 @@ class CollectionBridge:
             "rows_received": 0,
             "last_counts": {},
             "last_collection": None,
+            "last_batch_at": None,
+            "collection_requests": 0,
             "last_contact": None,
             "protocol_version": _VERSION,
             "game_id": self.game_id,
@@ -286,10 +299,18 @@ class CollectionBridge:
     def status(self) -> dict[str, Any]:
         thread = self._thread
         with self._lock:
+            last_batch = self._state["last_batch_at"]
+            age = (
+                (datetime.now(UTC) - datetime.fromisoformat(last_batch)).total_seconds()
+                if last_batch
+                else None
+            )
+            activity = "waiting" if age is None else "stale" if age > 660 else "recent"
             return {
                 **self._state,
                 "last_counts": dict(self._state["last_counts"]),
                 "listening": thread is not None and thread.is_alive(),
+                "collection_state": activity if self._state["running"] else "stopped",
             }
 
     def _health_status(self) -> dict[str, Any]:
@@ -301,6 +322,38 @@ class CollectionBridge:
             except Exception:
                 # The listener is paired even when its history database is unavailable.
                 status["sync_error"] = "Could not read the local synchronization status."
+        if self._prediction_provider is not None:
+            try:
+                prediction = self._prediction_provider()
+                status["prediction"] = {
+                    key: prediction[key]
+                    for key in (
+                        "period_id",
+                        "number",
+                        "colour",
+                        "size",
+                        "expires_at",
+                        "state",
+                        "reason",
+                        "mode",
+                        "model_name",
+                        "model_version",
+                        "validation",
+                        "notice",
+                        "probabilities",
+                        "probability_text",
+                        "tied",
+                        "snapshot_id",
+                        "after_period",
+                        "estimated_at",
+                        "results",
+                        "last_result",
+                        "wrong_streaks",
+                    )
+                    if key in prediction
+                }
+            except Exception:
+                status["prediction"] = None
         return status
 
     def start(self) -> CollectionBridge:
@@ -331,6 +384,7 @@ class CollectionBridge:
 
             def _respond(self, status: int, payload: dict, *, log_issue: bool = True):
                 if self.authenticated and status >= 400:
+                    _LOGGER.warning("Receiver rejected authenticated request: HTTP %d", status)
                     with bridge._lock:
                         bridge._state["failures"] += 1
                         bridge._state["last_error"] = payload["error"]
@@ -439,7 +493,9 @@ class CollectionBridge:
 
             def do_GET(self):
                 if bridge._demo_html is not None and self.path in {
-                    DEMO_PATH, _DEMO_SCRIPT, _DEMO_HISTORY
+                    DEMO_PATH,
+                    _DEMO_SCRIPT,
+                    _DEMO_HISTORY,
                 }:
                     if self.headers.get_all("Host") != [f"127.0.0.1:{self.server.server_port}"]:
                         self._respond(403, {"error": "Loopback host required."})
@@ -467,12 +523,15 @@ class CollectionBridge:
                             self._respond(400, {"error": "Invalid simulator challenge."})
                             return
                         address = f"127.0.0.1:{self.server.server_port}"
-                        self._respond(200, {
-                            "generation": generation,
-                            "proof": proof(
-                                "wingo-simulator-proof", f"{address}:{nonce}:{generation}"
-                            ),
-                        })
+                        self._respond(
+                            200,
+                            {
+                                "generation": generation,
+                                "proof": proof(
+                                    "wingo-simulator-proof", f"{address}:{nonce}:{generation}"
+                                ),
+                            },
+                        )
                     return
                 if self._authenticated():
                     if self.path != "/health":
@@ -494,6 +553,8 @@ class CollectionBridge:
                 if self.path != "/collect":
                     self._respond(404, {"error": "Unknown collection endpoint."})
                     return
+                with bridge._lock:
+                    bridge._state["collection_requests"] += 1
                 if self.headers.get("Transfer-Encoding"):
                     self._respond(400, {"error": "Chunked uploads are not supported."})
                     return
@@ -552,8 +613,10 @@ class CollectionBridge:
                         bridge._state["rows_received"] += len(rows)
                         bridge._state["last_counts"] = counts
                         bridge._state["last_collection"] = collected_at
+                        bridge._state["last_batch_at"] = datetime.now(UTC).isoformat()
                         bridge._state["last_error"] = None
                         bridge._state["retryable_error"] = False
+                    _LOGGER.info("Collection acknowledged: rows=%d counts=%s", len(rows), counts)
                     response = {"ok": True, "counts": counts}
                     if envelope is not None:
                         response.update(

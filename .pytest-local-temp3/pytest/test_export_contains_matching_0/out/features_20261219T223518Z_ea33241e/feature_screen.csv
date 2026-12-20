@@ -1,0 +1,1401 @@
+feature,label,outcome,correlation,chance_average,p_value,adjusted_p_value,verdict
+share_number_1_w5,,next number is 8,0.5391478606027589,0.06625100199754003,0.05,0.2,consistent with chance
+rounds_since_number_4_w10,,next includes green,-0.3367973219192248,0.05769408884408818,0.05,0.65,consistent with chance
+rounds_since_number_4_w10,,next includes red,0.33679732191922507,-0.05769408884408815,0.05,0.65,consistent with chance
+lag_2_number,,next number is 8,0.2524459739829466,-0.05476592638227386,0.05,0.75,consistent with chance
+lag_10_exact_colour,green,next is Big,-0.42857142857142844,-0.014227442167970061,0.05,0.85,consistent with chance
+rate_ABB_size_w5,,next is Big,-0.4530333378893932,-0.03844553535595751,0.05,0.9,consistent with chance
+after_last_size_small_w10,,next number is 8,-0.3149030780450017,0.07627938035910786,0.05,0.95,consistent with chance
+pair_size_big_big_w10,,next includes violet,0.29166756554491813,-0.038414866635809605,0.05,0.95,consistent with chance
+after_last_size_small_w10,,next includes green,0.3083814593717506,-0.016531421637294527,0.05,1.0,consistent with chance
+after_last_size_small_w10,,next includes red,-0.3083814593717506,0.016531421637294548,0.05,1.0,consistent with chance
+share_number_4_w5,,next includes green,0.27394544316453623,-0.05080732817012244,0.05,1.0,consistent with chance
+share_number_4_w5,,next includes red,-0.27394544316453645,0.05080732817012225,0.05,1.0,consistent with chance
+share_number_4_w5,,next number is 4,-0.20982172726556322,0.021190154002813426,0.05,1.0,consistent with chance
+lag_10_member_green,,next is Big,-0.3476767476825577,-0.016770446115211425,0.05,1.0,consistent with chance
+lag_10_member_red,,next is Big,0.34767674768255774,0.01677044611521141,0.05,1.0,consistent with chance
+lag_3_exact_colour,green,next is Big,0.4951759739721277,0.05064451562708322,0.05,1.0,consistent with chance
+rounds_since_number_4_w10,,next number is 4,0.14309927378149573,-0.06397031766787326,0.05,1.0,consistent with chance
+share_number_4_w10,,next number is 4,-0.20512903762734863,0.018804298411077558,0.1,1.0,consistent with chance
+after_last_exact_colour_red_violet_w10,,next is Big,-0.2516299559794226,0.05059410103772254,0.05,1.0,consistent with chance
+rate_ABB_size_w5,,next number is 1,0.32368692037257424,-0.00768211055238612,0.05,1.0,consistent with chance
+share_number_6_w5,,next includes violet,0.3947710169758615,0.027165083685437564,0.1,1.0,consistent with chance
+rate_ABBB_size_w10,,next number is 1,-0.25308553412176543,0.016524559055689735,0.05,1.0,consistent with chance
+longest_streak_member_red_w5,,next is Big,-0.3015791136430543,0.01254533117370668,0.05,1.0,consistent with chance
+share_exact_colour_green_w5,,next is Big,0.36078471286745,0.022487825974213994,0.05,1.0,consistent with chance
+share_number_3_w5,,next number is 1,-0.15398020123051603,-0.0005677570990011121,0.05,1.0,consistent with chance
+lag_5_number,,next number is 1,0.297355260336198,-0.015533425287268681,0.05,1.0,consistent with chance
+lag_2_size,,next number is 8,0.2530855341217656,-0.02499184608642222,0.05,1.0,consistent with chance
+share_number_1_w10,,next number is 8,0.29755951785595225,0.06936475035181393,0.05,1.0,consistent with chance
+streak_size_w10,,next number is 1,0.19107892658954467,-0.02578228377958719,0.05,1.0,consistent with chance
+lag_1_exact_colour,red,next number is 4,-0.2927700218845599,0.03158242740399079,0.05,1.0,consistent with chance
+number_std_w5,,next includes violet,-0.3458340851456847,0.013711164769802638,0.05,1.0,consistent with chance
+longest_streak_member_green_w5,,next number is 8,0.37793266451154767,0.07558950648872437,0.05,1.0,consistent with chance
+rounds_since_number_6_w10,,next includes violet,-0.3392588253549684,0.010987607574603037,0.05,1.0,consistent with chance
+rounds_since_number_3_w10,,next number is 1,0.2205137641382283,-0.019635760941959415,0.05,1.0,consistent with chance
+share_size_big_w5,,next includes violet,0.19700722303232912,-0.025114349604959264,0.15,1.0,consistent with chance
+share_size_big_w10,,next includes violet,0.2758581635632251,-0.023772240447925547,0.1,1.0,consistent with chance
+share_number_6_w10,,next includes violet,0.4091939676412507,0.022632070341171276,0.1,1.0,consistent with chance
+pair_size_big_big_w5,,next includes violet,0.20441455223390612,-0.014199324910336196,0.1,1.0,consistent with chance
+share_number_1_w5,,next is Big,0.324219045677673,0.05040329013494324,0.1,1.0,consistent with chance
+share_exact_colour_red_violet_w10,,next number is 8,-0.3305006796365977,0.004516155412856703,0.05,1.0,consistent with chance
+share_number_0_w10,,next number is 8,-0.3305006796365977,0.004516155412856703,0.05,1.0,consistent with chance
+share_exact_colour_red_violet_w5,,next includes green,0.350438322025231,0.02738722011181445,0.1,1.0,consistent with chance
+share_exact_colour_red_violet_w5,,next includes red,-0.3504383220252311,-0.027387220111814468,0.1,1.0,consistent with chance
+share_number_0_w5,,next includes green,0.350438322025231,0.02738722011181445,0.1,1.0,consistent with chance
+share_number_0_w5,,next includes red,-0.3504383220252311,-0.027387220111814468,0.1,1.0,consistent with chance
+lag_10_exact_colour,red,next is Big,0.3233856616548791,-0.00207927072464528,0.1,1.0,consistent with chance
+after_last_exact_colour_red_violet_w10,,next number is 4,-0.24743582965269673,0.014479687929950386,0.05,1.0,consistent with chance
+lag_3_member_green,,next is Big,0.38310314400755074,0.04258243120141115,0.1,1.0,consistent with chance
+lag_3_member_red,,next is Big,-0.3831031440075506,-0.042582431201411156,0.1,1.0,consistent with chance
+pair_size_big_small_w10,,next number is 8,0.2968294384974235,0.0010486078785053952,0.1,1.0,consistent with chance
+share_number_1_w5,,next includes violet,-0.2948597534307967,-0.056015523449496,0.05,1.0,consistent with chance
+longest_streak_member_green_w10,,next number is 8,0.33564749690551826,0.08719550098930971,0.1,1.0,consistent with chance
+rate_mirror_ABA_size_w5,,next number is 3,-0.255608593705383,0.0029845423621705338,0.1,1.0,consistent with chance
+lag_3_number,,next number is 4,-0.31246606182478426,0.017524350638315027,0.05,1.0,consistent with chance
+share_number_1_w10,,next includes violet,-0.30430265891889324,-0.0506581535232636,0.05,1.0,consistent with chance
+lag_2_number,,next includes violet,-0.3231295236901908,0.003967515103643223,0.05,1.0,consistent with chance
+lag_10_member_green,,next number is 1,0.32368692037257424,0.019615018504608787,0.05,1.0,consistent with chance
+lag_10_member_red,,next number is 1,-0.3236869203725743,-0.01961501850460878,0.05,1.0,consistent with chance
+share_exact_colour_red_w10,,next number is 4,-0.2669647789904365,0.009683504799896865,0.1,1.0,consistent with chance
+pair_size_small_big_w5,,next includes green,-0.3172094238997655,0.0018529526179907065,0.05,1.0,consistent with chance
+pair_size_small_big_w5,,next includes red,0.3172094238997655,-0.0018529526179906775,0.05,1.0,consistent with chance
+share_size_big_w10,,next includes green,-0.19684602470933926,0.041551694110401834,0.05,1.0,consistent with chance
+share_size_big_w10,,next includes red,0.19684602470933732,-0.041551694110402375,0.05,1.0,consistent with chance
+lag_5_member_green,,next number is 3,-0.35043832202523123,-0.02503187767819498,0.15,1.0,consistent with chance
+lag_5_member_red,,next number is 3,0.35043832202523106,0.02503187767819499,0.15,1.0,consistent with chance
+rounds_since_number_0_w10,,next number is 8,0.2631046151244429,-0.02881084052418389,0.05,1.0,consistent with chance
+rate_mirror_ABA_number_w5,,next number is 4,-0.2425356250363328,0.008612788901401455,0.05,1.0,consistent with chance
+longest_streak_member_green_w10,,next includes green,-0.34554281070577597,-0.04336984615434056,0.1,1.0,consistent with chance
+longest_streak_member_green_w10,,next includes red,0.3455428107057754,0.04336984615434065,0.1,1.0,consistent with chance
+longest_streak_size_w10,,next number is 1,-0.23245177407661685,-0.04740690159710676,0.05,1.0,consistent with chance
+lag_1_member_green,,next number is 4,0.208140798967364,-0.030334531086386722,0.05,1.0,consistent with chance
+lag_1_member_red,,next number is 4,-0.20814079896736398,0.03033453108638673,0.05,1.0,consistent with chance
+lag_10_size,,next includes green,-0.19494670478207315,0.03128155466538833,0.2,1.0,consistent with chance
+lag_10_size,,next includes red,0.19494670478207315,-0.031281554665388324,0.2,1.0,consistent with chance
+lag_3_number,,next includes violet,0.307059288110618,0.0436548696046902,0.15,1.0,consistent with chance
+number_std_w5,,next number is 1,0.19396764052735854,0.002655288040955997,0.05,1.0,consistent with chance
+lag_10_number,,next includes green,-0.18771616835428037,0.02217474730868543,0.05,1.0,consistent with chance
+lag_10_number,,next includes red,0.18771616835428004,-0.022174747308685457,0.05,1.0,consistent with chance
+lag_6_number,,next number is 4,0.2725993686877776,-0.023696993993541814,0.15,1.0,consistent with chance
+share_member_green_w5,,next is Big,0.27040845074407327,0.0005345939629219688,0.05,1.0,consistent with chance
+share_member_red_w5,,next is Big,-0.27040845074407277,-0.0005345939629220888,0.05,1.0,consistent with chance
+rate_ABB_size_w5,,next number is 3,0.30151134457776363,0.005035669200829769,0.1,1.0,consistent with chance
+number_mean_w5,,next includes violet,0.1994810519190248,0.014181616995430028,0.15,1.0,consistent with chance
+pair_size_small_small_w10,,next number is 8,-0.16827610239115554,0.06607903223908586,0.1,1.0,consistent with chance
+lag_3_exact_colour,red,next includes violet,0.3227765545771629,0.02610419592206398,0.15,1.0,consistent with chance
+share_exact_colour_red_w5,,next is Big,-0.2857062947568511,-0.024710531769714224,0.15,1.0,consistent with chance
+share_exact_colour_red_violet_w5,,next number is 8,-0.28005601680560194,0.018670419682925956,0.05,1.0,consistent with chance
+share_number_0_w5,,next number is 8,-0.28005601680560194,0.018670419682925956,0.05,1.0,consistent with chance
+after_last_size_small_w5,,next includes green,0.2550258424322486,-0.021591813099632907,0.2,1.0,consistent with chance
+after_last_size_small_w5,,next includes red,-0.2550258424322486,0.02159181309963295,0.2,1.0,consistent with chance
+number_mean_w10,,next includes green,-0.21237308654420756,0.003851690568236708,0.1,1.0,consistent with chance
+number_mean_w10,,next includes red,0.21237308654420756,-0.003851690568236075,0.1,1.0,consistent with chance
+lag_10_member_green,,next number is 3,0.3015113445777635,0.010480174487161644,0.1,1.0,consistent with chance
+lag_10_member_red,,next number is 3,-0.3015113445777637,-0.01048017448716162,0.1,1.0,consistent with chance
+lag_10_exact_colour,green,next includes green,0.27814337852602994,-0.018215700510628947,0.1,1.0,consistent with chance
+lag_10_exact_colour,green,next includes red,-0.2781433785260298,0.01821570051062897,0.1,1.0,consistent with chance
+after_last_size_small_w5,,next number is 8,-0.2281474865864903,0.05769077899714329,0.05,1.0,consistent with chance
+streak_size_w10,,next includes violet,0.1845530003058171,-0.005849777669718339,0.1,1.0,consistent with chance
+lag_10_exact_colour,green,next number is 1,0.42568878998257437,-0.0019016602326793225,0.05,1.0,consistent with chance
+rate_ABBB_size_w10,,next number is 3,0.25819888974716115,0.005531003608339321,0.2,1.0,consistent with chance
+share_number_4_w10,,next includes green,0.1660389180456318,-0.07377514175533105,0.15,1.0,consistent with chance
+share_number_4_w10,,next includes red,-0.1660389180456338,0.07377514175533097,0.15,1.0,consistent with chance
+pair_size_small_small_w5,,next includes green,0.23257885393627442,-0.010333897619904647,0.15,1.0,consistent with chance
+pair_size_small_small_w5,,next includes red,-0.2325788539362745,0.010333897619904655,0.15,1.0,consistent with chance
+rate_ABB_size_w5,,next includes green,0.25660560061597804,-0.04109947755587831,0.05,1.0,consistent with chance
+rate_ABB_size_w5,,next includes red,-0.25660560061597804,0.041099477555878415,0.05,1.0,consistent with chance
+after_last_exact_colour_red_w5,,next number is 3,-0.2577417653583969,0.011651246665007423,0.1,1.0,consistent with chance
+lag_7_member_green,,next includes violet,0.24466854359793086,-0.03236556766170845,0.15,1.0,consistent with chance
+lag_7_member_red,,next includes violet,-0.24466854359793086,0.03236556766170846,0.15,1.0,consistent with chance
+rate_ABB_exact_colour_w5,,next includes violet,0.35244498873176183,0.05016861225444716,0.15,1.0,consistent with chance
+rounds_since_number_3_w10,,next includes violet,-0.20662033881474567,-0.0047958666675349156,0.1,1.0,consistent with chance
+lag_5_exact_colour,green,next number is 8,0.2530855341217656,-0.025987998651448213,0.1,1.0,consistent with chance
+share_number_7_w10,,next number is 8,-0.24715576637149037,-0.006730308883012112,0.15,1.0,consistent with chance
+hot_count_w5,,next includes violet,0.26318067798390765,0.007070207983940296,0.2,1.0,consistent with chance
+rounds_since_number_0_w10,,next includes green,-0.298137565770833,-0.029541512586808306,0.1,1.0,consistent with chance
+rounds_since_number_0_w10,,next includes red,0.2981375657708327,0.029541512586808323,0.1,1.0,consistent with chance
+pair_size_big_small_w5,,next number is 1,0.15953202262029947,-0.01955253049313116,0.05,1.0,consistent with chance
+rate_ABB_size_w10,,next number is 3,0.22604178930221927,-0.0015055911613567562,0.2,1.0,consistent with chance
+lag_3_size,,next includes violet,0.2954684201426395,0.0414775686264639,0.1,1.0,consistent with chance
+entropy_size_w5,,next is Big,-0.28797796800909076,-0.11272822748923401,0.15,1.0,consistent with chance
+rounds_since_number_1_w10,,next number is 8,-0.33494982935236767,-0.09709724255457433,0.1,1.0,consistent with chance
+rate_mirror_ABBA_size_w10,,next number is 4,0.31943828249996997,0.014491229416600523,0.1,1.0,consistent with chance
+lag_10_member_green,,next includes violet,-0.28434452364083856,-0.023406211482372475,0.2,1.0,consistent with chance
+lag_10_member_red,,next includes violet,0.2843445236408385,0.023406211482372496,0.2,1.0,consistent with chance
+lag_10_exact_colour,green,next number is 3,0.28827833009852755,0.028885338935901988,0.15,1.0,consistent with chance
+rounds_since_number_4_w10,,next number is 8,0.2936232935704634,0.05074364214540015,0.1,1.0,consistent with chance
+lag_10_number,,next number is 3,-0.21241732290938314,0.011547018043646209,0.1,1.0,consistent with chance
+lag_6_size,,next number is 4,0.15430334996209188,-0.061358483366896074,0.15,1.0,consistent with chance
+after_last_size_big_w10,,next number is 8,0.2689183870295294,-0.02888215437383848,0.15,1.0,consistent with chance
+lag_9_number,,next number is 8,0.2429208208264637,0.023509984411856873,0.2,1.0,consistent with chance
+lag_9_number,,next is Big,0.22441881635058497,-0.0060062478253466185,0.2,1.0,consistent with chance
+lag_2_member_green,,next includes violet,-0.22068985275727143,0.006960496323440833,0.25,1.0,consistent with chance
+lag_2_member_red,,next includes violet,0.22068985275727152,-0.0069604963234408184,0.25,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w5,,next is Big,0.1556204902029765,-0.05969441474206884,0.15,1.0,consistent with chance
+pair_size_big_big_w10,,next number is 3,0.2273314464901579,0.05661471436154651,0.2,1.0,consistent with chance
+longest_streak_exact_colour_w5,,next number is 4,0.11695217633781751,-0.06325862245680357,0.15,1.0,consistent with chance
+lag_1_size,,next includes green,-0.2973005814929679,0.019387049372570277,0.15,1.0,consistent with chance
+lag_1_size,,next includes red,0.2973005814929679,-0.019387049372570263,0.15,1.0,consistent with chance
+lag_6_exact_colour,green,next is Big,-0.20879120879120872,0.0019635782952581032,0.15,1.0,consistent with chance
+rate_ABB_size_w5,,next number is 8,-0.23924685418842445,0.02224565417744472,0.15,1.0,consistent with chance
+share_member_green_w5,,next number is 8,0.3100624389357515,0.0874027777391132,0.2,1.0,consistent with chance
+share_member_red_w5,,next number is 8,-0.3100624389357508,-0.0874027777391131,0.2,1.0,consistent with chance
+entropy_number_w5,,next includes violet,-0.25373290520015895,-0.010804405221651745,0.1,1.0,consistent with chance
+lag_2_size,,next is Big,0.1894661866862684,-0.04043722103316827,0.15,1.0,consistent with chance
+rate_ABAB_size_w10,,next number is 1,0.2751246458763666,0.00777512293573358,0.15,1.0,consistent with chance
+streak_size_w10,,next includes green,0.231509471223807,-0.028414420018084845,0.15,1.0,consistent with chance
+streak_size_w10,,next includes red,-0.231509471223807,0.02841442001808489,0.15,1.0,consistent with chance
+after_last_exact_colour_red_w5,,next number is 1,0.2554136984502284,0.08734077954753772,0.1,1.0,consistent with chance
+share_number_9_w10,,next number is 8,0.27500954910846337,0.02448230871895498,0.15,1.0,consistent with chance
+rate_ABAB_size_w5,,next number is 3,-0.324231364014876,-0.021043168597352547,0.1,1.0,consistent with chance
+rate_ABAB_size_w10,,next number is 8,0.20126568054042923,-0.005784215672758397,0.15,1.0,consistent with chance
+lag_1_number,,next number is 4,-0.1614490956057679,0.11205727978898591,0.15,1.0,consistent with chance
+rounds_since_number_4_w10,,next includes violet,0.15904323464262846,-0.040551486376057155,0.15,1.0,consistent with chance
+rate_mirror_ABBA_size_w10,,next includes violet,0.27803533720054385,0.04369844656670549,0.1,1.0,consistent with chance
+rate_mirror_ABA_size_w10,,next includes violet,-0.17717089351011506,0.03105762449940769,0.2,1.0,consistent with chance
+entropy_size_w10,,next includes violet,0.25094458584600066,0.006621552793457672,0.2,1.0,consistent with chance
+cold_ties_w5,,next includes violet,0.23311452634508883,0.005826600165398088,0.15,1.0,consistent with chance
+distinct_numbers_w5,,next includes violet,-0.2331145263450894,-0.005826600165397972,0.15,1.0,consistent with chance
+cold_ties_w10,,next number is 1,-0.1934764974879739,0.01941884526130072,0.1,1.0,consistent with chance
+distinct_numbers_w10,,next number is 1,0.19347649748797358,-0.01941884526130071,0.1,1.0,consistent with chance
+after_last_exact_colour_green_violet_w10,,next includes green,-0.07769423558897255,0.05719312149832418,0.05,1.0,consistent with chance
+after_last_exact_colour_green_violet_w10,,next includes red,0.07769423558897244,-0.057193121498324215,0.05,1.0,consistent with chance
+after_last_exact_colour_red_w5,,next includes violet,0.29742009195785774,0.03557062506111771,0.2,1.0,consistent with chance
+streak_member_red_w10,,next is Big,-0.23652495839563303,0.011163835708867514,0.25,1.0,consistent with chance
+pair_size_small_small_w10,,next includes green,0.1564207747149939,-0.04030602525889635,0.25,1.0,consistent with chance
+pair_size_small_small_w10,,next includes red,-0.15642077471499358,0.0403060252588968,0.25,1.0,consistent with chance
+rounds_since_number_3_w10,,next is Big,-0.2905831850767665,-0.07982844634008612,0.25,1.0,consistent with chance
+rounds_since_number_9_w10,,next number is 4,0.23322385293108552,0.007965737020801935,0.2,1.0,consistent with chance
+lag_7_number,,next number is 8,0.21748806247183275,0.017862237027568374,0.2,1.0,consistent with chance
+lag_6_exact_colour,green,next number is 8,-0.16146816171752817,0.0304101993054126,0.2,1.0,consistent with chance
+number_std_w10,,next number is 4,0.16302696344495232,-0.04573931048218505,0.2,1.0,consistent with chance
+share_member_violet_w10,,next number is 3,-0.1820178386223207,0.01855825713586477,0.25,1.0,consistent with chance
+lag_1_number,,next includes violet,0.22541100585414758,-0.013550214245748123,0.25,1.0,consistent with chance
+rate_ABAB_exact_colour_w10,,next number is 3,0.2753443958769674,0.06564907026876507,0.15,1.0,consistent with chance
+lag_10_exact_colour,red,next number is 3,-0.30343304245450414,-0.01798936809165743,0.15,1.0,consistent with chance
+lag_7_size,,next includes violet,0.1364235944696561,-0.045662919830652175,0.2,1.0,consistent with chance
+rounds_since_number_0_w10,,next number is 4,-0.20462629640949379,-0.0077378930519310055,0.15,1.0,consistent with chance
+lag_10_exact_colour,green,next number is 8,-0.16146816171752817,0.05808200972002453,0.2,1.0,consistent with chance
+lag_5_size,,next number is 1,0.2053641023227828,-0.01861798918679996,0.1,1.0,consistent with chance
+hot_count_w10,,next number is 4,0.2267786838055362,-0.03336753129493812,0.15,1.0,consistent with chance
+lag_9_exact_colour,red,next number is 3,0.2022886949696694,-0.031624562273002865,0.2,1.0,consistent with chance
+lag_5_member_green,,next includes green,-0.2982456140350877,-0.04113006075273622,0.15,1.0,consistent with chance
+lag_5_member_green,,next includes red,0.2982456140350877,0.041130060752736244,0.15,1.0,consistent with chance
+lag_5_member_red,,next includes green,0.2982456140350876,0.04113006075273625,0.15,1.0,consistent with chance
+lag_5_member_red,,next includes red,-0.2982456140350877,-0.04113006075273621,0.15,1.0,consistent with chance
+longest_streak_exact_colour_w10,,next number is 4,0.19389168358237036,-0.08279804542416712,0.1,1.0,consistent with chance
+rounds_since_number_6_w10,,next number is 8,0.11619929866919142,-0.06835803696390505,0.15,1.0,consistent with chance
+share_number_3_w5,,next includes violet,0.28514769301577636,0.04627142180670839,0.15,1.0,consistent with chance
+share_number_9_w10,,next number is 1,0.12222646627042805,-0.04649521811895981,0.1,1.0,consistent with chance
+lag_4_exact_colour,red,next number is 3,-0.30343304245450414,-0.044865881967163346,0.15,1.0,consistent with chance
+rate_ABB_exact_colour_w10,,next includes violet,0.34269767738760576,0.06813282511557711,0.1,1.0,consistent with chance
+lag_1_size,,next includes violet,0.1868706368604628,-0.04874599657928478,0.2,1.0,consistent with chance
+rate_mirror_ABBA_size_w10,,next includes green,-0.29617443887954625,-0.025866947031547877,0.2,1.0,consistent with chance
+rate_mirror_ABBA_size_w10,,next includes red,0.296174438879546,0.025866947031547776,0.2,1.0,consistent with chance
+share_exact_colour_green_violet_w5,,next includes green,-0.2452557357939862,-0.05326856667822391,0.15,1.0,consistent with chance
+share_exact_colour_green_violet_w5,,next includes red,0.24525573579398635,0.053268566678223966,0.15,1.0,consistent with chance
+share_number_5_w5,,next includes green,-0.2452557357939862,-0.05326856667822391,0.15,1.0,consistent with chance
+share_number_5_w5,,next includes red,0.24525573579398635,0.053268566678223966,0.15,1.0,consistent with chance
+longest_streak_member_green_w5,,next includes violet,-0.291621849857487,-0.035470437695516666,0.2,1.0,consistent with chance
+lag_2_member_green,,next number is 3,0.22528177844479141,-0.0015068761988902778,0.2,1.0,consistent with chance
+lag_2_member_red,,next number is 3,-0.22528177844479147,0.0015068761988902904,0.2,1.0,consistent with chance
+rounds_since_number_1_w10,,next includes violet,0.2806354186924324,0.06630278623827802,0.2,1.0,consistent with chance
+streak_member_green_w10,,next is Big,0.23919410207807051,-0.009736131463954375,0.3,1.0,consistent with chance
+lag_5_exact_colour,red,next number is 3,0.2022886949696694,0.008118777260118984,0.2,1.0,consistent with chance
+share_exact_colour_green_w5,,next number is 8,0.28251054240996,0.05508063624087224,0.1,1.0,consistent with chance
+lag_10_exact_colour,red,next number is 4,-0.17203036497735466,0.0548612403211677,0.2,1.0,consistent with chance
+lag_4_exact_colour,red,next number is 1,0.3469945177178053,0.09847980228654066,0.1,1.0,consistent with chance
+lag_9_exact_colour,green,next number is 4,0.19810721293758182,-0.017705484547556622,0.15,1.0,consistent with chance
+lag_4_number,,next number is 4,0.25441275531341623,0.04897079269027027,0.2,1.0,consistent with chance
+after_last_exact_colour_red_violet_w10,,next number is 8,-0.12222646627042816,-0.020620285703571387,0.1,1.0,consistent with chance
+after_last_size_big_w10,,next includes violet,-0.2552928845062588,-0.024516444379897993,0.25,1.0,consistent with chance
+entropy_size_w10,,next includes green,-0.12893055290986635,0.043255482480151944,0.15,1.0,consistent with chance
+entropy_size_w10,,next includes red,0.12893055290987168,-0.04325548248014966,0.15,1.0,consistent with chance
+share_number_3_w10,,next number is 8,-0.14619957418529828,0.05384031203852075,0.1,1.0,consistent with chance
+lag_7_number,,next includes violet,0.12623648571748752,-0.021072039521648378,0.25,1.0,consistent with chance
+lag_4_exact_colour,red,next number is 8,-0.219527143862285,-0.07523199293670718,0.2,1.0,consistent with chance
+lag_10_exact_colour,red,next includes violet,0.2695197841961498,0.05057866371606161,0.3,1.0,consistent with chance
+share_exact_colour_red_violet_w5,,next number is 4,0.22677868380553637,0.03328054865359913,0.15,1.0,consistent with chance
+share_number_0_w5,,next number is 4,0.22677868380553637,0.03328054865359913,0.15,1.0,consistent with chance
+after_last_exact_colour_green_violet_w10,,next includes violet,0.14163677117257717,-0.06955246632690973,0.1,1.0,consistent with chance
+rounds_since_number_2_w10,,next number is 1,-0.26977319601580907,-0.06767722520200463,0.1,1.0,consistent with chance
+rate_mirror_ABA_size_w10,,next number is 8,0.2192223507352735,0.001023099402600946,0.2,1.0,consistent with chance
+longest_streak_member_violet_w5,,next includes violet,0.06207487066096304,-0.06153112051882412,0.25,1.0,consistent with chance
+hot_ties_w5,,next includes violet,-0.16509354938264004,0.00440382874914587,0.2,1.0,consistent with chance
+rate_ABB_number_w10,,next number is 8,0.18333969940564226,0.005239998718833425,0.2,1.0,consistent with chance
+rate_ABAB_size_w10,,next includes violet,-0.17265350634178472,0.006872526239522506,0.2,1.0,consistent with chance
+share_number_8_w5,,next is Big,-0.2827855218999423,-0.025844754335713326,0.2,1.0,consistent with chance
+share_number_9_w10,,next includes violet,-0.1292191476761845,0.05181583236355427,0.2,1.0,consistent with chance
+rate_mirror_ABA_size_w10,,next number is 1,0.2192223507352735,0.028572523086833602,0.15,1.0,consistent with chance
+share_number_6_w5,,next number is 8,-0.14002800840280097,0.06039893898645969,0.2,1.0,consistent with chance
+share_number_2_w5,,next number is 1,0.4234855708219638,0.1423370089409959,0.1,1.0,consistent with chance
+rate_mirror_ABA_size_w5,,next includes green,-0.22820309509637512,-0.009876765671122932,0.2,1.0,consistent with chance
+rate_mirror_ABA_size_w5,,next includes red,0.22820309509637499,0.009876765671123071,0.2,1.0,consistent with chance
+lag_6_exact_colour,green,next includes green,-0.24665544888157367,-0.014775236322917381,0.2,1.0,consistent with chance
+lag_6_exact_colour,green,next includes red,0.24665544888157379,0.014775236322917404,0.2,1.0,consistent with chance
+lag_10_size,,next includes violet,0.2695197841961498,0.030405548128387933,0.15,1.0,consistent with chance
+share_number_4_w10,,next is Big,0.22124883943435428,0.002308842567421443,0.2,1.0,consistent with chance
+lag_8_member_green,,next includes violet,-0.1520912568311462,0.0014381428662195417,0.3,1.0,consistent with chance
+lag_8_member_red,,next includes violet,0.1520912568311462,-0.0014381428662195263,0.3,1.0,consistent with chance
+lag_9_size,,next number is 8,0.22866478019001185,0.011892800759899597,0.2,1.0,consistent with chance
+lag_5_exact_colour,green,next includes green,-0.1938916835823704,-0.017307651069604895,0.15,1.0,consistent with chance
+lag_5_exact_colour,green,next includes red,0.1938916835823704,0.01730765106960495,0.15,1.0,consistent with chance
+lag_10_exact_colour,red,next number is 1,-0.219527143862285,0.0004324902744398916,0.15,1.0,consistent with chance
+lag_7_size,,next number is 8,0.2053641023227828,0.008748817509214446,0.2,1.0,consistent with chance
+share_size_big_w5,,next includes green,-0.21127640645647225,0.019229001496667862,0.25,1.0,consistent with chance
+share_size_big_w5,,next includes red,0.21127640645647225,-0.019229001496667904,0.25,1.0,consistent with chance
+hot_ties_w10,,next number is 4,-0.2419669592479136,-0.028179297522235948,0.2,1.0,consistent with chance
+longest_streak_size_w5,,next includes green,0.23652459644099041,0.026821674485529013,0.25,1.0,consistent with chance
+longest_streak_size_w5,,next includes red,-0.23652459644099008,-0.026821674485528958,0.25,1.0,consistent with chance
+share_exact_colour_red_violet_w10,,next includes green,0.23390884869760156,0.023306120955889124,0.25,1.0,consistent with chance
+share_exact_colour_red_violet_w10,,next includes red,-0.23390884869760212,-0.02330612095588923,0.25,1.0,consistent with chance
+share_number_0_w10,,next includes green,0.23390884869760156,0.023306120955889124,0.25,1.0,consistent with chance
+share_number_0_w10,,next includes red,-0.23390884869760212,-0.02330612095588923,0.25,1.0,consistent with chance
+lag_5_exact_colour,green,next number is 3,-0.25819888974716115,-0.024754471627865565,0.25,1.0,consistent with chance
+after_last_exact_colour_red_violet_w10,,next includes violet,0.12921914767618442,-0.022159537554001605,0.2,1.0,consistent with chance
+longest_streak_member_red_w10,,next number is 8,-0.31331894700105895,-0.15137376600225963,0.25,1.0,consistent with chance
+lag_1_exact_colour,green,next is Big,0.28446279355845633,0.004850518846797073,0.25,1.0,consistent with chance
+lag_2_size,,next includes violet,-0.22084711628963768,0.00421918557530922,0.3,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w5,,next number is 1,-0.2562180969356322,-0.0008607003276992154,0.1,1.0,consistent with chance
+rate_ABB_size_w10,,next includes violet,0.2613303306226501,0.00580161696323409,0.3,1.0,consistent with chance
+lag_8_member_green,,next number is 4,0.26590801173915524,-0.001697222996924613,0.2,1.0,consistent with chance
+lag_8_member_red,,next number is 4,-0.26590801173915524,0.0016972229969246194,0.2,1.0,consistent with chance
+lag_6_member_green,,next number is 3,-0.20100756305184245,-0.003783751647241254,0.2,1.0,consistent with chance
+lag_6_member_red,,next number is 3,0.2010075630518423,0.0037837516472412494,0.2,1.0,consistent with chance
+share_number_8_w10,,next includes green,-0.038815277269472655,0.12128195357448739,0.3,1.0,consistent with chance
+share_number_8_w10,,next includes red,0.038815277269472204,-0.12128195357448786,0.3,1.0,consistent with chance
+pair_size_small_big_w10,,next number is 8,0.2075178739300046,-0.024316890871451446,0.25,1.0,consistent with chance
+lag_3_exact_colour,red,next is Big,-0.24359938288234495,-0.03594411920241536,0.2,1.0,consistent with chance
+lag_5_exact_colour,green,next number is 4,0.17566201313073593,-0.03923885121073738,0.2,1.0,consistent with chance
+rate_ABB_exact_colour_w10,,next number is 4,-0.2036532699906393,-0.023065067443470876,0.25,1.0,consistent with chance
+share_exact_colour_green_violet_w5,,next is Big,-0.17118419700436507,-0.040667283505727965,0.25,1.0,consistent with chance
+share_number_5_w5,,next is Big,-0.17118419700436507,-0.040667283505727965,0.25,1.0,consistent with chance
+lag_7_exact_colour,red,next includes violet,-0.1520912568311462,0.04342438552208428,0.25,1.0,consistent with chance
+lag_1_size,,next is Big,-0.24359938288234495,-0.03599328336212988,0.25,1.0,consistent with chance
+share_exact_colour_red_violet_w10,,next number is 4,0.2366768046180616,0.048653603636820156,0.3,1.0,consistent with chance
+share_number_0_w10,,next number is 4,0.2366768046180616,0.048653603636820156,0.3,1.0,consistent with chance
+lag_3_member_green,,next number is 4,-0.24598458059779382,-0.06797896409073388,0.2,1.0,consistent with chance
+lag_3_member_red,,next number is 4,0.24598458059779388,0.0679789640907339,0.2,1.0,consistent with chance
+after_last_exact_colour_green_violet_w10,,next number is 4,-0.208140798967364,-0.03330160813872177,0.1,1.0,consistent with chance
+share_number_9_w5,,next includes violet,-0.22084711628963768,-0.023801643509591467,0.15,1.0,consistent with chance
+share_number_2_w10,,next number is 1,0.34054054497362257,0.11797937473547113,0.1,1.0,consistent with chance
+longest_streak_member_red_w5,,next number is 1,0.30128666754996675,0.06215477718494773,0.2,1.0,consistent with chance
+share_number_7_w10,,next includes violet,0.24516639269394186,0.02144046070970248,0.3,1.0,consistent with chance
+rate_ABAB_exact_colour_w10,,next is Big,-0.17318361304450913,-0.0880348296596327,0.2,1.0,consistent with chance
+streak_exact_colour_w10,,next number is 4,-0.2182178902359924,-0.06443329290942265,0.3,1.0,consistent with chance
+lag_8_number,,next number is 1,-0.12656808320939272,-0.02292358941777083,0.15,1.0,consistent with chance
+rounds_since_number_8_w10,,next includes green,0.09606610372120226,-0.054096350630295664,0.25,1.0,consistent with chance
+rounds_since_number_8_w10,,next includes red,-0.0960661037212025,0.054096350630295595,0.25,1.0,consistent with chance
+lag_2_exact_colour,red,next number is 4,0.17566201313073593,-0.008085459141533488,0.15,1.0,consistent with chance
+share_number_4_w5,,next number is 8,-0.2554136984502283,-0.06149608433618416,0.1,1.0,consistent with chance
+after_last_exact_colour_green_w5,,next is Big,0.14255575614409563,-0.04973054583947556,0.25,1.0,consistent with chance
+rate_ABAB_exact_colour_w10,,next number is 4,0.24598458059779385,0.0483391999046679,0.2,1.0,consistent with chance
+rounds_since_number_1_w10,,next is Big,-0.20241414719523917,-0.0497751188513728,0.2,1.0,consistent with chance
+lag_1_member_green,,next number is 3,-0.15018785229652773,0.006218502854393784,0.25,1.0,consistent with chance
+lag_1_member_red,,next number is 3,0.15018785229652765,-0.0062185028543937666,0.25,1.0,consistent with chance
+lag_1_number,,next number is 1,-0.22338528328398463,-0.052568765874922777,0.1,1.0,consistent with chance
+rate_ABAB_exact_colour_w10,,next number is 1,-0.2593762387349806,-0.039682459434045914,0.15,1.0,consistent with chance
+lag_9_exact_colour,green,next number is 8,-0.16146816171752817,-0.036008490736417126,0.25,1.0,consistent with chance
+after_last_size_big_w10,,next is Big,0.08627959628145761,-0.09055920981465286,0.3,1.0,consistent with chance
+rounds_since_number_4_w10,,next number is 1,-0.11418683638851347,0.005933997044961031,0.15,1.0,consistent with chance
+lag_5_size,,next includes violet,0.1364235944696561,-0.030880836681176794,0.3,1.0,consistent with chance
+share_number_8_w5,,next includes green,-0.17457555516619974,0.05945301606685157,0.25,1.0,consistent with chance
+share_number_8_w5,,next includes red,0.17457555516619974,-0.05945301606685185,0.25,1.0,consistent with chance
+lag_9_exact_colour,red,next number is 8,0.2053641023227828,0.027886907739196744,0.35,1.0,consistent with chance
+lag_5_number,,next number is 8,-0.13655370324451999,-0.018058483315458236,0.25,1.0,consistent with chance
+rate_ABBB_exact_colour_w10,,next includes violet,-0.10738983797919857,0.06321774076011356,0.25,1.0,consistent with chance
+lag_9_member_green,,next number is 3,-0.20100756305184245,0.009329431366719498,0.35,1.0,consistent with chance
+lag_9_member_red,,next number is 3,0.2010075630518423,-0.00932943136671949,0.35,1.0,consistent with chance
+entropy_number_w10,,next number is 1,0.16616243992693905,-0.01110940029419407,0.15,1.0,consistent with chance
+share_member_green_w10,,next includes green,-0.28988375852762166,-0.08401781745553563,0.3,1.0,consistent with chance
+share_member_green_w10,,next includes red,0.28988375852762066,0.08401781745553552,0.3,1.0,consistent with chance
+share_member_red_w10,,next includes green,0.2898837585276205,0.08401781745553563,0.3,1.0,consistent with chance
+share_member_red_w10,,next includes red,-0.2898837585276215,-0.08401781745553533,0.3,1.0,consistent with chance
+entropy_exact_colour_w5,,next includes green,0.10328819755642117,-0.04982510147387826,0.35,1.0,consistent with chance
+entropy_exact_colour_w5,,next includes red,-0.10328819755642117,0.04982510147387896,0.35,1.0,consistent with chance
+share_exact_colour_green_violet_w10,,next number is 3,-0.2072890493972125,-0.015191334493788233,0.35,1.0,consistent with chance
+share_number_5_w10,,next number is 3,-0.2072890493972125,-0.015191334493788233,0.35,1.0,consistent with chance
+share_exact_colour_green_w10,,next number is 4,0.10946034359655797,-0.0655875601970746,0.25,1.0,consistent with chance
+rounds_since_number_1_w10,,next number is 4,-0.02178551004751487,0.1396123611595249,0.25,1.0,consistent with chance
+rounds_since_number_2_w10,,next number is 8,-0.21091358961235987,-0.02382902157409066,0.2,1.0,consistent with chance
+rounds_since_number_9_w10,,next number is 8,-0.16188449301776245,0.01780996813836238,0.25,1.0,consistent with chance
+longest_streak_member_green_w5,,next is Big,0.26216438777296036,0.028953971777046884,0.25,1.0,consistent with chance
+longest_streak_member_red_w5,,next number is 4,0.2467116963186839,0.05147012422749399,0.2,1.0,consistent with chance
+lag_7_exact_colour,green,next number is 3,0.1572427255082878,-0.02321564723789204,0.35,1.0,consistent with chance
+lag_6_number,,next includes violet,-0.19231138694448385,-0.004116943818616598,0.4,1.0,consistent with chance
+pair_size_small_big_w10,,next includes green,-0.1805793104078526,0.01410466200704837,0.25,1.0,consistent with chance
+pair_size_small_big_w10,,next includes red,0.18057931040785316,-0.014104662007047672,0.25,1.0,consistent with chance
+share_number_1_w10,,next number is 4,0.04724555912615346,-0.13524004177307075,0.3,1.0,consistent with chance
+lag_8_member_green,,next is Big,-0.13696356726888637,0.026695794127209693,0.3,1.0,consistent with chance
+lag_8_member_red,,next is Big,0.13696356726888637,-0.026695794127209693,0.3,1.0,consistent with chance
+share_number_4_w10,,next includes violet,-0.13886593015017737,0.05350261341658907,0.25,1.0,consistent with chance
+longest_streak_exact_colour_w5,,next includes green,-0.10843485925203132,0.0710686267064542,0.4,1.0,consistent with chance
+longest_streak_exact_colour_w5,,next includes red,0.10843485925203154,-0.07106862670645425,0.4,1.0,consistent with chance
+lag_2_exact_colour,green,next number is 3,0.17588161767036206,-0.009817032953963266,0.25,1.0,consistent with chance
+lag_3_exact_colour,green,next number is 8,0.32368692037257424,0.11502853491243747,0.2,1.0,consistent with chance
+rounds_since_number_7_w10,,next number is 8,0.2237444842183418,0.034106805709526365,0.2,1.0,consistent with chance
+entropy_size_w5,,next includes green,-0.1594982618814316,-0.006193390776224587,0.35,1.0,consistent with chance
+entropy_size_w5,,next includes red,0.15949826188143246,0.006193390776225348,0.35,1.0,consistent with chance
+lag_9_exact_colour,red,next is Big,0.21735757586639418,0.04628983754342116,0.25,1.0,consistent with chance
+number_mean_w10,,next includes violet,0.22842131370351984,0.054223073613438436,0.25,1.0,consistent with chance
+lag_10_exact_colour,red,next includes green,-0.19494670478207315,0.007931045259935706,0.45,1.0,consistent with chance
+lag_10_exact_colour,red,next includes red,0.19494670478207315,-0.007931045259935661,0.45,1.0,consistent with chance
+after_last_size_small_w5,,next includes violet,0.20218734243563488,0.03369302825668454,0.3,1.0,consistent with chance
+longest_streak_exact_colour_w10,,next includes violet,-0.12375810255351725,0.031790407091201574,0.2,1.0,consistent with chance
+lag_1_exact_colour,red,next number is 3,0.12909944487358052,-0.007583754302318136,0.35,1.0,consistent with chance
+rounds_since_number_9_w10,,next includes violet,0.1647295259288912,-0.015400627420387093,0.25,1.0,consistent with chance
+lag_10_size,,next number is 3,-0.17700260809846075,-0.005101385628831544,0.35,1.0,consistent with chance
+lag_7_number,,next number is 4,-0.062157720041392285,0.050679287592044556,0.2,1.0,consistent with chance
+share_number_2_w5,,next is Big,-0.19021916009239356,0.0305271110089423,0.4,1.0,consistent with chance
+after_last_exact_colour_green_w5,,next includes green,-0.24962635586096754,-0.060310286236860036,0.25,1.0,consistent with chance
+after_last_exact_colour_green_w5,,next includes red,0.2496263558609676,0.06031028623686004,0.25,1.0,consistent with chance
+after_last_size_small_w10,,next includes violet,0.18656327877047335,0.04395945828800066,0.2,1.0,consistent with chance
+lag_1_number,,next includes green,-0.20118844506033334,0.013996093295633593,0.35,1.0,consistent with chance
+lag_1_number,,next includes red,0.20118844506033334,-0.013996093295633505,0.35,1.0,consistent with chance
+rate_mirror_ABA_size_w5,,next number is 1,0.05368854346080823,-0.04768108450378024,0.15,1.0,consistent with chance
+lag_5_number,,next includes violet,0.15411039236481552,-0.01682941315989108,0.35,1.0,consistent with chance
+number_mean_w5,,next includes green,-0.1818202025371634,0.014458024498695252,0.4,1.0,consistent with chance
+number_mean_w5,,next includes red,0.1818202025371646,-0.014458024498695498,0.4,1.0,consistent with chance
+entropy_exact_colour_w5,,next number is 8,-0.1001750378017447,0.095176310318244,0.3,1.0,consistent with chance
+share_member_green_w10,,next includes violet,-0.20794629512379345,-0.07768150214753772,0.4,1.0,consistent with chance
+share_member_red_w10,,next includes violet,0.20794629512379367,0.07768150214753772,0.4,1.0,consistent with chance
+lag_2_exact_colour,red,next is Big,-0.13533299049019157,0.022611116865232428,0.35,1.0,consistent with chance
+lag_10_member_green,,next includes green,0.1559759533155946,-0.02987243809736408,0.25,1.0,consistent with chance
+lag_10_member_green,,next includes red,-0.1559759533155946,0.029872438097364108,0.25,1.0,consistent with chance
+lag_10_member_red,,next includes green,-0.15597595331559483,0.029872438097364097,0.25,1.0,consistent with chance
+lag_10_member_red,,next includes red,0.1559759533155946,-0.029872438097364052,0.25,1.0,consistent with chance
+entropy_number_w10,,next number is 4,-0.11243982728491639,0.06846796972462152,0.3,1.0,consistent with chance
+share_exact_colour_green_violet_w10,,next number is 8,0.1688801323682996,0.04073973759796899,0.3,1.0,consistent with chance
+share_number_5_w10,,next number is 8,0.1688801323682996,0.04073973759796899,0.3,1.0,consistent with chance
+lag_4_member_green,,next number is 1,-0.25937623873498056,-0.06771592750820281,0.1,1.0,consistent with chance
+lag_4_member_red,,next number is 1,0.2593762387349806,0.06771592750820284,0.1,1.0,consistent with chance
+lag_7_exact_colour,red,next number is 8,0.1829534767323246,0.0018345794289604395,0.3,1.0,consistent with chance
+after_last_exact_colour_green_violet_w10,,next number is 8,0.049071180301212554,-0.07620690214632497,0.1,1.0,consistent with chance
+lag_3_size,,next number is 8,-0.2000816826662603,-0.023950168461620628,0.3,1.0,consistent with chance
+streak_exact_colour_w10,,next includes green,-0.14451832825402028,0.03315598883289199,0.25,1.0,consistent with chance
+streak_exact_colour_w10,,next includes red,0.14451832825402028,-0.033155988832891996,0.25,1.0,consistent with chance
+after_last_size_big_w10,,next number is 1,0.159155780078701,0.017359735400813377,0.15,1.0,consistent with chance
+longest_streak_member_violet_w5,,next number is 1,-0.1321103141325231,-0.00869309574566558,0.15,1.0,consistent with chance
+lag_3_member_green,,next includes violet,-0.22068985275727143,-0.020585754902681795,0.3,1.0,consistent with chance
+lag_3_member_red,,next includes violet,0.22068985275727152,0.020585754902681806,0.3,1.0,consistent with chance
+lag_2_exact_colour,red,next includes green,-0.1938916835823704,-0.01133027448729471,0.5,1.0,consistent with chance
+lag_2_exact_colour,red,next includes red,0.1938916835823704,0.01133027448729477,0.5,1.0,consistent with chance
+share_size_big_w10,,next is Big,-0.289212824211546,-0.16251248747658853,0.3,1.0,consistent with chance
+after_last_exact_colour_green_w10,,next includes green,-0.22395345449269163,-0.04836681603944532,0.4,1.0,consistent with chance
+after_last_exact_colour_green_w10,,next includes red,0.22395345449269138,0.04836681603944538,0.4,1.0,consistent with chance
+lag_1_exact_colour,green,next number is 1,-0.09851341054817479,0.013682754649751095,0.25,1.0,consistent with chance
+pair_size_big_big_w5,,next number is 3,0.16351748504193211,0.02456154608943826,0.5,1.0,consistent with chance
+share_member_violet_w5,,next number is 8,-0.12761065744542016,0.07482620747191837,0.3,1.0,consistent with chance
+pair_size_big_big_w10,,next is Big,-0.25022351367897727,-0.1277859430509643,0.3,1.0,consistent with chance
+lag_2_exact_colour,green,next includes violet,-0.1520912568311462,0.025239025046178375,0.3,1.0,consistent with chance
+hot_ties_w10,,next number is 8,0.1613587436920077,-0.01949507028803788,0.2,1.0,consistent with chance
+lag_5_number,,next is Big,-0.19394569075273196,-0.03750843633114877,0.3,1.0,consistent with chance
+lag_9_member_green,,next includes green,-0.14591298858555624,0.018713194702640105,0.4,1.0,consistent with chance
+lag_9_member_green,,next includes red,0.14591298858555624,-0.01871319470264006,0.4,1.0,consistent with chance
+lag_9_member_red,,next includes green,0.145912988585556,-0.018713194702640098,0.4,1.0,consistent with chance
+lag_9_member_red,,next includes red,-0.14591298858555612,0.01871319470264007,0.4,1.0,consistent with chance
+lag_6_exact_colour,red,next number is 3,0.17588161767036206,-0.0025946144735693954,0.4,1.0,consistent with chance
+longest_streak_member_violet_w5,,next number is 8,-0.1321103141325231,0.05758146197820948,0.35,1.0,consistent with chance
+lag_8_exact_colour,green,next number is 4,0.19810721293758182,0.011487906153837043,0.35,1.0,consistent with chance
+pair_size_small_big_w10,,next includes violet,-0.15269922405750616,0.0040535087860722845,0.25,1.0,consistent with chance
+share_number_9_w5,,next is Big,0.08119979429411499,-0.06826905277236225,0.4,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w10,,next number is 1,-0.19506630644455317,0.011461032669065865,0.2,1.0,consistent with chance
+lag_5_exact_colour,green,next is Big,0.1894661866862684,0.013897404464072139,0.25,1.0,consistent with chance
+rate_mirror_ABBA_size_w10,,next number is 1,-0.23669053416557542,0.0008040383299369278,0.3,1.0,consistent with chance
+pair_size_big_small_w10,,next number is 3,-0.1740122992212908,-9.207711292664179e-05,0.45,1.0,consistent with chance
+rate_ABB_exact_colour_w5,,next number is 4,-0.20814079896736393,-0.04104801217925142,0.35,1.0,consistent with chance
+rate_ABAB_size_w5,,next includes green,-0.24642931026760123,-0.007838367228167942,0.15,1.0,consistent with chance
+rate_ABAB_size_w5,,next includes red,0.2464293102676011,0.007838367228167886,0.15,1.0,consistent with chance
+share_number_6_w10,,next number is 1,-0.18333969940564218,-0.009747890170900494,0.15,1.0,consistent with chance
+rounds_since_number_8_w10,,next is Big,0.26065460804977425,0.060571259940538656,0.4,1.0,consistent with chance
+rounds_since_number_7_w10,,next number is 3,-0.21981077105020988,-0.060525227135059756,0.25,1.0,consistent with chance
+share_number_6_w10,,next number is 4,-0.12371791482634828,0.027824169138288994,0.5,1.0,consistent with chance
+lag_9_exact_colour,red,next number is 4,-0.17203036497735466,-0.019207718100410342,0.25,1.0,consistent with chance
+share_number_9_w10,,next includes green,-0.18571749884759833,-0.05139506985479916,0.35,1.0,consistent with chance
+share_number_9_w10,,next includes red,0.18571749884759714,0.05139506985479886,0.35,1.0,consistent with chance
+share_number_2_w5,,next includes violet,-0.17245262476601586,0.034046770082648344,0.4,1.0,consistent with chance
+lag_3_member_green,,next number is 8,0.2593762387349806,0.09175919654524758,0.2,1.0,consistent with chance
+lag_3_member_red,,next number is 8,-0.25937623873498056,-0.09175919654524758,0.2,1.0,consistent with chance
+share_member_green_w5,,next includes green,-0.22970588519551977,-0.05890391302790492,0.35,1.0,consistent with chance
+share_member_green_w5,,next includes red,0.2297058851955195,0.05890391302790486,0.35,1.0,consistent with chance
+share_member_red_w5,,next includes green,0.22970588519551935,0.058903913027904785,0.35,1.0,consistent with chance
+share_member_red_w5,,next includes red,-0.22970588519551885,-0.058903913027905055,0.35,1.0,consistent with chance
+rate_ABAB_size_w10,,next number is 3,-0.14505109155702642,0.001268633300521305,0.45,1.0,consistent with chance
+lag_6_exact_colour,red,next includes green,0.25660560061597804,0.03888521613999783,0.4,1.0,consistent with chance
+lag_6_exact_colour,red,next includes red,-0.25660560061597815,-0.03888521613999777,0.4,1.0,consistent with chance
+share_number_9_w5,,next number is 8,0.10846522890932815,-0.03522625435499635,0.4,1.0,consistent with chance
+rounds_since_number_8_w10,,next number is 3,-0.12162162162162173,0.005023382944916811,0.4,1.0,consistent with chance
+after_last_size_big_w5,,next number is 8,0.14921742740989227,0.008944435243278995,0.3,1.0,consistent with chance
+share_member_green_w5,,next number is 1,-0.20138075930878713,-0.05602795258624249,0.2,1.0,consistent with chance
+share_member_red_w5,,next number is 1,0.20138075930878693,0.056027952586242526,0.2,1.0,consistent with chance
+lag_3_exact_colour,red,next number is 4,-0.1366260102127946,0.044717931735051744,0.35,1.0,consistent with chance
+rate_ABB_size_w10,,next number is 1,-0.1492174274098922,0.03338680509821369,0.15,1.0,consistent with chance
+cold_ties_w10,,next is Big,0.21381344338776162,0.051535831880863046,0.4,1.0,consistent with chance
+distinct_numbers_w10,,next is Big,-0.2138134433877616,-0.0515358318808631,0.4,1.0,consistent with chance
+share_member_green_w10,,next number is 8,0.21643441798258428,0.10718631869694963,0.35,1.0,consistent with chance
+share_member_red_w10,,next number is 8,-0.21643441798258525,-0.10718631869694939,0.35,1.0,consistent with chance
+after_last_exact_colour_green_w5,,next number is 8,0.10579079018698888,-0.02555197526685317,0.25,1.0,consistent with chance
+pair_size_big_small_w10,,next includes green,-0.1441359119929449,0.03300101138419762,0.35,1.0,consistent with chance
+pair_size_big_small_w10,,next includes red,0.14413591199294618,-0.03300101138419691,0.35,1.0,consistent with chance
+pair_size_big_small_w10,,next includes violet,-0.11865502129709436,0.05644356414291411,0.3,1.0,consistent with chance
+share_size_big_w5,,next is Big,-0.22985114457527886,-0.12017925067699828,0.2,1.0,consistent with chance
+longest_streak_member_green_w5,,next includes green,-0.16982715678736746,-0.02609737428232849,0.35,1.0,consistent with chance
+longest_streak_member_green_w5,,next includes red,0.16982715678736746,0.02609737428232852,0.35,1.0,consistent with chance
+rate_mirror_ABA_size_w10,,next number is 3,-0.15655607277128752,-0.0017149264507755613,0.3,1.0,consistent with chance
+share_member_green_w10,,next number is 4,0.1482301374505104,-0.014510378711278993,0.35,1.0,consistent with chance
+share_member_red_w10,,next number is 4,-0.14823013745051095,0.014510378711278934,0.35,1.0,consistent with chance
+rate_ABAB_exact_colour_w10,,next number is 8,-0.2593762387349806,-0.1041823766443509,0.1,1.0,consistent with chance
+rate_mirror_ABA_number_w5,,next includes violet,0.13872296587396046,-0.01260811530007985,0.15,1.0,consistent with chance
+longest_streak_member_red_w5,,next number is 8,-0.24035228534884984,-0.10151343905034797,0.3,1.0,consistent with chance
+lag_9_size,,next is Big,0.14978617237881953,0.00027351692759778744,0.45,1.0,consistent with chance
+lag_7_exact_colour,red,next is Big,0.17910620335162067,0.017326515770692,0.4,1.0,consistent with chance
+number_mean_w5,,next number is 4,-0.06013133280976734,0.10591343209115132,0.35,1.0,consistent with chance
+lag_5_exact_colour,red,next includes green,0.2101373571027543,0.05708933141303316,0.45,1.0,consistent with chance
+lag_5_exact_colour,red,next includes red,-0.2101373571027542,-0.05708933141303313,0.45,1.0,consistent with chance
+lag_10_exact_colour,red,next number is 8,0.06373368692776014,-0.027634629583908533,0.3,1.0,consistent with chance
+lag_9_exact_colour,green,next includes green,-0.14169568340005298,-0.0005782306861064762,0.25,1.0,consistent with chance
+lag_9_exact_colour,green,next includes red,0.1416956834000531,0.0005782306861065005,0.25,1.0,consistent with chance
+pair_size_big_small_w5,,next number is 3,-0.1553572529459383,0.014860525354606002,0.45,1.0,consistent with chance
+share_exact_colour_green_w5,,next number is 1,-0.18280093920644475,-0.05844995006323309,0.25,1.0,consistent with chance
+rate_ABBB_exact_colour_w10,,next number is 1,0.17280723692301397,0.005859639779616396,0.2,1.0,consistent with chance
+streak_exact_colour_w10,,next number is 8,0.08084520834544441,-0.059169677576549756,0.35,1.0,consistent with chance
+rounds_since_number_8_w10,,next number is 8,-0.04541448921171928,0.15200083005209067,0.35,1.0,consistent with chance
+lag_4_member_green,,next includes green,-0.19799498746867156,-0.008283830687830854,0.35,1.0,consistent with chance
+lag_4_member_green,,next includes red,0.19799498746867178,0.008283830687830887,0.35,1.0,consistent with chance
+lag_4_member_red,,next includes green,0.19799498746867167,0.008283830687830892,0.35,1.0,consistent with chance
+lag_4_member_red,,next includes red,-0.19799498746867156,-0.008283830687830845,0.35,1.0,consistent with chance
+lag_8_number,,next number is 3,0.22596922689443352,0.0629155580599646,0.4,1.0,consistent with chance
+lag_8_exact_colour,red,next number is 4,-0.17203036497735466,0.0018585563798629644,0.4,1.0,consistent with chance
+lag_4_exact_colour,green,next number is 3,0.22963966338592287,0.04225532325368225,0.45,1.0,consistent with chance
+rounds_since_number_4_w10,,next number is 3,-0.16017907705452353,-0.02033761924197487,0.35,1.0,consistent with chance
+lag_1_member_green,,next is Big,0.17318361304450922,0.00491278943869187,0.45,1.0,consistent with chance
+lag_1_member_red,,next is Big,-0.1731836130445091,-0.004912789438691894,0.45,1.0,consistent with chance
+lag_8_size,,next number is 3,0.22963966338592287,0.06972137180552714,0.45,1.0,consistent with chance
+number_std_w10,,next includes violet,-0.1267438331019239,0.01971464075312522,0.3,1.0,consistent with chance
+share_number_9_w10,,next number is 3,-0.08183170883849739,0.029448309004239302,0.35,1.0,consistent with chance
+lag_6_exact_colour,red,next number is 4,0.11396057645963792,-0.046711309989906295,0.4,1.0,consistent with chance
+after_last_exact_colour_green_w10,,next is Big,0.09150180217433547,-0.01868275856692605,0.4,1.0,consistent with chance
+rate_ABB_exact_colour_w5,,next number is 1,0.16123387813255552,0.005599340315079138,0.25,1.0,consistent with chance
+lag_4_exact_colour,green,next number is 1,-0.2000816826662603,-0.03042861966414349,0.2,1.0,consistent with chance
+lag_3_exact_colour,green,next number is 3,-0.20100756305184245,-0.05972637640542348,0.4,1.0,consistent with chance
+rate_mirror_ABA_number_w5,,next number is 1,-0.03850903945341028,-0.08782101484150372,0.1,1.0,consistent with chance
+lag_3_size,,next number is 4,-0.15430334996209194,-0.0010130916211864383,0.45,1.0,consistent with chance
+longest_streak_member_green_w5,,next number is 1,-0.17683087972558653,-0.07139592728133848,0.25,1.0,consistent with chance
+lag_5_size,,next is Big,-0.20675476728754555,-0.05978038156463046,0.45,1.0,consistent with chance
+lag_8_exact_colour,red,next number is 1,-0.07789672846726242,0.023430055766373754,0.15,1.0,consistent with chance
+rounds_since_number_6_w10,,next number is 3,-0.1453973844897827,-0.008905757958630734,0.3,1.0,consistent with chance
+longest_streak_size_w5,,next number is 3,0.13837667696692785,0.011955089457665323,0.4,1.0,consistent with chance
+longest_streak_member_red_w10,,next includes green,0.28167469834098613,0.10927897952260941,0.45,1.0,consistent with chance
+longest_streak_member_red_w10,,next includes red,-0.28167469834098613,-0.10927897952260932,0.45,1.0,consistent with chance
+longest_streak_size_w10,,next number is 8,-0.11010873508892362,0.011980937792667993,0.35,1.0,consistent with chance
+lag_8_size,,next is Big,-0.17118419700436507,-0.06934362644927647,0.4,1.0,consistent with chance
+after_last_exact_colour_red_w10,,next includes violet,0.18916111230093358,0.06683575852800949,0.4,1.0,consistent with chance
+rate_ABB_size_w10,,next number is 4,0.15866642214739854,0.03650577631362018,0.45,1.0,consistent with chance
+lag_6_number,,next includes green,0.18813474605212652,0.05882220467817341,0.45,1.0,consistent with chance
+lag_6_number,,next includes red,-0.18813474605212632,-0.05882220467817338,0.45,1.0,consistent with chance
+lag_6_member_green,,next number is 8,-0.09851341054817479,0.054908871456892265,0.4,1.0,consistent with chance
+lag_6_member_red,,next number is 8,0.09851341054817479,-0.054908871456892244,0.4,1.0,consistent with chance
+entropy_size_w10,,next is Big,-0.25975218791233284,-0.1287648794930109,0.25,1.0,consistent with chance
+rounds_since_number_1_w10,,next includes green,0.12119357448701651,-0.009396510379134918,0.45,1.0,consistent with chance
+rounds_since_number_1_w10,,next includes red,-0.12119357448701625,0.009396510379135022,0.45,1.0,consistent with chance
+lag_1_size,,next number is 1,-0.18077538151554678,-0.05025165918893677,0.2,1.0,consistent with chance
+streak_exact_colour_w10,,next is Big,0.1210455065337606,-0.031493628302947003,0.45,1.0,consistent with chance
+share_number_6_w10,,next number is 3,0.12274756325774579,-0.007256179381920047,0.4,1.0,consistent with chance
+share_number_1_w10,,next includes green,-0.06883609896924192,0.04435314872384842,0.5,1.0,consistent with chance
+share_number_1_w10,,next includes red,0.06883609896924192,-0.04435314872384851,0.5,1.0,consistent with chance
+lag_2_member_green,,next number is 4,-0.09460945407607455,0.03294131285670847,0.4,1.0,consistent with chance
+lag_2_member_red,,next number is 4,0.09460945407607455,-0.03294131285670844,0.4,1.0,consistent with chance
+share_exact_colour_red_violet_w10,,next includes violet,0.06021559415176468,-0.04663596985540788,0.4,1.0,consistent with chance
+share_number_0_w10,,next includes violet,0.06021559415176468,-0.04663596985540788,0.4,1.0,consistent with chance
+rounds_since_number_6_w10,,next number is 1,0.17578868260211006,0.06383602052846765,0.2,1.0,consistent with chance
+share_member_violet_w10,,next includes violet,-0.05645778856196401,-0.13595873273021958,0.35,1.0,consistent with chance
+rate_ABB_number_w10,,next number is 3,-0.19094065395649332,-0.04608609057380396,0.55,1.0,consistent with chance
+rounds_since_number_2_w10,,next includes violet,0.08527405783927845,-0.06796692227345309,0.4,1.0,consistent with chance
+entropy_number_w10,,next number is 3,0.1537997437808158,0.0622311280043927,0.45,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w5,,next number is 4,-0.09134147903669085,0.04199567582723982,0.3,1.0,consistent with chance
+rate_ABB_size_w10,,next number is 8,-0.1492174274098922,-0.00446282066967376,0.45,1.0,consistent with chance
+rounds_since_number_9_w10,,next number is 1,-0.06256885312956463,0.019995037614516285,0.15,1.0,consistent with chance
+pair_size_small_big_w5,,next number is 3,-0.11859297582504702,0.007459474133539516,0.4,1.0,consistent with chance
+lag_9_exact_colour,red,next includes green,0.10886634163154739,-0.023689655042417563,0.35,1.0,consistent with chance
+lag_9_exact_colour,red,next includes red,-0.10886634163154739,0.023689655042417566,0.35,1.0,consistent with chance
+lag_10_exact_colour,green,next includes violet,-0.20001902768532512,-0.036347922503723776,0.35,1.0,consistent with chance
+entropy_exact_colour_w10,,next number is 3,-0.09671865143411108,0.017839254290133583,0.4,1.0,consistent with chance
+after_last_exact_colour_red_w10,,next number is 8,0.03500700210070018,-0.0942787451089724,0.4,1.0,consistent with chance
+lag_3_size,,next is Big,-0.17118419700436507,-0.031300635061043316,0.3,1.0,consistent with chance
+last_number_is_hot_w5,,next includes green,-0.2101373571027542,-0.049643045044527524,0.35,1.0,consistent with chance
+last_number_is_hot_w5,,next includes red,0.2101373571027544,0.049643045044527566,0.35,1.0,consistent with chance
+lag_7_size,,next number is 4,-0.01911448499748383,0.08317449136763463,0.25,1.0,consistent with chance
+entropy_size_w5,,next number is 1,0.1250904583276623,0.006937201347387467,0.25,1.0,consistent with chance
+after_last_exact_colour_green_violet_w10,,next number is 1,0.049071180301212554,-0.03132445417244938,0.15,1.0,consistent with chance
+share_number_3_w10,,next number is 1,-0.14619957418529828,-0.03402894973342985,0.2,1.0,consistent with chance
+number_std_w10,,next includes green,-0.055637783908708924,0.07673087297959258,0.45,1.0,consistent with chance
+number_std_w10,,next includes red,0.055637783908710256,-0.07673087297959157,0.45,1.0,consistent with chance
+lag_7_member_green,,next includes green,0.055346306015210914,-0.04574491066228333,0.35,1.0,consistent with chance
+lag_7_member_green,,next includes red,-0.055346306015210914,0.04574491066228335,0.35,1.0,consistent with chance
+lag_7_member_red,,next includes green,-0.055346306015211136,0.0457449106622833,0.35,1.0,consistent with chance
+lag_7_member_red,,next includes red,0.055346306015211136,-0.04574491066228331,0.35,1.0,consistent with chance
+entropy_exact_colour_w10,,next is Big,-0.07899218082546376,0.038653485240463636,0.6,1.0,consistent with chance
+longest_streak_member_green_w10,,next includes violet,-0.1767125390830817,-0.05637007604659829,0.45,1.0,consistent with chance
+share_number_3_w5,,next number is 8,-0.15398020123051603,0.011352459867180425,0.35,1.0,consistent with chance
+lag_10_size,,next number is 4,0.13380139498238697,0.010483055549320604,0.4,1.0,consistent with chance
+lag_1_exact_colour,green,next includes violet,0.11241527678823852,-0.030215630521886278,0.5,1.0,consistent with chance
+share_exact_colour_green_w10,,next includes violet,-0.12458776944911507,-0.007211875485740314,0.3,1.0,consistent with chance
+share_exact_colour_red_w5,,next number is 1,0.2127734929108753,0.054028829558118475,0.25,1.0,consistent with chance
+streak_member_green_w10,,next number is 3,-0.14927443131214824,-0.02946493291185623,0.45,1.0,consistent with chance
+cold_ties_w10,,next number is 4,0.07460470969529912,-0.06753163912489113,0.45,1.0,consistent with chance
+distinct_numbers_w10,,next number is 4,-0.07460470969529921,0.06753163912489084,0.45,1.0,consistent with chance
+lag_1_size,,next number is 8,-0.18077538151554678,-0.042516597283182286,0.25,1.0,consistent with chance
+streak_member_red_w10,,next number is 1,0.2031080125998887,0.04548926848433099,0.25,1.0,consistent with chance
+after_last_exact_colour_green_w10,,next number is 8,0.10694815798662469,-0.021561589365645246,0.3,1.0,consistent with chance
+lag_8_exact_colour,green,next includes violet,-0.06207487066096292,0.0218179181462933,0.45,1.0,consistent with chance
+share_number_4_w5,,next includes violet,-0.08870423795234345,0.021880487640841256,0.35,1.0,consistent with chance
+lag_5_member_green,,next number is 8,0.16123387813255557,0.00809899439317495,0.4,1.0,consistent with chance
+lag_5_member_red,,next number is 8,-0.16123387813255552,-0.00809899439317491,0.4,1.0,consistent with chance
+cold_ties_w10,,next includes violet,-0.08225108225108232,0.05160182193134499,0.5,1.0,consistent with chance
+distinct_numbers_w10,,next includes violet,0.082251082251082,-0.051601821931344785,0.5,1.0,consistent with chance
+after_last_size_small_w5,,next number is 4,-0.22605944828052135,-0.0791099244488855,0.35,1.0,consistent with chance
+rounds_since_number_9_w10,,next is Big,-0.07955469492772768,0.0535878424683236,0.45,1.0,consistent with chance
+last_number_is_hot_w10,,next number is 1,0.1569569852658062,0.04868333700593329,0.25,1.0,consistent with chance
+longest_streak_number_w10,,next number is 3,-0.21350420507344947,-0.056663701455617894,0.5,1.0,consistent with chance
+longest_streak_exact_colour_w5,,next number is 8,0.02888557258759079,-0.08592587917704489,0.4,1.0,consistent with chance
+lag_4_member_green,,next includes violet,0.08893471678278111,-0.042469590319381995,0.45,1.0,consistent with chance
+lag_4_member_red,,next includes violet,-0.08893471678278105,0.042469590319382,0.45,1.0,consistent with chance
+share_number_1_w10,,next number is 1,0.03500700210070029,-0.03594578734943776,0.3,1.0,consistent with chance
+lag_8_number,,next includes violet,-0.14272976241018343,0.004601302646490916,0.5,1.0,consistent with chance
+share_exact_colour_red_w5,,next number is 4,-0.06381328202018219,0.05100850248274372,0.35,1.0,consistent with chance
+share_member_green_w10,,next number is 1,0.022612551132508842,-0.06478762937284115,0.25,1.0,consistent with chance
+share_member_red_w10,,next number is 1,-0.022612551132509588,0.0647876293728408,0.25,1.0,consistent with chance
+lag_9_member_green,,next number is 4,0.11396057645963792,-0.020589027663350287,0.35,1.0,consistent with chance
+lag_9_member_red,,next number is 4,-0.11396057645963796,0.020589027663350298,0.35,1.0,consistent with chance
+lag_3_exact_colour,green,next includes violet,-0.1520912568311462,-0.021590878191461188,0.45,1.0,consistent with chance
+streak_member_green_w10,,next number is 8,0.12840169383576228,0.020349218752785118,0.4,1.0,consistent with chance
+longest_streak_number_w10,,next number is 8,0.15695698526580634,0.028165225313873773,0.3,1.0,consistent with chance
+share_number_7_w10,,next is Big,-0.2261441277720514,-0.13404772653100783,0.6,1.0,consistent with chance
+cold_ties_w10,,next number is 3,-0.1480391313659483,-0.05775367605106698,0.45,1.0,consistent with chance
+distinct_numbers_w10,,next number is 3,0.14803913136594768,0.05775367605106711,0.45,1.0,consistent with chance
+share_number_2_w10,,next number is 4,-0.20578861822859323,-0.05025951729312065,0.45,1.0,consistent with chance
+share_number_3_w5,,next number is 4,0.1222424467197703,-0.0032714398068495643,0.35,1.0,consistent with chance
+lag_1_exact_colour,green,next number is 3,-0.07537783614444096,0.03653988247240176,0.45,1.0,consistent with chance
+rounds_since_number_3_w10,,next number is 4,-0.038288499366781324,0.03590893078328875,0.35,1.0,consistent with chance
+rate_mirror_ABA_number_w10,,next is Big,0.10703564115707025,-0.03823132425718958,0.45,1.0,consistent with chance
+lag_4_member_green,,next number is 8,0.16123387813255557,0.04625380801594354,0.4,1.0,consistent with chance
+lag_4_member_red,,next number is 8,-0.16123387813255552,-0.04625380801594349,0.4,1.0,consistent with chance
+entropy_number_w5,,next includes green,0.07945422943876004,-0.022174931349404535,0.45,1.0,consistent with chance
+entropy_number_w5,,next includes red,-0.07945422943875846,0.022174931349404268,0.45,1.0,consistent with chance
+hot_count_w10,,next is Big,-0.10482848367219193,0.01899035263965205,0.5,1.0,consistent with chance
+rate_ABB_exact_colour_w10,,next includes green,0.1528556959106658,0.010635377261827988,0.55,1.0,consistent with chance
+rate_ABB_exact_colour_w10,,next includes red,-0.15285569591066622,-0.010635377261827911,0.55,1.0,consistent with chance
+share_exact_colour_red_w10,,next number is 3,0.10594836210330177,-0.009578887977721088,0.45,1.0,consistent with chance
+streak_member_green_w10,,next number is 4,0.07254055512597624,-0.03250619770032254,0.55,1.0,consistent with chance
+rounds_since_number_5_w10,,next is Big,0.11353931284195314,0.01416565155811896,0.4,1.0,consistent with chance
+share_member_violet_w10,,next number is 8,-0.06189844605901716,0.03810861630136547,0.4,1.0,consistent with chance
+lag_9_size,,next number is 1,0.08574929257125442,-0.02714981037256452,0.35,1.0,consistent with chance
+lag_6_size,,next includes green,0.16350382386265747,0.07714708585542637,0.45,1.0,consistent with chance
+lag_6_size,,next includes red,-0.16350382386265758,-0.07714708585542632,0.45,1.0,consistent with chance
+lag_2_member_green,,next number is 8,0.11917286644580194,0.013720944630121853,0.35,1.0,consistent with chance
+lag_2_member_red,,next number is 8,-0.11917286644580186,-0.01372094463012182,0.35,1.0,consistent with chance
+lag_7_member_green,,next number is 8,-0.09851341054817479,0.03791499320891267,0.5,1.0,consistent with chance
+lag_7_member_red,,next number is 8,0.09851341054817479,-0.03791499320891263,0.5,1.0,consistent with chance
+share_number_8_w10,,next number is 8,-0.10108106728626483,-0.23961459196036952,0.3,1.0,consistent with chance
+share_number_4_w5,,next number is 3,0.1586103171436288,0.03787354721941487,0.45,1.0,consistent with chance
+lag_9_member_green,,next number is 8,-0.09851341054817479,-0.025583952184192703,0.35,1.0,consistent with chance
+lag_9_member_red,,next number is 8,0.09851341054817479,0.025583952184192727,0.35,1.0,consistent with chance
+entropy_number_w10,,next is Big,-0.16127045791307673,-0.0501338660299878,0.65,1.0,consistent with chance
+longest_streak_exact_colour_w5,,next number is 1,0.17331343552554457,0.028518523157453686,0.25,1.0,consistent with chance
+lag_9_size,,next number is 4,-0.15430334996209194,-0.028996631041473556,0.6,1.0,consistent with chance
+longest_streak_member_green_w10,,next number is 4,0.1419007662955947,0.008878791453686965,0.4,1.0,consistent with chance
+rounds_since_number_5_w10,,next number is 3,0.10830960142188147,0.006866859610082153,0.55,1.0,consistent with chance
+after_last_exact_colour_red_violet_w10,,next number is 3,0.21821789023599242,0.0635172766218062,0.35,1.0,consistent with chance
+lag_8_size,,next number is 8,-0.2000816826662603,-0.10207419512709692,0.2,1.0,consistent with chance
+lag_2_exact_colour,green,next is Big,-0.13696356726888637,-0.04629045309059029,0.55,1.0,consistent with chance
+lag_7_exact_colour,green,next includes violet,0.07586928636339922,-0.02454939773464269,0.45,1.0,consistent with chance
+share_exact_colour_green_w10,,next includes green,-0.1951704554545563,-0.07580535177139615,0.5,1.0,consistent with chance
+share_exact_colour_green_w10,,next includes red,0.1951704554545553,0.07580535177139602,0.5,1.0,consistent with chance
+entropy_number_w10,,next includes violet,0.0566064618161295,-0.05933674902606094,0.6,1.0,consistent with chance
+share_member_violet_w5,,next is Big,-0.10918004903242971,0.009043891653105396,0.55,1.0,consistent with chance
+last_number_is_hot_w5,,next number is 1,-0.2053641023227827,-0.06535592440143445,0.2,1.0,consistent with chance
+rate_ABB_exact_colour_w5,,next number is 8,-0.11917286644580183,0.016065667617253494,0.4,1.0,consistent with chance
+streak_size_w10,,next number is 8,-0.07430847145148953,0.07692743860492693,0.55,1.0,consistent with chance
+lag_6_exact_colour,green,next number is 3,-0.10482848367219177,0.008761806453465868,0.5,1.0,consistent with chance
+rate_ABAB_size_w5,,next number is 1,0.07842072464816424,-0.01981088399035953,0.1,1.0,consistent with chance
+lag_2_number,,next is Big,0.09961404611731242,-0.033977693308381636,0.55,1.0,consistent with chance
+number_std_w5,,next number is 8,0.06897364754297258,-0.04443861269941778,0.5,1.0,consistent with chance
+lag_3_exact_colour,red,next number is 8,-0.18077538151554678,-0.06661353071374787,0.45,1.0,consistent with chance
+share_size_big_w10,,next number is 1,-0.06996442505848911,0.020298358980389557,0.25,1.0,consistent with chance
+share_number_8_w5,,next number is 8,0.009213166547046375,-0.11808595100361535,0.4,1.0,consistent with chance
+hot_ties_w10,,next is Big,0.1476410317523238,0.01401754365795426,0.8,1.0,consistent with chance
+lag_5_member_green,,next includes violet,0.08893471678278111,-0.00942917721605606,0.35,1.0,consistent with chance
+lag_5_member_red,,next includes violet,-0.08893471678278105,0.009429177216056081,0.35,1.0,consistent with chance
+share_exact_colour_red_w10,,next number is 1,0.0065936613950507705,0.09758811060991593,0.2,1.0,consistent with chance
+hot_count_w10,,next number is 8,-0.1400280084028011,-0.028675416520835162,0.35,1.0,consistent with chance
+share_exact_colour_green_violet_w10,,next includes green,-0.1433972474030467,-0.029345197859603395,0.55,1.0,consistent with chance
+share_exact_colour_green_violet_w10,,next includes red,0.14339724740304652,0.02934519785960314,0.55,1.0,consistent with chance
+share_number_5_w10,,next includes green,-0.1433972474030467,-0.029345197859603395,0.55,1.0,consistent with chance
+share_number_5_w10,,next includes red,0.14339724740304652,0.02934519785960314,0.55,1.0,consistent with chance
+after_last_exact_colour_red_w5,,next number is 4,-0.14987266233254518,-0.04301657019790159,0.45,1.0,consistent with chance
+lag_5_member_green,,next number is 4,0.09460945407607455,-0.007891378856434875,0.45,1.0,consistent with chance
+lag_5_member_red,,next number is 4,-0.09460945407607455,0.007891378856434874,0.45,1.0,consistent with chance
+hot_count_w5,,next includes green,-0.06675015657623459,0.026122557562096464,0.6,1.0,consistent with chance
+hot_count_w5,,next includes red,0.06675015657623459,-0.02612255756209651,0.6,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w5,,next number is 8,0.1305262003256995,0.04510357778928805,0.35,1.0,consistent with chance
+lag_4_size,,next number is 4,0.15430334996209188,0.033376686101104565,0.6,1.0,consistent with chance
+share_number_8_w10,,next number is 4,0.1515770260053325,0.03686130500596271,0.4,1.0,consistent with chance
+rate_ABB_number_w10,,next includes green,-0.14201926382463348,-0.020461513541163,0.5,1.0,consistent with chance
+rate_ABB_number_w10,,next includes red,0.14201926382463348,0.020461513541163014,0.5,1.0,consistent with chance
+share_number_9_w5,,next number is 1,0.10846522890932815,0.045328461703961306,0.2,1.0,consistent with chance
+longest_streak_number_w10,,next number is 1,0.15695698526580634,0.02038263671336195,0.25,1.0,consistent with chance
+lag_8_exact_colour,green,next number is 8,0.13211031413252305,0.029708805794529582,0.4,1.0,consistent with chance
+lag_8_exact_colour,green,next includes green,-0.14169568340005298,-0.0331401708216086,0.55,1.0,consistent with chance
+lag_8_exact_colour,green,next includes red,0.1416956834000531,0.03314017082160865,0.55,1.0,consistent with chance
+lag_9_number,,next number is 4,-0.1534601559455287,-0.03238861110815096,0.45,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w5,,next includes violet,0.052244534704482204,-0.04735484831125991,0.45,1.0,consistent with chance
+lag_1_exact_colour,red,next number is 8,0.10846522890932811,-0.014204448485774351,0.5,1.0,consistent with chance
+share_number_9_w5,,next number is 3,8.958073510310952e-17,0.07910876863685977,0.5,1.0,consistent with chance
+rounds_since_number_2_w10,,next includes green,0.09644893517834746,-0.03823882980676422,0.6,1.0,consistent with chance
+rounds_since_number_2_w10,,next includes red,-0.09644893517834721,0.0382388298067643,0.6,1.0,consistent with chance
+lag_7_member_green,,next is Big,-0.13696356726888637,-0.01889782666531243,0.5,1.0,consistent with chance
+lag_7_member_red,,next is Big,0.13696356726888637,0.018897826665312402,0.5,1.0,consistent with chance
+lag_7_number,,next number is 3,0.09136326071794396,-0.0034228334237114675,0.45,1.0,consistent with chance
+lag_7_member_green,,next number is 3,0.05025189076296058,-0.043081909222731495,0.6,1.0,consistent with chance
+lag_7_member_red,,next number is 3,-0.050251890762960646,0.0430819092227315,0.6,1.0,consistent with chance
+lag_3_member_green,,next number is 1,-0.16123387813255552,-0.060301444483261614,0.3,1.0,consistent with chance
+lag_3_member_red,,next number is 1,0.16123387813255557,0.06030144448326162,0.3,1.0,consistent with chance
+streak_size_w10,,next is Big,0.015894053676646522,0.09557279087991824,0.45,1.0,consistent with chance
+longest_streak_member_green_w5,,next number is 3,0.09904510364835642,-0.021296046297032974,0.6,1.0,consistent with chance
+number_mean_w10,,next number is 1,-0.09801653753245639,0.0019352746516657139,0.3,1.0,consistent with chance
+lag_7_exact_colour,green,next includes green,0.06822384756298853,-0.028916175686426442,0.55,1.0,consistent with chance
+lag_7_exact_colour,green,next includes red,-0.06822384756298841,0.028916175686426467,0.55,1.0,consistent with chance
+lag_3_size,,next includes green,-0.1430658458798255,0.016093186067432208,0.75,1.0,consistent with chance
+lag_3_size,,next includes red,0.14306584587982538,-0.01609318606743219,0.75,1.0,consistent with chance
+after_last_size_big_w5,,next number is 1,0.058782622919048476,-0.038339580413364195,0.2,1.0,consistent with chance
+entropy_exact_colour_w10,,next number is 8,-0.02245747116771059,0.06101258036697653,0.4,1.0,consistent with chance
+lag_8_exact_colour,green,next is Big,-0.0989010989010988,0.005284369325755387,0.55,1.0,consistent with chance
+number_mean_w10,,next number is 4,-0.019531780798536055,0.07309489551707278,0.45,1.0,consistent with chance
+share_number_7_w10,,next number is 3,0.1961161351381839,0.08703259121907896,0.45,1.0,consistent with chance
+after_last_size_small_w10,,next number is 1,0.0684571908793482,-0.013294267210780872,0.3,1.0,consistent with chance
+pair_size_small_small_w5,,next includes violet,-0.07672157539313473,-0.003021745669155294,0.5,1.0,consistent with chance
+share_number_8_w10,,next number is 1,-0.026206202629772492,0.09621999634076543,0.15,1.0,consistent with chance
+number_mean_w5,,next is Big,-0.24444348945494987,-0.13670321111003397,0.8,1.0,consistent with chance
+after_last_size_small_w10,,next is Big,0.05124877228630444,0.14637874982230914,0.45,1.0,consistent with chance
+lag_10_size,,next number is 1,-0.07789672846726242,0.06358148294389546,0.35,1.0,consistent with chance
+last_number_previous_gap_w10,,next includes violet,-0.14422850341945265,-0.05302338700945393,0.6,1.0,consistent with chance
+longest_streak_size_w10,,next is Big,0.17401923573223715,0.06621981253516211,0.6,1.0,consistent with chance
+lag_3_exact_colour,red,next number is 3,0.12909944487358052,0.020286284302651888,0.4,1.0,consistent with chance
+rounds_since_number_2_w10,,next number is 3,0.15762812492341313,0.02948093607176756,0.65,1.0,consistent with chance
+lag_5_size,,next number is 8,-0.07789672846726242,0.00037843232226794643,0.5,1.0,consistent with chance
+lag_8_size,,next includes violet,-0.10744306187005066,0.013872068348386288,0.5,1.0,consistent with chance
+lag_8_size,,next includes green,0.16350382386265747,0.030340604544896677,0.6,1.0,consistent with chance
+lag_8_size,,next includes red,-0.16350382386265758,-0.03034060454489665,0.6,1.0,consistent with chance
+lag_1_member_green,,next includes violet,0.042820419191709425,-0.05653429980148164,0.55,1.0,consistent with chance
+lag_1_member_red,,next includes violet,-0.04282041919170935,0.05653429980148167,0.55,1.0,consistent with chance
+number_mean_w10,,next is Big,-0.2762742073601914,-0.18503655857856272,0.5,1.0,consistent with chance
+share_exact_colour_green_violet_w5,,next number is 4,0.0,0.08039638610883622,0.5,1.0,consistent with chance
+share_number_5_w5,,next number is 4,0.0,0.08039638610883622,0.5,1.0,consistent with chance
+after_last_exact_colour_green_violet_w10,,next number is 3,-0.025031308716087965,0.10027365978512989,0.3,1.0,consistent with chance
+rate_ABBB_size_w10,,next includes violet,0.08494119857293768,-0.03464900937399522,0.55,1.0,consistent with chance
+entropy_size_w5,,next includes violet,-0.08886944720397139,0.01671279460418317,0.55,1.0,consistent with chance
+pair_size_small_small_w5,,next number is 3,0.05552699962688633,-0.03914193645396079,0.65,1.0,consistent with chance
+share_number_2_w10,,next number is 8,0.13723275692966874,0.028767808357495414,0.55,1.0,consistent with chance
+lag_9_exact_colour,red,next number is 1,-0.07789672846726242,0.02375572021669346,0.4,1.0,consistent with chance
+lag_2_number,,next includes green,-0.11515182234447442,0.000562428874876253,0.6,1.0,consistent with chance
+lag_2_number,,next includes red,0.11515182234447427,-0.0005624288748762682,0.6,1.0,consistent with chance
+share_number_4_w5,,next is Big,0.02494031856139811,-0.03930099661339673,0.5,1.0,consistent with chance
+share_exact_colour_red_violet_w10,,next number is 3,-0.07225245762886344,0.024236825896247403,0.65,1.0,consistent with chance
+share_number_0_w10,,next number is 3,-0.07225245762886344,0.024236825896247403,0.65,1.0,consistent with chance
+lag_7_size,,next includes green,-0.09367568931086624,-0.0063303847610662965,0.45,1.0,consistent with chance
+lag_7_size,,next includes red,0.09367568931086635,0.006330384761066313,0.45,1.0,consistent with chance
+lag_6_number,,next number is 3,0.12336831292518255,0.005613134912652423,0.6,1.0,consistent with chance
+lag_2_exact_colour,red,next number is 3,-0.1290994448735806,-0.010903293236178727,0.6,1.0,consistent with chance
+lag_1_number,,next number is 8,-0.17455789895961643,-0.07464438736093452,0.3,1.0,consistent with chance
+number_mean_w10,,next number is 8,-0.03223362643684773,-0.12595062831618944,0.45,1.0,consistent with chance
+lag_7_size,,next number is 3,0.07585826061362602,0.001413651229556777,0.4,1.0,consistent with chance
+rate_ABB_size_w5,,next number is 4,0.11396057645963797,0.015454921043508625,0.6,1.0,consistent with chance
+number_std_w10,,next number is 8,0.05299932651982565,-0.0688473054079285,0.5,1.0,consistent with chance
+share_number_2_w10,,next includes violet,-0.04059962698807493,0.06976548564406566,0.65,1.0,consistent with chance
+pair_size_big_small_w10,,next is Big,0.07628240831938836,-0.03871355057999334,0.65,1.0,consistent with chance
+lag_3_exact_colour,green,next number is 4,-0.18993429409939658,-0.06538384060004082,0.45,1.0,consistent with chance
+lag_9_exact_colour,green,next number is 1,-0.16146816171752817,-0.07779546430091429,0.3,1.0,consistent with chance
+share_exact_colour_red_w10,,next includes violet,0.18279223826758545,0.10487173593369847,0.5,1.0,consistent with chance
+lag_4_number,,next is Big,-0.16464327284364522,-0.08026786462267556,0.6,1.0,consistent with chance
+pair_size_big_small_w5,,next includes green,-0.1192563910330433,-0.006115622955280899,0.6,1.0,consistent with chance
+pair_size_big_small_w5,,next includes red,0.11925639103304299,0.006115622955280979,0.6,1.0,consistent with chance
+hot_ties_w5,,next includes green,-0.1297359574217696,-0.03535276459505759,0.6,1.0,consistent with chance
+hot_ties_w5,,next includes red,0.1297359574217696,0.03535276459505757,0.6,1.0,consistent with chance
+lag_4_exact_colour,red,next includes green,0.10886634163154739,-2.328003202531348e-05,0.5,1.0,consistent with chance
+lag_4_exact_colour,red,next includes red,-0.10886634163154739,2.3280032025332907e-05,0.5,1.0,consistent with chance
+share_number_1_w5,,next includes green,-0.10427750496113268,0.00352495315424707,0.55,1.0,consistent with chance
+share_number_1_w5,,next includes red,0.10427750496113268,-0.00352495315424726,0.55,1.0,consistent with chance
+rounds_since_number_3_w10,,next number is 3,0.19339443594231834,0.11964348292389373,0.55,1.0,consistent with chance
+streak_exact_colour_w10,,next number is 3,-0.14433756729740657,-0.02398905365676012,0.65,1.0,consistent with chance
+rate_mirror_ABBA_size_w10,,next is Big,-0.1771924779845835,-0.07787648718600994,0.5,1.0,consistent with chance
+share_exact_colour_red_violet_w5,,next number is 3,0.12499999999999993,0.033188578528722944,0.55,1.0,consistent with chance
+share_number_0_w5,,next number is 3,0.12499999999999993,0.033188578528722944,0.55,1.0,consistent with chance
+share_member_violet_w5,,next includes green,0.07169357408779051,-0.019792545553377238,0.45,1.0,consistent with chance
+share_member_violet_w5,,next includes red,-0.07169357408779051,0.019792545553377085,0.45,1.0,consistent with chance
+share_size_big_w10,,next number is 8,-0.009125794572846407,-0.0864780418273497,0.3,1.0,consistent with chance
+lag_6_member_green,,next includes green,-0.14591298858555624,-0.017629828320762177,0.55,1.0,consistent with chance
+lag_6_member_green,,next includes red,0.14591298858555624,0.017629828320762195,0.55,1.0,consistent with chance
+lag_6_member_red,,next includes green,0.145912988585556,0.017629828320762205,0.55,1.0,consistent with chance
+lag_6_member_red,,next includes red,-0.14591298858555612,-0.01762982832076216,0.55,1.0,consistent with chance
+longest_streak_member_red_w10,,next number is 3,0.15206615385632355,0.06557881106001831,0.65,1.0,consistent with chance
+lag_4_number,,next number is 8,-0.11938923111799186,-0.005344644186780004,0.5,1.0,consistent with chance
+rounds_since_number_5_w10,,next includes green,0.13374913279197254,0.039673496032656186,0.5,1.0,consistent with chance
+rounds_since_number_5_w10,,next includes red,-0.13374913279197254,-0.039673496032656144,0.5,1.0,consistent with chance
+share_number_9_w5,,next number is 4,-0.13662601021279458,-0.03838031903194719,0.55,1.0,consistent with chance
+lag_3_number,,next includes green,-0.13573202135305582,0.0006357497032030209,0.8,1.0,consistent with chance
+lag_3_number,,next includes red,0.13573202135305598,-0.0006357497032029983,0.8,1.0,consistent with chance
+lag_1_size,,next number is 4,0.019518001458970678,0.11468694509653388,0.55,1.0,consistent with chance
+entropy_exact_colour_w5,,next number is 3,0.10282421085145185,0.010594879578214346,0.6,1.0,consistent with chance
+streak_member_green_w10,,next includes green,-0.10569054371019761,-0.021772423743506096,0.6,1.0,consistent with chance
+streak_member_green_w10,,next includes red,0.10569054371019779,0.02177242374350612,0.6,1.0,consistent with chance
+lag_8_exact_colour,red,next includes green,0.10886634163154739,0.028784163355424275,0.7,1.0,consistent with chance
+lag_8_exact_colour,red,next includes red,-0.10886634163154739,-0.02878416335542422,0.7,1.0,consistent with chance
+rounds_since_number_7_w10,,next includes violet,-0.11069365002768065,-0.021963689672633638,0.55,1.0,consistent with chance
+lag_8_size,,next number is 1,-0.05716619504750293,-0.006708149250381673,0.25,1.0,consistent with chance
+lag_1_exact_colour,red,next is Big,-0.13533299049019157,-0.024258876534292588,0.55,1.0,consistent with chance
+lag_8_member_green,,next number is 3,0.05025189076296058,-0.016422971229631537,0.5,1.0,consistent with chance
+lag_8_member_red,,next number is 3,-0.050251890762960646,0.01642297122963155,0.5,1.0,consistent with chance
+share_exact_colour_red_w10,,next number is 8,-0.059342952555456574,-0.11963510524647059,0.45,1.0,consistent with chance
+after_last_size_big_w10,,next number is 4,0.1629495520290668,0.04793469708914803,0.5,1.0,consistent with chance
+lag_1_number,,next is Big,-0.17088717364707412,-0.07022732398773072,0.6,1.0,consistent with chance
+share_exact_colour_red_w10,,next includes green,0.1815164571577028,0.07835277574004465,0.45,1.0,consistent with chance
+share_exact_colour_red_w10,,next includes red,-0.1815164571577028,-0.07835277574004479,0.45,1.0,consistent with chance
+pair_size_big_small_w5,,next includes violet,-0.05224453470448208,0.02753837043792678,0.55,1.0,consistent with chance
+entropy_size_w10,,next number is 8,0.05560913161195383,-0.05931210566133435,0.45,1.0,consistent with chance
+lag_6_member_green,,next number is 1,0.042220033092074866,-0.05819242962572604,0.3,1.0,consistent with chance
+lag_6_member_red,,next number is 1,-0.04222003309207494,0.05819242962572605,0.3,1.0,consistent with chance
+last_number_previous_gap_w10,,next is Big,0.13220954821406766,0.03692058896807177,0.6,1.0,consistent with chance
+lag_9_exact_colour,green,next number is 3,-0.10482848367219177,-0.005618931935952816,0.65,1.0,consistent with chance
+rate_ABBB_exact_colour_w10,,next number is 8,0.061318696972682434,-0.02214358489494522,0.35,1.0,consistent with chance
+after_last_exact_colour_green_w5,,next number is 4,-0.10279841767801542,-0.01263615315043768,0.7,1.0,consistent with chance
+after_last_size_big_w5,,next number is 3,-0.06458336837206262,0.008827644988273002,0.65,1.0,consistent with chance
+after_last_exact_colour_green_w5,,next number is 3,-0.15109947130387485,-0.0479489220807993,0.6,1.0,consistent with chance
+rate_ABB_exact_colour_w10,,next number is 3,0.06735198826004067,-0.025826497237068445,0.5,1.0,consistent with chance
+after_last_size_small_w10,,next number is 4,-0.1847800762828485,-0.09369814689489604,0.55,1.0,consistent with chance
+lag_4_size,,next number is 3,0.1020620726159657,0.03540112126815873,0.7,1.0,consistent with chance
+rate_ABB_exact_colour_w5,,next is Big,-0.06822384756298835,0.028838818166319065,0.4,1.0,consistent with chance
+share_number_6_w5,,next number is 1,-0.14002800840280097,-0.06351904612958373,0.4,1.0,consistent with chance
+lag_6_number,,next number is 1,-0.042523124083512144,0.0544423157775335,0.3,1.0,consistent with chance
+pair_size_big_big_w5,,next number is 1,-0.11448513884728277,-0.01143029081464463,0.3,1.0,consistent with chance
+rate_ABBB_size_w10,,next number is 8,-0.10846522890932797,0.0038504052149295107,0.45,1.0,consistent with chance
+lag_9_member_green,,next is Big,-0.13696356726888637,-0.04103203613358059,0.4,1.0,consistent with chance
+lag_9_member_red,,next is Big,0.13696356726888637,0.04103203613358063,0.4,1.0,consistent with chance
+hot_ties_w5,,next number is 8,0.17855946060839614,0.05334291459687426,0.4,1.0,consistent with chance
+hot_ties_w10,,next number is 1,-0.01792874929911199,0.07783258976484528,0.3,1.0,consistent with chance
+entropy_exact_colour_w10,,next number is 1,0.14984417538045217,0.01019053105656551,0.3,1.0,consistent with chance
+rate_mirror_ABA_number_w5,,next is Big,0.028828834028413568,-0.06333927902514026,0.35,1.0,consistent with chance
+after_last_exact_colour_green_violet_w10,,next is Big,-0.08921580065929263,0.007326800900130072,0.25,1.0,consistent with chance
+rounds_since_number_8_w10,,next number is 4,0.030645768081829214,-0.07570137451413912,0.5,1.0,consistent with chance
+cold_ties_w10,,next number is 8,-0.009213166547046386,-0.1002791389453215,0.45,1.0,consistent with chance
+distinct_numbers_w10,,next number is 8,0.009213166547046165,0.1002791389453216,0.45,1.0,consistent with chance
+lag_7_exact_colour,red,next includes green,-0.045283341285172654,0.023487778554557935,0.75,1.0,consistent with chance
+lag_7_exact_colour,red,next includes red,0.045283341285172654,-0.02348777855455787,0.75,1.0,consistent with chance
+share_number_2_w10,,next number is 3,-0.10889310129609427,-0.010611371581969578,0.5,1.0,consistent with chance
+share_number_3_w10,,next number is 4,0.10762440050012632,0.016774170464494018,0.35,1.0,consistent with chance
+share_exact_colour_green_w5,,next includes green,-0.12476813187233228,-0.03921112005140042,0.45,1.0,consistent with chance
+share_exact_colour_green_w5,,next includes red,0.12476813187233281,0.03921112005140052,0.45,1.0,consistent with chance
+share_exact_colour_red_w5,,next number is 8,-0.192509350728887,-0.10883119384172836,0.45,1.0,consistent with chance
+rounds_since_number_7_w10,,next number is 1,0.20006781922169195,0.0826708073996513,0.2,1.0,consistent with chance
+longest_streak_exact_colour_w5,,next number is 3,-0.11603489020411438,-0.02408354916804269,0.7,1.0,consistent with chance
+lag_9_member_green,,next number is 1,0.042220033092074866,-0.032053763085335946,0.35,1.0,consistent with chance
+lag_9_member_red,,next number is 1,-0.04222003309207494,0.03205376308533595,0.35,1.0,consistent with chance
+rate_ABB_size_w10,,next is Big,-0.1929500324412485,-0.09438089237072586,0.55,1.0,consistent with chance
+streak_member_red_w10,,next includes violet,-0.015905777550540134,0.055305448426271726,0.45,1.0,consistent with chance
+longest_streak_exact_colour_w5,,next includes violet,-0.047503775003544385,0.02912601370348386,0.65,1.0,consistent with chance
+streak_exact_colour_w10,,next number is 1,0.08084520834544441,0.011194434394237448,0.3,1.0,consistent with chance
+pair_size_small_big_w5,,next number is 1,-0.09963802929205713,-0.035458392874041865,0.4,1.0,consistent with chance
+rate_ABB_number_w10,,next is Big,0.09150180217433553,0.032375169151554736,0.65,1.0,consistent with chance
+longest_streak_member_violet_w5,,next number is 3,-0.026207120918047982,0.035115578247625005,0.6,1.0,consistent with chance
+cold_ties_w5,,next is Big,-0.0459047164757952,0.041467331582452624,0.85,1.0,consistent with chance
+distinct_numbers_w5,,next is Big,0.04590471647579615,-0.041467331582452485,0.85,1.0,consistent with chance
+share_number_8_w10,,next number is 3,0.08020702305617593,0.009832795131909353,0.65,1.0,consistent with chance
+rate_mirror_ABA_size_w5,,next number is 4,-0.11271279531923226,-0.03263402964325266,0.45,1.0,consistent with chance
+hot_count_w10,,next number is 3,-0.1250000000000001,-0.04910059909898888,0.65,1.0,consistent with chance
+share_number_9_w10,,next number is 4,-0.08247860988423229,-0.0029254381123621073,0.7,1.0,consistent with chance
+share_number_2_w5,,next number is 8,0.08469711416439284,-0.00822788668166884,0.6,1.0,consistent with chance
+lag_4_exact_colour,green,next is Big,-0.06419407387663688,0.010784127806168534,0.65,1.0,consistent with chance
+pair_size_big_small_w10,,next number is 4,0.01195826672223642,-0.07924896430135119,0.55,1.0,consistent with chance
+share_exact_colour_red_violet_w5,,next includes violet,-0.06579516949597677,0.0011156875921765758,0.5,1.0,consistent with chance
+share_number_0_w5,,next includes violet,-0.06579516949597677,0.0011156875921765758,0.5,1.0,consistent with chance
+number_std_w5,,next number is 4,0.04819891129847015,-0.0170886611593018,0.55,1.0,consistent with chance
+lag_8_member_green,,next number is 1,0.042220033092074866,-0.019526743059709285,0.35,1.0,consistent with chance
+lag_8_member_red,,next number is 1,-0.04222003309207494,0.019526743059709296,0.35,1.0,consistent with chance
+share_number_2_w5,,next number is 3,-0.10080972981818893,-0.01149676498418515,0.65,1.0,consistent with chance
+last_number_is_hot_w10,,next number is 3,-0.08006407690254357,0.009730551066415799,0.85,1.0,consistent with chance
+number_std_w5,,next includes green,0.11070799062577272,0.046791673901515084,0.7,1.0,consistent with chance
+number_std_w5,,next includes red,-0.11070799062577207,-0.046791673901514945,0.7,1.0,consistent with chance
+rounds_since_number_2_w10,,next is Big,0.04773576114612439,-0.04022155395678913,0.8,1.0,consistent with chance
+share_number_7_w10,,next number is 4,0.07412493166611006,0.009728600871141063,0.55,1.0,consistent with chance
+number_mean_w10,,next number is 3,0.12214382736672647,0.04321333012919038,0.75,1.0,consistent with chance
+lag_6_size,,next is Big,0.04279604925109133,-0.008769033172862557,0.75,1.0,consistent with chance
+last_number_is_hot_w5,,next number is 8,0.07789672846726249,0.016828782863172798,0.45,1.0,consistent with chance
+share_member_violet_w5,,next number is 4,0.14762034939153695,0.08340410668695959,0.65,1.0,consistent with chance
+lag_7_exact_colour,green,next number is 1,-0.014678923792502536,0.06505178257142583,0.4,1.0,consistent with chance
+pair_size_big_big_w10,,next number is 1,-0.07958192424836186,-0.006051229686539247,0.35,1.0,consistent with chance
+last_number_is_hot_w5,,next is Big,-0.11132949007790915,-0.02677245117932497,0.75,1.0,consistent with chance
+lag_3_exact_colour,red,next includes green,0.11633501014942212,0.046508112735292526,0.65,1.0,consistent with chance
+lag_3_exact_colour,red,next includes red,-0.11633501014942212,-0.046508112735292505,0.65,1.0,consistent with chance
+lag_5_exact_colour,red,next number is 8,-0.07789672846726242,-0.004355057513702082,0.5,1.0,consistent with chance
+lag_3_exact_colour,red,next number is 1,0.10846522890932811,0.045983114742819874,0.5,1.0,consistent with chance
+lag_10_size,,next is Big,-0.10072668149906065,-0.02847515604795567,0.8,1.0,consistent with chance
+lag_8_exact_colour,red,next number is 3,0.07585826061362602,0.039333315353239716,0.65,1.0,consistent with chance
+share_number_9_w10,,next is Big,0.022875450543583732,-0.06048970615200092,0.85,1.0,consistent with chance
+lag_10_number,,next includes violet,0.14462156678259447,0.05610534987362577,0.65,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w5,,next number is 3,-0.017261916993993168,0.06262235405196712,0.7,1.0,consistent with chance
+share_size_big_w5,,next number is 4,0.008911183736454373,0.10521930648179059,0.5,1.0,consistent with chance
+lag_8_exact_colour,red,next number is 8,-0.07789672846726242,-0.017954053857445702,0.45,1.0,consistent with chance
+pair_size_small_big_w5,,next is Big,-0.10300735230498999,-0.03897498199318554,0.55,1.0,consistent with chance
+lag_2_exact_colour,red,next includes violet,-0.08494119857293753,-0.012998984736088003,0.65,1.0,consistent with chance
+lag_6_size,,next number is 1,-0.05716619504750293,0.03371600255950835,0.4,1.0,consistent with chance
+longest_streak_member_violet_w5,,next number is 4,0.11886432776254911,0.054481198608311875,0.6,1.0,consistent with chance
+after_last_size_big_w5,,next includes violet,-0.09135938387621094,-0.0252859524539544,0.55,1.0,consistent with chance
+number_std_w10,,next is Big,-0.1164022595694512,-0.04647882802044588,0.65,1.0,consistent with chance
+rounds_since_number_7_w10,,next number is 4,-0.13101181353505853,-0.05809581149996475,0.55,1.0,consistent with chance
+lag_6_number,,next is Big,-0.06764699200351885,-0.017211640945790363,0.7,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w10,,next number is 8,-0.05573323041272941,0.013465730025182109,0.4,1.0,consistent with chance
+streak_member_red_w10,,next includes green,0.004034160676606379,0.07048117118269062,0.75,1.0,consistent with chance
+streak_member_red_w10,,next includes red,-0.004034160676606468,-0.07048117118269062,0.75,1.0,consistent with chance
+number_std_w5,,next number is 3,0.1083331656188417,0.04181181170085853,0.65,1.0,consistent with chance
+streak_member_green_w10,,next includes violet,-0.10242459502866855,-0.04182872080847098,0.45,1.0,consistent with chance
+share_number_8_w10,,next is Big,-0.17656759274362893,-0.0880065600275178,0.65,1.0,consistent with chance
+lag_4_number,,next number is 3,0.08974838412293677,0.028601430654550997,0.7,1.0,consistent with chance
+lag_4_exact_colour,red,next number is 4,0.13380139498238697,0.0677728376955623,0.8,1.0,consistent with chance
+lag_3_member_green,,next includes green,-0.0025062656641603475,-0.06435497638839813,0.8,1.0,consistent with chance
+lag_3_member_green,,next includes red,0.0025062656641604585,0.06435497638839818,0.8,1.0,consistent with chance
+lag_3_member_red,,next includes green,0.0025062656641604585,0.06435497638839813,0.8,1.0,consistent with chance
+lag_3_member_red,,next includes red,-0.0025062656641603475,-0.06435497638839813,0.8,1.0,consistent with chance
+longest_streak_exact_colour_w10,,next includes green,-0.008560526955689011,0.0768742642366134,0.85,1.0,consistent with chance
+longest_streak_exact_colour_w10,,next includes red,0.008560526955689011,-0.07687426423661335,0.85,1.0,consistent with chance
+share_exact_colour_green_violet_w10,,next number is 1,0.1688801323682996,0.060141836777594215,0.35,1.0,consistent with chance
+share_number_5_w10,,next number is 1,0.1688801323682996,0.060141836777594215,0.35,1.0,consistent with chance
+lag_4_member_green,,next number is 3,0.15018785229652765,0.05735024975352802,0.7,1.0,consistent with chance
+lag_4_member_red,,next number is 3,-0.15018785229652773,-0.05735024975352802,0.7,1.0,consistent with chance
+entropy_exact_colour_w5,,next is Big,-0.049301100576755234,0.029408294927182686,0.7,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w10,,next includes green,-0.0647584160395508,0.004807404209427211,0.7,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w10,,next includes red,0.06475841603955125,-0.00480740420942719,0.7,1.0,consistent with chance
+lag_8_exact_colour,red,next is Big,0.005301404289424251,-0.0571521637924081,0.75,1.0,consistent with chance
+longest_streak_member_green_w10,,next number is 3,-0.05775909822579099,0.022962006930380804,0.85,1.0,consistent with chance
+longest_streak_member_green_w10,,next is Big,0.0817397822513184,-0.011140309484390707,0.65,1.0,consistent with chance
+lag_5_number,,next number is 3,-0.06379737839824796,0.0315981207068164,0.85,1.0,consistent with chance
+lag_8_number,,next includes green,0.0905008876596846,0.004875091397619538,0.75,1.0,consistent with chance
+lag_8_number,,next includes red,-0.0905008876596846,-0.004875091397619498,0.75,1.0,consistent with chance
+share_exact_colour_red_w5,,next includes violet,0.13806237001477853,0.06759409365264524,0.6,1.0,consistent with chance
+lag_6_member_green,,next is Big,-0.03160697706205073,0.03430737100202465,0.65,1.0,consistent with chance
+lag_6_member_red,,next is Big,0.03160697706205073,-0.03430737100202466,0.65,1.0,consistent with chance
+lag_5_size,,next number is 3,-0.050572173742417396,0.032104973171704076,0.6,1.0,consistent with chance
+rounds_since_number_9_w10,,next number is 3,-0.0035462776704827405,-0.05078717832743305,0.75,1.0,consistent with chance
+share_number_3_w10,,next is Big,0.009949879346007304,0.06334202016556778,0.75,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w10,,next includes violet,-0.07201550464313342,0.0013981451947621885,0.55,1.0,consistent with chance
+streak_size_w10,,next number is 4,-0.1432670637653132,-0.08389325208821523,0.55,1.0,consistent with chance
+lag_4_exact_colour,green,next number is 4,0.0,-0.06096888250513953,0.55,1.0,consistent with chance
+pair_size_small_small_w10,,next includes violet,-0.05798330531993611,0.0077152643936404825,0.7,1.0,consistent with chance
+lag_10_size,,next number is 8,-0.07789672846726242,-0.01593015624562302,0.55,1.0,consistent with chance
+lag_6_size,,next includes violet,-0.10744306187005066,-0.04756451236435308,0.75,1.0,consistent with chance
+longest_streak_exact_colour_w10,,next number is 8,0.023944284217812112,-0.01688079883841536,0.55,1.0,consistent with chance
+share_exact_colour_green_w10,,next number is 3,0.05569323991926388,-0.01312102710085219,0.85,1.0,consistent with chance
+lag_6_member_green,,next number is 4,-0.03798685881987931,0.03781562283066602,0.6,1.0,consistent with chance
+lag_6_member_red,,next number is 4,0.03798685881987927,-0.03781562283066602,0.6,1.0,consistent with chance
+hot_ties_w5,,next is Big,0.08192928492081547,-0.0005649163536399805,0.6,1.0,consistent with chance
+lag_10_number,,next number is 4,0.03490704413542427,-0.007230370974968281,0.75,1.0,consistent with chance
+after_last_size_big_w5,,next number is 4,0.134256203355491,0.052343822734738005,0.65,1.0,consistent with chance
+after_last_exact_colour_red_w10,,next includes green,-0.0062578271790224085,0.043083482853010655,0.95,1.0,consistent with chance
+after_last_exact_colour_red_w10,,next includes red,0.006257827179022131,-0.04308348285301064,0.95,1.0,consistent with chance
+entropy_number_w5,,next is Big,0.02408094837029066,-0.04604104547014567,0.85,1.0,consistent with chance
+entropy_size_w10,,next number is 3,0.12676046551620584,0.05687364239359739,0.65,1.0,consistent with chance
+lag_6_number,,next number is 8,-0.1754078868444878,-0.09330876081419243,0.55,1.0,consistent with chance
+share_member_green_w10,,next is Big,-0.08947828218296358,-0.014177064952139704,0.95,1.0,consistent with chance
+share_member_red_w10,,next is Big,0.08947828218296369,0.014177064952139985,0.95,1.0,consistent with chance
+lag_6_size,,next number is 3,0.1020620726159657,0.035580175558754604,0.9,1.0,consistent with chance
+rounds_since_number_3_w10,,next includes green,0.11848717793540808,0.07040202587344194,0.8,1.0,consistent with chance
+rounds_since_number_3_w10,,next includes red,-0.11848717793540842,-0.07040202587344194,0.8,1.0,consistent with chance
+share_member_green_w10,,next number is 3,-0.06920824949981923,-0.013627401169071473,0.8,1.0,consistent with chance
+share_member_red_w10,,next number is 3,0.06920824949981835,0.013627401169071704,0.8,1.0,consistent with chance
+share_number_6_w10,,next number is 8,-0.03055661656760701,0.022551881138901306,0.5,1.0,consistent with chance
+share_number_3_w10,,next number is 3,-0.09491579957524972,-0.14991559038441157,0.65,1.0,consistent with chance
+rate_ABBB_exact_colour_w10,,next number is 4,0.015046528094465317,-0.04093529251263376,0.5,1.0,consistent with chance
+longest_streak_exact_colour_w10,,next number is 3,0.08549819600709627,0.02265187735788085,0.75,1.0,consistent with chance
+share_exact_colour_red_w10,,next is Big,0.044425624587366576,-0.024610300204020934,0.95,1.0,consistent with chance
+lag_7_exact_colour,green,next is Big,-0.0989010989010988,-0.02381295889394665,0.8,1.0,consistent with chance
+rate_mirror_ABA_size_w5,,next number is 8,0.05368854346080823,-0.014976880013991918,0.6,1.0,consistent with chance
+lag_9_exact_colour,green,next is Big,-0.0989010989010988,-0.03858642423069958,0.7,1.0,consistent with chance
+lag_1_exact_colour,red,next includes green,-0.09048278567177295,-0.011942970050467303,0.8,1.0,consistent with chance
+lag_1_exact_colour,red,next includes red,0.09048278567177295,0.011942970050467358,0.8,1.0,consistent with chance
+share_number_2_w5,,next includes green,0.010093597874658024,0.07954565410561242,0.8,1.0,consistent with chance
+share_number_2_w5,,next includes red,-0.010093597874657913,-0.07954565410561237,0.8,1.0,consistent with chance
+rate_ABAB_exact_colour_w10,,next includes violet,-0.04282041919170932,0.038264761101650696,0.4,1.0,consistent with chance
+rate_mirror_ABA_number_w5,,next number is 3,0.06875238727711588,0.13991198785372472,0.25,1.0,consistent with chance
+pair_size_small_big_w10,,next number is 3,-0.05592354884205701,0.010368229988701436,0.6,1.0,consistent with chance
+lag_7_exact_colour,red,next number is 1,-0.09851341054817479,-0.04823006377706028,0.35,1.0,consistent with chance
+rounds_since_number_9_w10,,next includes green,0.04935499196652584,0.002400434185754562,0.75,1.0,consistent with chance
+rounds_since_number_9_w10,,next includes red,-0.04935499196652609,-0.0024004341857545852,0.75,1.0,consistent with chance
+lag_6_exact_colour,red,next includes violet,-0.01983799002145387,0.04609154173141102,0.8,1.0,consistent with chance
+longest_streak_size_w5,,next number is 1,-0.008304261636461373,0.021122372798491197,0.25,1.0,consistent with chance
+cold_ties_w5,,next includes green,-0.025908497319391516,0.025010067108129818,0.7,1.0,consistent with chance
+cold_ties_w5,,next includes red,0.0259084973193901,-0.0250100671081298,0.7,1.0,consistent with chance
+distinct_numbers_w5,,next includes green,0.02590849731939021,-0.02501006710813017,0.7,1.0,consistent with chance
+distinct_numbers_w5,,next includes red,-0.025908497319388796,0.025010067108130064,0.7,1.0,consistent with chance
+lag_3_exact_colour,green,next number is 1,-0.09851341054817479,-0.05627695350924724,0.5,1.0,consistent with chance
+lag_2_exact_colour,green,next number is 1,0.042220033092074866,-0.016068156148164883,0.35,1.0,consistent with chance
+lag_8_number,,next is Big,-0.1326528639067571,-0.08663966901256333,0.75,1.0,consistent with chance
+longest_streak_size_w5,,next is Big,0.1098297589668726,0.04956509501713494,0.75,1.0,consistent with chance
+lag_7_exact_colour,green,next number is 8,-0.014678923792502536,0.05749551454725843,0.65,1.0,consistent with chance
+pair_size_big_big_w10,,next number is 8,-0.1432474636470513,-0.07442808387983647,0.5,1.0,consistent with chance
+lag_4_exact_colour,green,next number is 8,-0.05716619504750293,0.0047753058748066166,0.65,1.0,consistent with chance
+after_last_exact_colour_green_w10,,next includes violet,0.021536524612697425,0.08251416837207462,0.8,1.0,consistent with chance
+lag_4_exact_colour,red,next is Big,-0.10072668149906065,-0.04667378721924488,0.8,1.0,consistent with chance
+after_last_size_big_w10,,next number is 3,-0.03919309008348117,0.016799443016261288,0.8,1.0,consistent with chance
+rate_ABBB_size_w10,,next includes green,0.09048278567177269,0.03600689531732544,0.7,1.0,consistent with chance
+rate_ABBB_size_w10,,next includes red,-0.09048278567177288,-0.03600689531732569,0.7,1.0,consistent with chance
+after_last_exact_colour_red_w10,,next number is 1,0.03500700210070018,0.08095093320545585,0.45,1.0,consistent with chance
+entropy_number_w5,,next number is 8,-0.05750873898592385,0.013569303149073285,0.7,1.0,consistent with chance
+rounds_since_number_1_w10,,next number is 1,0.12913728360573215,0.053608632740015705,0.4,1.0,consistent with chance
+pair_size_small_big_w10,,next number is 1,0.05090061058660484,0.010009854712845646,0.3,1.0,consistent with chance
+share_exact_colour_red_violet_w5,,next is Big,1.4547874526176207e-16,0.05636578359873417,0.75,1.0,consistent with chance
+share_number_0_w5,,next is Big,1.4547874526176207e-16,0.05636578359873417,0.75,1.0,consistent with chance
+share_exact_colour_green_violet_w5,,next number is 1,-0.057166195047502935,-0.002028575060976534,0.35,1.0,consistent with chance
+share_number_5_w5,,next number is 1,-0.057166195047502935,-0.002028575060976534,0.35,1.0,consistent with chance
+rate_mirror_ABA_size_w10,,next includes green,-0.05329572608926345,0.005898302237181088,0.7,1.0,consistent with chance
+rate_mirror_ABA_size_w10,,next includes red,0.05329572608926345,-0.005898302237181105,0.7,1.0,consistent with chance
+lag_3_number,,next number is 8,-0.09335661591896038,-0.033567052188085575,0.65,1.0,consistent with chance
+share_number_8_w5,,next number is 1,0.10134483201751006,0.030965493067468264,0.35,1.0,consistent with chance
+share_number_8_w10,,next includes violet,-0.04045879918840774,0.02322866027527572,0.5,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w10,,next is Big,-0.010430823984714921,-0.05486415816718947,0.75,1.0,consistent with chance
+lag_3_number,,next number is 1,-0.06846151834057093,-0.018611165806801767,0.35,1.0,consistent with chance
+lag_5_exact_colour,red,next number is 1,0.06373368692776014,0.01578132768881223,0.4,1.0,consistent with chance
+pair_size_small_small_w5,,next is Big,0.1494008201263233,0.11054578357459907,0.8,1.0,consistent with chance
+lag_4_number,,next includes green,0.024711714607264235,-0.01998905799498023,0.7,1.0,consistent with chance
+lag_4_number,,next includes red,-0.024711714607263915,0.01998905799498026,0.7,1.0,consistent with chance
+longest_streak_number_w10,,next number is 4,-0.10087125544480038,-0.032787536011105255,0.7,1.0,consistent with chance
+share_exact_colour_green_w5,,next number is 4,-0.044856130401625574,-0.10062368771422625,0.5,1.0,consistent with chance
+after_last_exact_colour_green_w10,,next number is 4,-0.12371791482634842,-0.06612035939707293,0.65,1.0,consistent with chance
+share_member_violet_w10,,next is Big,0.019080654024067875,0.057547068250540366,0.9,1.0,consistent with chance
+pair_size_big_small_w5,,next number is 8,0.0628459483049665,-0.002381242051217828,0.55,1.0,consistent with chance
+rounds_since_number_7_w10,,next includes green,0.052058815855486676,0.005811832096363122,0.7,1.0,consistent with chance
+rounds_since_number_7_w10,,next includes red,-0.052058815855486676,-0.005811832096363247,0.7,1.0,consistent with chance
+share_member_violet_w10,,next number is 4,0.1670766713862553,0.1162455631131823,0.6,1.0,consistent with chance
+entropy_number_w5,,next number is 4,0.14102272261634177,0.07080040554857968,0.6,1.0,consistent with chance
+rate_mirror_ABA_size_w10,,next is Big,0.05908152858583469,0.0002172459792891712,0.65,1.0,consistent with chance
+share_member_green_w5,,next number is 3,-0.06848315616615834,-0.006996770060996457,0.7,1.0,consistent with chance
+share_member_red_w5,,next number is 3,0.06848315616615806,0.006996770060996385,0.7,1.0,consistent with chance
+lag_9_number,,next number is 3,-0.018455336763138964,-0.0662567903510272,0.8,1.0,consistent with chance
+after_last_size_small_w5,,next number is 1,0.06064680023185193,0.008987870731746953,0.35,1.0,consistent with chance
+entropy_size_w5,,next number is 4,0.08827352839898818,0.03782931990750089,0.8,1.0,consistent with chance
+last_number_is_hot_w10,,next number is 4,-0.1008712554448004,-0.047682091957578075,0.7,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w5,,next includes green,-0.08814602815485784,-0.02967548737819023,0.9,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w5,,next includes red,0.08814602815485831,0.029675487378190292,0.9,1.0,consistent with chance
+after_last_size_big_w10,,next includes green,0.045128499521184605,-0.024408137964623183,0.65,1.0,consistent with chance
+after_last_size_big_w10,,next includes red,-0.04512849952118478,0.024408137964623156,0.65,1.0,consistent with chance
+share_member_violet_w5,,next includes violet,-0.11135541903823935,-0.07120028392580564,0.7,1.0,consistent with chance
+hot_count_w5,,next number is 3,-0.04166666666666694,0.010302249809909037,0.75,1.0,consistent with chance
+after_last_size_big_w5,,next includes green,-0.07921370535065063,-0.0258226779928362,0.85,1.0,consistent with chance
+after_last_size_big_w5,,next includes red,0.07921370535065063,0.025822677992836208,0.85,1.0,consistent with chance
+share_number_2_w10,,next includes green,0.12538389443735912,0.06539611961881081,0.8,1.0,consistent with chance
+share_number_2_w10,,next includes red,-0.12538389443735973,-0.06539611961881113,0.8,1.0,consistent with chance
+rounds_since_number_5_w10,,next number is 4,-0.060041199420782634,-0.09735280294981653,0.55,1.0,consistent with chance
+share_exact_colour_green_w10,,next is Big,-0.05838237891528023,-0.009241563618496035,0.9,1.0,consistent with chance
+entropy_exact_colour_w5,,next number is 1,-0.1001750378017447,-0.024316720197851336,0.4,1.0,consistent with chance
+pair_size_small_small_w5,,next number is 4,-0.00699574438391992,-0.06086076451712552,0.6,1.0,consistent with chance
+cold_ties_w5,,next number is 4,-0.13541875285018698,-0.06706878045273004,0.55,1.0,consistent with chance
+distinct_numbers_w5,,next number is 4,0.1354187528501876,0.06706878045273033,0.55,1.0,consistent with chance
+rate_ABB_exact_colour_w10,,next number is 1,0.025149772741392875,-0.03730220087033485,0.4,1.0,consistent with chance
+share_member_violet_w5,,next number is 1,-0.036460187841548586,0.02657449817564513,0.35,1.0,consistent with chance
+pair_size_big_big_w5,,next number is 4,0.012360760012333626,0.08657544999241604,0.65,1.0,consistent with chance
+lag_2_size,,next number is 1,-0.03615507630310932,0.026231143682742174,0.4,1.0,consistent with chance
+hot_ties_w5,,next number is 1,-0.1286396114060488,-0.07167456993198991,0.4,1.0,consistent with chance
+share_member_violet_w10,,next number is 1,0.083744956432788,0.021818932707638083,0.4,1.0,consistent with chance
+pair_size_small_big_w10,,next number is 4,-0.05284278666723449,-0.0008673412726389382,0.55,1.0,consistent with chance
+share_number_1_w10,,next number is 3,0.09374999999999989,0.04317842790099789,0.85,1.0,consistent with chance
+rounds_since_number_6_w10,,next is Big,0.06914566942316537,0.011590254504124028,0.8,1.0,consistent with chance
+entropy_exact_colour_w10,,next includes green,0.01854033019223929,-0.026806334128111575,0.6,1.0,consistent with chance
+entropy_exact_colour_w10,,next includes red,-0.01854033019223747,0.026806334128112452,0.6,1.0,consistent with chance
+lag_6_exact_colour,red,next number is 1,0.042220033092074866,0.09512838699916767,0.45,1.0,consistent with chance
+last_number_previous_gap_w10,,next number is 8,0.0756870614321443,0.02568612342064828,0.65,1.0,consistent with chance
+last_number_is_hot_w10,,next number is 8,0.0074741421555145895,-0.03857839725746124,0.6,1.0,consistent with chance
+share_number_1_w5,,next number is 4,-0.11928452996661745,-0.1492950288323712,0.65,1.0,consistent with chance
+lag_5_size,,next number is 4,-0.01911448499748383,0.04525886290883344,0.65,1.0,consistent with chance
+share_exact_colour_green_violet_w10,,next number is 4,0.05698028822981893,0.11172054860542018,0.8,1.0,consistent with chance
+share_number_5_w10,,next number is 4,0.05698028822981893,0.11172054860542018,0.8,1.0,consistent with chance
+lag_8_exact_colour,green,next number is 3,0.026207120918047982,-0.022992161661602884,0.7,1.0,consistent with chance
+share_number_1_w5,,next number is 3,-0.01577986007744509,0.029890190569267637,0.85,1.0,consistent with chance
+lag_10_exact_colour,green,next number is 4,-0.11886432776254906,-0.07038064829486515,0.75,1.0,consistent with chance
+entropy_number_w10,,next number is 8,0.03777772314648197,0.08807430598626889,0.5,1.0,consistent with chance
+rounds_since_number_5_w10,,next includes violet,0.07126248583594397,0.11086051898207694,0.65,1.0,consistent with chance
+share_exact_colour_green_violet_w10,,next is Big,-0.04741046559307607,0.0014457282433156006,0.75,1.0,consistent with chance
+share_number_5_w10,,next is Big,-0.04741046559307607,0.0014457282433156006,0.75,1.0,consistent with chance
+rate_mirror_ABA_number_w10,,next number is 3,0.07293249574894718,0.11584143597991321,0.5,1.0,consistent with chance
+share_number_4_w10,,next number is 8,-0.04222003309207508,-0.003468754026441017,0.6,1.0,consistent with chance
+lag_3_size,,next number is 1,-0.05716619504750293,-0.0077377209225697515,0.45,1.0,consistent with chance
+rate_ABBB_size_w10,,next number is 4,-0.01951800145897059,0.03777665987279507,0.65,1.0,consistent with chance
+lag_8_member_green,,next includes green,-0.045283341285172654,-0.0017252797430025002,0.7,1.0,consistent with chance
+lag_8_member_green,,next includes red,0.045283341285172654,0.0017252797430025446,0.7,1.0,consistent with chance
+lag_8_member_red,,next includes green,0.04528334128517232,0.0017252797430025002,0.7,1.0,consistent with chance
+lag_8_member_red,,next includes red,-0.04528334128517254,-0.0017252797430024503,0.7,1.0,consistent with chance
+after_last_size_small_w5,,next is Big,0.06269761015988622,0.10117887641163166,0.8,1.0,consistent with chance
+longest_streak_member_violet_w5,,next includes green,0.03673591791853194,-0.005397670311490974,0.9,1.0,consistent with chance
+longest_streak_member_violet_w5,,next includes red,-0.03673591791853217,0.005397670311490979,0.9,1.0,consistent with chance
+lag_5_member_green,,next number is 1,0.021030505843376825,-0.01968464972540921,0.4,1.0,consistent with chance
+lag_5_member_red,,next number is 1,-0.021030505843376825,0.01968464972540921,0.4,1.0,consistent with chance
+rounds_since_number_6_w10,,next includes green,-0.05006513573582898,0.004372052613596846,0.8,1.0,consistent with chance
+rounds_since_number_6_w10,,next includes red,0.05006513573582847,-0.004372052613596834,0.8,1.0,consistent with chance
+rounds_since_number_0_w10,,next is Big,-0.046737866317547935,-0.08682073573397169,0.75,1.0,consistent with chance
+lag_5_member_green,,next is Big,0.036735917918532285,-0.011527366382174673,0.75,1.0,consistent with chance
+lag_5_member_red,,next is Big,-0.036735917918532285,0.011527366382174633,0.75,1.0,consistent with chance
+lag_4_size,,next number is 8,0.08574929257125442,0.037233324745258235,0.65,1.0,consistent with chance
+lag_7_member_green,,next number is 4,0.11396057645963792,0.06176328039015607,0.6,1.0,consistent with chance
+lag_7_member_red,,next number is 4,-0.11396057645963796,-0.061763280390156085,0.6,1.0,consistent with chance
+lag_4_exact_colour,green,next includes green,-0.04087595596566443,0.00667398079685288,0.95,1.0,consistent with chance
+lag_4_exact_colour,green,next includes red,0.04087595596566443,-0.0066739807968528575,0.95,1.0,consistent with chance
+share_number_3_w10,,next includes green,-0.08077946716088143,-0.12077887848595699,0.8,1.0,consistent with chance
+share_number_3_w10,,next includes red,0.08077946716088177,0.1207788784859571,0.8,1.0,consistent with chance
+last_number_is_hot_w5,,next number is 3,0.050572173742417396,0.010118236068634517,0.9,1.0,consistent with chance
+hot_count_w5,,next is Big,-0.017471413945365322,0.036575567647859845,0.75,1.0,consistent with chance
+share_member_violet_w5,,next number is 3,0.06509445549041197,0.028352890701878786,0.7,1.0,consistent with chance
+longest_streak_member_red_w10,,next is Big,-0.06148619097410797,-0.012647041790781327,0.95,1.0,consistent with chance
+hot_count_w5,,next number is 4,-0.1259881576697424,-0.07224275069687501,0.65,1.0,consistent with chance
+share_exact_colour_green_violet_w5,,next number is 3,-0.025515518153991366,0.010988900764384685,0.65,1.0,consistent with chance
+share_number_5_w5,,next number is 3,-0.025515518153991366,0.010988900764384685,0.65,1.0,consistent with chance
+number_std_w10,,next number is 1,0.05778377157673874,0.018452023083514922,0.45,1.0,consistent with chance
+lag_9_number,,next includes violet,0.10442739289750186,0.056246977467504664,0.75,1.0,consistent with chance
+lag_1_member_green,,next number is 1,-0.021030505843376825,0.01817650925942208,0.4,1.0,consistent with chance
+lag_1_member_red,,next number is 1,0.021030505843376825,-0.01817650925942207,0.4,1.0,consistent with chance
+last_number_previous_gap_w10,,next number is 1,0.01261451023869081,-0.026842616967685966,0.4,1.0,consistent with chance
+lag_4_exact_colour,green,next includes violet,0.0268607654675127,-0.018527403129155916,0.8,1.0,consistent with chance
+lag_5_number,,next includes green,0.07802152869936578,0.03537434471968449,0.8,1.0,consistent with chance
+lag_5_number,,next includes red,-0.07802152869936546,-0.03537434471968444,0.8,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w10,,next number is 3,0.09950371902099896,0.06210951734806765,0.8,1.0,consistent with chance
+after_last_exact_colour_green_w10,,next number is 3,-0.05455447255899815,-0.01920848592388471,0.8,1.0,consistent with chance
+lag_4_size,,next includes violet,0.0268607654675127,-0.012948567132198564,0.65,1.0,consistent with chance
+share_number_7_w10,,next number is 1,-0.10984700727621795,-0.06791032141162862,0.35,1.0,consistent with chance
+pair_size_small_big_w10,,next is Big,-0.008793571240020481,-0.05170104881490752,0.75,1.0,consistent with chance
+rate_ABB_number_w10,,next number is 4,-0.08247860988423222,-0.02822781319532935,0.7,1.0,consistent with chance
+number_std_w5,,next is Big,-0.07527647151965056,-0.03159554926830716,0.75,1.0,consistent with chance
+lag_2_exact_colour,green,next number is 4,-0.03798685881987931,-0.0001612786442622265,0.6,1.0,consistent with chance
+longest_streak_number_w10,,next is Big,0.050357974669844555,0.09372630893960002,0.8,1.0,consistent with chance
+share_exact_colour_red_violet_w10,,next number is 1,-0.06070420646386474,-0.017807035034052437,0.45,1.0,consistent with chance
+share_number_0_w10,,next number is 1,-0.06070420646386474,-0.017807035034052437,0.45,1.0,consistent with chance
+share_number_3_w5,,next is Big,0.11527344561026481,0.06965751558646524,0.65,1.0,consistent with chance
+rate_ABB_exact_colour_w10,,next number is 8,-0.1005990909655715,-0.046419770347979145,0.65,1.0,consistent with chance
+rounds_since_number_8_w10,,next includes violet,0.012447734769509196,-0.025751511534772134,0.75,1.0,consistent with chance
+share_exact_colour_green_w5,,next includes violet,-0.05465915024890679,-0.005197860113814959,0.6,1.0,consistent with chance
+share_member_green_w5,,next includes violet,-0.10063089270910405,-0.0563885066451311,0.65,1.0,consistent with chance
+share_member_red_w5,,next includes violet,0.10063089270910404,0.05638850664513112,0.65,1.0,consistent with chance
+rate_ABAB_size_w5,,next number is 4,-0.12254793663294553,-0.07399951831346321,0.2,1.0,consistent with chance
+last_number_previous_gap_w10,,next number is 3,0.015014270338454955,-0.023524717708495478,0.85,1.0,consistent with chance
+share_exact_colour_green_w5,,next number is 3,-0.059339082909692684,-0.015184890134974796,0.8,1.0,consistent with chance
+longest_streak_member_violet_w5,,next is Big,-0.010989010989010877,0.02764219216101284,0.75,1.0,consistent with chance
+entropy_size_w5,,next number is 8,-0.07044970332204516,-0.02720315861153019,0.7,1.0,consistent with chance
+share_number_3_w10,,next includes violet,0.04787834192689814,0.009798980942082243,0.75,1.0,consistent with chance
+share_size_big_w5,,next number is 3,0.01178838802693064,0.04525415144608277,0.7,1.0,consistent with chance
+lag_7_number,,next is Big,-0.009577472084409002,-0.04979871017424832,0.85,1.0,consistent with chance
+share_number_6_w5,,next includes green,0.04291081494186498,-0.008875984016470478,0.95,1.0,consistent with chance
+share_number_6_w5,,next includes red,-0.04291081494186498,0.00887598401647047,0.95,1.0,consistent with chance
+share_size_big_w10,,next number is 3,0.09775681319335076,0.0622379943087954,0.85,1.0,consistent with chance
+lag_7_size,,next is Big,-0.10072668149906065,-0.054156600863557856,0.75,1.0,consistent with chance
+lag_2_number,,next number is 1,-0.02114079585078862,0.021005318939877126,0.45,1.0,consistent with chance
+pair_size_big_big_w10,,next number is 4,0.042961605185538945,0.0905549074868778,0.75,1.0,consistent with chance
+last_number_is_hot_w10,,next is Big,-0.06154863570758753,-0.02259142086165098,0.9,1.0,consistent with chance
+rate_ABB_size_w10,,next includes green,0.014549456084813636,-0.028052651870211838,0.85,1.0,consistent with chance
+rate_ABB_size_w10,,next includes red,-0.01454945608481335,0.028052651870211977,0.85,1.0,consistent with chance
+longest_streak_number_w10,,next includes green,-0.08818077954471165,-0.032445212943836683,0.8,1.0,consistent with chance
+longest_streak_number_w10,,next includes red,0.08818077954471214,0.03244521294383661,0.8,1.0,consistent with chance
+lag_6_exact_colour,green,next includes violet,-0.06207487066096292,-0.023981728862850226,0.95,1.0,consistent with chance
+lag_5_exact_colour,red,next is Big,0.005301404289424251,0.03964569059966509,0.7,1.0,consistent with chance
+streak_member_red_w10,,next number is 4,-0.03045724519365862,-0.0040333835463571355,0.85,1.0,consistent with chance
+lag_9_member_green,,next includes violet,-0.01983799002145387,0.02001369894545829,0.9,1.0,consistent with chance
+lag_9_member_red,,next includes violet,0.01983799002145387,-0.020013698945458278,0.9,1.0,consistent with chance
+longest_streak_member_red_w5,,next includes violet,0.03340321739378591,0.07898885562173727,0.85,1.0,consistent with chance
+cold_ties_w5,,next number is 3,0.039809371432901496,0.007244485783046403,0.8,1.0,consistent with chance
+distinct_numbers_w5,,next number is 3,-0.039809371432901676,-0.007244485783046349,0.8,1.0,consistent with chance
+lag_2_exact_colour,green,next number is 8,0.042220033092074866,0.00356476063018985,0.65,1.0,consistent with chance
+lag_4_size,,next includes green,-0.04087595596566443,-0.015725673353315973,0.8,1.0,consistent with chance
+lag_4_size,,next includes red,0.04087595596566443,0.015725673353315994,0.8,1.0,consistent with chance
+rate_mirror_ABA_size_w10,,next number is 4,-0.11834526708278771,-0.07917754044601155,0.7,1.0,consistent with chance
+share_size_big_w5,,next number is 8,-0.056123952921478364,-0.019319770292394643,0.7,1.0,consistent with chance
+lag_10_number,,next is Big,-0.06002512711784408,-0.030830624817580737,0.95,1.0,consistent with chance
+longest_streak_member_red_w5,,next includes green,0.12465961236285776,0.08480189447336683,0.7,1.0,consistent with chance
+longest_streak_member_red_w5,,next includes red,-0.12465961236285797,-0.08480189447336672,0.7,1.0,consistent with chance
+lag_1_exact_colour,green,next number is 8,0.042220033092074866,0.00034476761086589276,0.75,1.0,consistent with chance
+longest_streak_size_w10,,next includes green,0.05248789432507404,0.014385310118502175,0.85,1.0,consistent with chance
+longest_streak_size_w10,,next includes red,-0.05248789432507404,-0.0143853101185021,0.85,1.0,consistent with chance
+rounds_since_number_5_w10,,next number is 1,-0.07077642963070044,-0.018285054044155116,0.5,1.0,consistent with chance
+share_size_big_w10,,next number is 4,0.057475603704845155,0.09876811252226589,0.7,1.0,consistent with chance
+after_last_exact_colour_green_w5,,next includes violet,0.049708076625954715,0.014509317230340154,0.9,1.0,consistent with chance
+lag_1_exact_colour,green,next number is 4,-0.03798685881987931,-0.06744549858775607,0.7,1.0,consistent with chance
+after_last_exact_colour_red_violet_w10,,next includes green,0.0764719112901872,0.09806905736902687,0.55,1.0,consistent with chance
+after_last_exact_colour_red_violet_w10,,next includes red,-0.0764719112901872,-0.09806905736902691,0.55,1.0,consistent with chance
+longest_streak_size_w10,,next number is 3,0.03276390212478894,0.0012066920844700708,0.95,1.0,consistent with chance
+pair_size_small_small_w5,,next number is 8,-0.01814244873078394,0.019889220823374434,0.65,1.0,consistent with chance
+lag_2_exact_colour,green,next includes green,-0.045283341285172654,-0.013761706687119351,0.85,1.0,consistent with chance
+lag_2_exact_colour,green,next includes red,0.045283341285172654,0.013761706687119393,0.85,1.0,consistent with chance
+last_number_is_hot_w10,,next includes green,0.018705013842817465,-0.024797104088299597,0.8,1.0,consistent with chance
+last_number_is_hot_w10,,next includes red,-0.018705013842817583,0.02479710408829961,0.8,1.0,consistent with chance
+share_number_2_w5,,next number is 4,0.015240998561973761,-0.030963313792260007,0.75,1.0,consistent with chance
+cold_ties_w10,,next includes green,0.009881635198086582,0.03784621464452834,0.85,1.0,consistent with chance
+cold_ties_w10,,next includes red,-0.009881635198086582,-0.037846214644528316,0.85,1.0,consistent with chance
+distinct_numbers_w10,,next includes green,-0.00988163519808715,-0.03784621464452816,0.85,1.0,consistent with chance
+distinct_numbers_w10,,next includes red,0.00988163519808598,0.03784621464452847,0.85,1.0,consistent with chance
+lag_5_exact_colour,green,next includes violet,0.050964719143762605,0.020829260860160632,0.85,1.0,consistent with chance
+lag_8_member_green,,next number is 8,0.042220033092074866,0.008640365916129409,0.65,1.0,consistent with chance
+lag_8_member_red,,next number is 8,-0.04222003309207494,-0.008640365916129397,0.65,1.0,consistent with chance
+number_mean_w5,,next number is 8,-0.13811996242743038,-0.1001388851499992,0.7,1.0,consistent with chance
+lag_2_number,,next number is 4,0.05706336792103624,0.019551049212953944,0.75,1.0,consistent with chance
+pair_size_small_big_w5,,next includes violet,-0.020064458431134635,0.010003272983254374,0.7,1.0,consistent with chance
+pair_size_small_small_w10,,next number is 4,-0.006056158724794912,-0.0415740336250981,0.7,1.0,consistent with chance
+lag_1_member_green,,next number is 8,-0.021030505843376825,0.011319034302629595,0.75,1.0,consistent with chance
+lag_1_member_red,,next number is 8,0.021030505843376825,-0.01131903430262956,0.75,1.0,consistent with chance
+after_last_size_big_w5,,next is Big,-0.010155264865328814,-0.03178372633012967,0.85,1.0,consistent with chance
+share_number_6_w5,,next is Big,0.029950995334911978,-0.008925418040886526,0.9,1.0,consistent with chance
+rate_ABAB_size_w5,,next includes violet,0.0989068850104362,0.06779503652741688,0.25,1.0,consistent with chance
+lag_6_exact_colour,green,next number is 1,-0.014678923792502536,-0.04802640305072484,0.45,1.0,consistent with chance
+lag_5_number,,next number is 4,0.05167101965499443,0.014813815360262461,0.7,1.0,consistent with chance
+entropy_size_w10,,next number is 1,0.023087652963183394,0.04487389265022716,0.4,1.0,consistent with chance
+longest_streak_size_w5,,next includes violet,0.0169083885570398,-0.010827239503050872,0.9,1.0,consistent with chance
+lag_2_member_green,,next number is 1,-0.021030505843376825,0.004831010475582559,0.4,1.0,consistent with chance
+lag_2_member_red,,next number is 1,0.021030505843376825,-0.0048310104755825475,0.4,1.0,consistent with chance
+share_member_violet_w10,,next includes green,0.02733686826234243,-0.0030718118740220256,0.7,1.0,consistent with chance
+share_member_violet_w10,,next includes red,-0.02733686826234214,0.003071811874021728,0.7,1.0,consistent with chance
+lag_2_number,,next number is 3,-0.03996409777698779,-0.009166457472829095,0.9,1.0,consistent with chance
+rate_mirror_ABA_number_w10,,next number is 4,0.011026356928399386,-0.02094850323110833,0.6,1.0,consistent with chance
+lag_2_member_green,,next is Big,-0.036735917918532285,-0.06257116240669194,0.85,1.0,consistent with chance
+lag_2_member_red,,next is Big,0.036735917918532285,0.06257116240669197,0.85,1.0,consistent with chance
+rate_mirror_ABA_number_w10,,next includes violet,-0.047986059195665925,-0.01846716094860432,0.6,1.0,consistent with chance
+rate_ABAB_size_w10,,next includes green,-0.024425507297758067,0.002250474828689389,0.8,1.0,consistent with chance
+rate_ABAB_size_w10,,next includes red,0.02442550729775868,-0.0022504748286894852,0.8,1.0,consistent with chance
+last_number_is_hot_w10,,next includes violet,0.10184470386660782,0.07586447577357383,0.75,1.0,consistent with chance
+share_number_7_w10,,next includes green,-0.029454261137099598,-0.005236039232307236,0.75,1.0,consistent with chance
+share_number_7_w10,,next includes red,0.029454261137099463,0.005236039232307181,0.75,1.0,consistent with chance
+after_last_size_small_w5,,next number is 3,-0.030936055948279032,-0.0510906932926819,0.85,1.0,consistent with chance
+pair_size_small_big_w5,,next number is 8,-0.004744668061526535,-0.03921456894270579,0.75,1.0,consistent with chance
+lag_4_number,,next number is 1,0.00628364374305218,-0.01910620607464632,0.35,1.0,consistent with chance
+lag_4_member_green,,next is Big,0.036735917918532285,0.012805177054298063,0.9,1.0,consistent with chance
+lag_4_member_red,,next is Big,-0.036735917918532285,-0.01280517705429808,0.9,1.0,consistent with chance
+rate_ABB_exact_colour_w5,,next includes green,0.002506265664160291,-0.027576006190655734,0.8,1.0,consistent with chance
+rate_ABB_exact_colour_w5,,next includes red,-0.002506265664160291,0.027576006190655856,0.8,1.0,consistent with chance
+streak_member_red_w10,,next number is 3,-0.010072787050317318,0.016408924351271982,0.85,1.0,consistent with chance
+hot_count_w10,,next includes green,-0.05006261743217571,-0.019935487217149002,0.9,1.0,consistent with chance
+hot_count_w10,,next includes red,0.05006261743217571,0.019935487217149078,0.9,1.0,consistent with chance
+share_number_4_w10,,next number is 1,-0.04222003309207508,-0.06264838456631946,0.5,1.0,consistent with chance
+lag_9_size,,next includes green,-0.04087595596566443,-0.07662587446627667,0.8,1.0,consistent with chance
+lag_9_size,,next includes red,0.04087595596566443,0.07662587446627671,0.8,1.0,consistent with chance
+lag_7_exact_colour,green,next number is 4,0.039621442587516396,0.009388816398139651,0.8,1.0,consistent with chance
+lag_7_number,,next includes green,-0.05946049159282171,-0.03536070625274679,0.9,1.0,consistent with chance
+lag_7_number,,next includes red,0.05946049159282171,0.0353607062527469,0.9,1.0,consistent with chance
+share_exact_colour_green_w10,,next number is 8,0.10918058854351513,0.08914081629915321,0.7,1.0,consistent with chance
+rate_ABBB_size_w10,,next is Big,0.027066598098038446,-0.007073969359270194,0.95,1.0,consistent with chance
+entropy_number_w5,,next number is 1,0.017544914751713624,-0.016975000761751437,0.35,1.0,consistent with chance
+lag_3_number,,next is Big,-0.051252011932453025,-0.02469175424758019,0.75,1.0,consistent with chance
+after_last_exact_colour_green_w5,,next number is 1,-0.06347447411219334,-0.023631237643527408,0.4,1.0,consistent with chance
+entropy_number_w10,,next includes green,0.0021907790873604742,-0.020389046837548636,0.95,1.0,consistent with chance
+entropy_number_w10,,next includes red,-0.0021907790873579615,0.020389046837552174,0.95,1.0,consistent with chance
+entropy_exact_colour_w5,,next number is 4,0.03819825607931209,0.06501662349703664,0.8,1.0,consistent with chance
+lag_7_member_green,,next number is 1,0.042220033092074866,0.06856664587262178,0.45,1.0,consistent with chance
+lag_7_member_red,,next number is 1,-0.04222003309207494,-0.06856664587262178,0.45,1.0,consistent with chance
+rounds_since_number_6_w10,,next number is 4,-0.002680733941736654,-0.03242629464062478,0.85,1.0,consistent with chance
+rate_ABB_size_w5,,next includes violet,-0.019837990021453814,0.0019794291399982326,0.9,1.0,consistent with chance
+hot_ties_w10,,next number is 3,0.032009219983223834,-0.0017746431484777475,0.9,1.0,consistent with chance
+share_number_9_w5,,next includes green,0.012926112238824696,0.03632489179552408,0.85,1.0,consistent with chance
+share_number_9_w5,,next includes red,-0.012926112238824552,-0.03632489179552407,0.85,1.0,consistent with chance
+lag_1_number,,next number is 3,0.061022022338450235,0.03501206102920429,0.9,1.0,consistent with chance
+pair_size_big_small_w5,,next is Big,-0.08323886685275485,-0.053348209449755025,0.95,1.0,consistent with chance
+longest_streak_exact_colour_w5,,next is Big,-0.02162446505451836,0.00167320481959959,0.8,1.0,consistent with chance
+share_exact_colour_red_violet_w10,,next is Big,0.09593879728109138,0.07476404025752838,0.9,1.0,consistent with chance
+share_number_0_w10,,next is Big,0.09593879728109138,0.07476404025752838,0.9,1.0,consistent with chance
+longest_streak_size_w10,,next number is 4,0.0,-0.02681691290588965,0.75,1.0,consistent with chance
+lag_7_size,,next number is 1,0.06373368692776014,0.08441602618132252,0.45,1.0,consistent with chance
+lag_7_exact_colour,red,next number is 4,-0.03798685881987931,-0.06490124761713026,0.7,1.0,consistent with chance
+after_last_exact_colour_red_violet_w10,,next number is 1,0.03055661656760707,0.05771596801225407,0.25,1.0,consistent with chance
+pair_size_small_big_w5,,next number is 4,0.012806837602945646,0.03924555959190635,0.8,1.0,consistent with chance
+lag_8_number,,next number is 4,0.0,0.023899148612098714,0.8,1.0,consistent with chance
+cold_ties_w5,,next number is 8,0.005574426997516433,-0.02390095378773425,0.8,1.0,consistent with chance
+distinct_numbers_w5,,next number is 8,-0.005574426997516458,0.02390095378773421,0.8,1.0,consistent with chance
+lag_3_exact_colour,green,next includes green,-0.045283341285172654,-0.0647232568890567,0.9,1.0,consistent with chance
+lag_3_exact_colour,green,next includes red,0.045283341285172654,0.06472325688905672,0.9,1.0,consistent with chance
+hot_ties_w5,,next number is 4,0.07773690466949965,0.051967929896936035,0.7,1.0,consistent with chance
+longest_streak_member_green_w10,,next number is 1,-0.06874707767944369,-0.08018869861209438,0.45,1.0,consistent with chance
+rate_ABBB_exact_colour_w10,,next number is 3,0.039809371432901634,0.016471338736522713,0.95,1.0,consistent with chance
+lag_1_exact_colour,green,next includes green,0.055346306015210914,0.03222118528555647,1.0,1.0,consistent with chance
+lag_1_exact_colour,green,next includes red,-0.055346306015210914,-0.032221185285556425,1.0,1.0,consistent with chance
+lag_3_size,,next number is 3,-0.025515518153991532,0.005016170276051491,0.85,1.0,consistent with chance
+lag_4_number,,next includes violet,0.02657254565411407,0.0053613044178193155,0.85,1.0,consistent with chance
+lag_9_size,,next number is 3,-0.025515518153991532,-0.047746697205647906,0.95,1.0,consistent with chance
+rate_ABAB_exact_colour_w10,,next includes green,0.002506265664160431,-0.021065996256694995,0.7,1.0,consistent with chance
+rate_ABAB_exact_colour_w10,,next includes red,-0.002506265664160431,0.021065996256694954,0.7,1.0,consistent with chance
+after_last_exact_colour_green_w10,,next number is 1,-0.12222646627042823,-0.09535562416650392,0.45,1.0,consistent with chance
+pair_size_big_small_w10,,next number is 1,0.11961783342433481,0.09588605390559883,0.35,1.0,consistent with chance
+lag_1_exact_colour,red,next includes violet,0.050964719143762605,0.06970097074656639,0.9,1.0,consistent with chance
+lag_6_member_green,,next includes violet,-0.01983799002145387,-0.04406265702920843,0.9,1.0,consistent with chance
+lag_6_member_red,,next includes violet,0.01983799002145387,0.04406265702920844,0.9,1.0,consistent with chance
+share_exact_colour_green_w10,,next number is 1,-0.07798613467393904,-0.09637667724948032,0.45,1.0,consistent with chance
+rate_mirror_ABA_number_w10,,next includes green,0.06572144939496005,0.04483587965803477,0.65,1.0,consistent with chance
+rate_mirror_ABA_number_w10,,next includes red,-0.06572144939496005,-0.044835879658034754,0.65,1.0,consistent with chance
+last_number_is_hot_w5,,next includes violet,-0.0033274047431622717,0.01678803843734162,0.7,1.0,consistent with chance
+after_last_exact_colour_red_w10,,next is Big,-0.026207120918047985,-0.05275234889519712,0.95,1.0,consistent with chance
+number_std_w10,,next number is 3,0.0944896150058411,0.07205936811752675,0.85,1.0,consistent with chance
+rounds_since_number_8_w10,,next number is 1,-0.06433719304993557,-0.03785730971903232,0.45,1.0,consistent with chance
+lag_6_size,,next number is 8,-0.05716619504750293,-0.0825518579663249,0.7,1.0,consistent with chance
+rounds_since_number_2_w10,,next number is 4,0.06090178297184622,0.03466495440067448,0.85,1.0,consistent with chance
+lag_8_size,,next number is 4,0.0,0.02110722771649139,0.75,1.0,consistent with chance
+entropy_exact_colour_w10,,next number is 4,0.14103068756483975,0.12131790803620408,0.75,1.0,consistent with chance
+longest_streak_exact_colour_w10,,next is Big,0.017925292488263734,0.03516497097470879,0.95,1.0,consistent with chance
+longest_streak_size_w5,,next number is 8,-0.008304261636461373,0.018270033763697745,0.7,1.0,consistent with chance
+lag_4_exact_colour,red,next includes violet,0.003327404743162346,0.024287032767105726,0.9,1.0,consistent with chance
+hot_count_w10,,next includes violet,0.06579516949597695,0.04500501898243915,0.8,1.0,consistent with chance
+share_number_6_w5,,next number is 4,0.0,0.02105093447056532,0.8,1.0,consistent with chance
+longest_streak_size_w10,,next includes violet,-0.034491303898401125,-0.011145227589616754,0.85,1.0,consistent with chance
+share_member_green_w5,,next number is 4,-0.043140333383917547,-0.06264772030232944,0.8,1.0,consistent with chance
+share_member_red_w5,,next number is 4,0.04314033338391757,0.0626477203023294,0.8,1.0,consistent with chance
+last_number_previous_gap_w10,,next includes green,0.04660252766259514,0.020925858626130757,0.95,1.0,consistent with chance
+last_number_previous_gap_w10,,next includes red,-0.04660252766259514,-0.020925858626130674,0.95,1.0,consistent with chance
+share_number_8_w5,,next includes violet,0.038961038961038995,0.022037292925946198,0.9,1.0,consistent with chance
+entropy_size_w10,,next number is 4,0.051551353907169105,0.03505732155623487,0.7,1.0,consistent with chance
+hot_count_w10,,next number is 1,0.0,-0.02072976174155529,0.45,1.0,consistent with chance
+rounds_since_number_4_w10,,next is Big,0.07021828810248162,0.05841600783860411,0.95,1.0,consistent with chance
+lag_2_exact_colour,red,next number is 1,-0.03615507630310932,-0.019216820661863598,0.4,1.0,consistent with chance
+share_exact_colour_red_w5,,next number is 3,0.012059576754873699,-0.008189859148150843,0.9,1.0,consistent with chance
+rate_mirror_ABA_size_w5,,next is Big,0.004465843548619397,-0.012055272758860458,0.9,1.0,consistent with chance
+share_exact_colour_green_violet_w5,,next number is 8,0.08574929257125448,0.06867374171274267,0.55,1.0,consistent with chance
+share_number_5_w5,,next number is 8,0.08574929257125448,0.06867374171274267,0.55,1.0,consistent with chance
+longest_streak_member_green_w5,,next number is 4,-0.046794413005744176,-0.06515375035584321,0.85,1.0,consistent with chance
+lag_8_exact_colour,red,next includes violet,0.003327404743162346,-0.00998339965303964,0.75,1.0,consistent with chance
+lag_10_number,,next number is 1,0.0025864673632395602,0.025967970514324534,0.5,1.0,consistent with chance
+pair_size_small_small_w10,,next number is 3,-0.04005772471535289,-0.05906301463442635,0.9,1.0,consistent with chance
+number_mean_w5,,next number is 3,0.01363650451007176,0.027851628702159348,1.0,1.0,consistent with chance
+share_number_3_w5,,next includes green,-0.06152734891311146,-0.07678672483078505,0.8,1.0,consistent with chance
+share_number_3_w5,,next includes red,0.06152734891311146,0.0767867248307848,0.8,1.0,consistent with chance
+share_size_big_w5,,next number is 1,-0.056123952921478364,-0.03803965051434668,0.5,1.0,consistent with chance
+rounds_since_number_7_w10,,next is Big,0.10723592341173335,0.11941408487826863,0.95,1.0,consistent with chance
+lag_6_exact_colour,red,next is Big,-0.03160697706205073,-0.04460013335930842,0.9,1.0,consistent with chance
+share_number_2_w10,,next is Big,0.08751575663277829,0.06382383848851485,0.9,1.0,consistent with chance
+lag_9_number,,next includes green,-0.07576164204431016,-0.09395170679102877,1.0,1.0,consistent with chance
+lag_9_number,,next includes red,0.07576164204431016,0.0939517067910288,1.0,1.0,consistent with chance
+hot_count_w5,,next number is 8,0.023338001400466858,0.0012394591507284454,0.8,1.0,consistent with chance
+entropy_exact_colour_w5,,next includes violet,-0.046500369644133455,-0.03228464754378194,0.8,1.0,consistent with chance
+pair_size_big_big_w5,,next number is 8,-0.02289702776945653,-0.005235038624671262,0.8,1.0,consistent with chance
+streak_member_red_w10,,next number is 8,-0.07898644934440116,-0.06485859452537641,0.75,1.0,consistent with chance
+lag_9_number,,next number is 1,-0.04134822482152564,-0.027280601083396073,0.5,1.0,consistent with chance
+lag_6_exact_colour,red,next number is 8,-0.09851341054817479,-0.08684409836467498,0.75,1.0,consistent with chance
+entropy_size_w5,,next number is 3,0.008395132820101717,0.020717978965178456,1.0,1.0,consistent with chance
+rounds_since_number_3_w10,,next number is 8,-0.06318815463610042,-0.04955915766329175,0.8,1.0,consistent with chance
+rate_mirror_ABA_number_w10,,next number is 8,-0.0204251842551416,-0.040869889171529894,0.55,1.0,consistent with chance
+entropy_exact_colour_w10,,next includes violet,-0.12640074878132598,-0.13599828201568598,0.95,1.0,consistent with chance
+lag_3_member_green,,next number is 3,-0.025031308716087965,-0.039554191101575285,0.85,1.0,consistent with chance
+lag_3_member_red,,next number is 3,0.025031308716087965,0.039554191101575265,0.85,1.0,consistent with chance
+share_number_1_w5,,next number is 1,-0.07954640566270206,-0.06330058811135306,0.5,1.0,consistent with chance
+last_number_is_hot_w5,,next number is 4,0.01911448499748387,0.033656365231695476,0.7,1.0,consistent with chance
+rate_mirror_ABA_number_w5,,next number is 8,-0.03850903945341028,-0.053334059081295175,0.35,1.0,consistent with chance
+longest_streak_member_red_w10,,next number is 4,0.05747560370484543,0.04270463622181828,0.75,1.0,consistent with chance
+rate_ABAB_size_w10,,next is Big,0.0013823169075381397,0.015246107136358537,0.8,1.0,consistent with chance
+rate_ABAB_size_w5,,next number is 8,0.07842072464816424,0.05466138402387324,0.25,1.0,consistent with chance
+longest_streak_size_w5,,next number is 4,-0.03735819127612357,-0.019157828176799292,0.85,1.0,consistent with chance
+share_exact_colour_red_w5,,next includes green,0.07365554525173118,0.05794117653271317,0.95,1.0,consistent with chance
+share_exact_colour_red_w5,,next includes red,-0.07365554525173038,-0.05794117653271319,0.95,1.0,consistent with chance
+rate_ABB_number_w10,,next number is 1,0.03055661656760707,0.014069128893744676,0.45,1.0,consistent with chance
+rate_ABAB_size_w10,,next number is 4,-0.04485613040162557,-0.05855397482272763,0.65,1.0,consistent with chance
+lag_1_size,,next number is 3,-7.166458808248763e-17,0.013217289247031538,0.95,1.0,consistent with chance
+rate_mirror_ABA_number_w10,,next number is 1,-0.10212592127570837,-0.11355448103340382,0.3,1.0,consistent with chance
+lag_1_exact_colour,red,next number is 1,-0.03615507630310932,-0.04596591166317433,0.45,1.0,consistent with chance
+lag_8_exact_colour,green,next number is 1,-0.014678923792502536,-0.02641912675267579,0.45,1.0,consistent with chance
+share_exact_colour_red_violet_w5,,next number is 1,9.716394938824659e-17,0.013414728760636199,0.3,1.0,consistent with chance
+share_number_0_w5,,next number is 1,9.716394938824659e-17,0.013414728760636199,0.3,1.0,consistent with chance
+lag_7_number,,next number is 1,0.038380246318558804,0.04998815916025936,0.5,1.0,consistent with chance
+lag_9_size,,next includes violet,0.0268607654675127,0.037973674467288956,0.9,1.0,consistent with chance
+rate_mirror_ABBA_size_w10,,next number is 3,0.0,0.010348039316415494,0.9,1.0,consistent with chance
+cold_ties_w5,,next number is 1,0.005574426997516433,0.0198452897377255,0.45,1.0,consistent with chance
+distinct_numbers_w5,,next number is 1,-0.005574426997516458,-0.01984528973772578,0.45,1.0,consistent with chance
+lag_7_exact_colour,red,next number is 3,0.05025189076296058,0.04262997529111463,0.95,1.0,consistent with chance
+longest_streak_member_red_w10,,next number is 1,0.05171283591279613,0.040149910623317984,0.45,1.0,consistent with chance
+lag_6_exact_colour,green,next number is 4,0.039621442587516396,0.050534782466640144,0.8,1.0,consistent with chance
+longest_streak_number_w10,,next includes violet,-0.0386307497425062,-0.026790186715825306,0.85,1.0,consistent with chance
+rate_ABBB_exact_colour_w10,,next includes green,0.07373956929364742,0.06222125208860897,0.9,1.0,consistent with chance
+rate_ABBB_exact_colour_w10,,next includes red,-0.07373956929364742,-0.06222125208860905,0.9,1.0,consistent with chance
+hot_count_w5,,next number is 1,0.023338001400466858,0.0342982477765494,0.45,1.0,consistent with chance
+rounds_since_number_0_w10,,next number is 3,-0.03184648776492413,-0.023778639620624993,1.0,1.0,consistent with chance
+lag_8_number,,next number is 8,-0.07594084992563559,-0.06673413103160253,0.75,1.0,consistent with chance
+rate_ABB_number_w10,,next includes violet,-0.014357683075131576,-0.021006612746553466,0.85,1.0,consistent with chance
+after_last_exact_colour_red_w5,,next is Big,-0.024940318561398115,-0.03480908890617614,0.9,1.0,consistent with chance
+share_number_8_w5,,next number is 3,-0.016448792373994235,-0.008745592578872554,0.95,1.0,consistent with chance
+after_last_exact_colour_red_w10,,next number is 3,0.015624999999999927,0.02232668891099809,0.9,1.0,consistent with chance
+rate_ABAB_size_w5,,next is Big,0.03398868224864594,0.027249457975871395,0.25,1.0,consistent with chance
+rate_mirror_ABA_number_w5,,next includes green,0.04130309354163674,0.04894724009221294,0.4,1.0,consistent with chance
+rate_mirror_ABA_number_w5,,next includes red,-0.041303093541636283,-0.04894724009221285,0.4,1.0,consistent with chance
+lag_1_member_green,,next includes green,-0.0025062656641603475,0.007846715117447677,1.0,1.0,consistent with chance
+lag_1_member_green,,next includes red,0.0025062656641604585,-0.007846715117447634,1.0,1.0,consistent with chance
+lag_1_member_red,,next includes green,0.0025062656641604585,-0.007846715117447606,1.0,1.0,consistent with chance
+lag_1_member_red,,next includes red,-0.0025062656641603475,0.007846715117447667,1.0,1.0,consistent with chance
+share_exact_colour_green_violet_w10,,next includes violet,-0.12894693513945,-0.13521036556652924,0.85,1.0,consistent with chance
+share_number_5_w10,,next includes violet,-0.12894693513945,-0.13521036556652924,0.85,1.0,consistent with chance
+lag_4_size,,next number is 1,-0.05716619504750293,-0.050612789855355875,0.5,1.0,consistent with chance
+longest_streak_exact_colour_w10,,next number is 1,0.023944284217812112,0.013342514800606137,0.5,1.0,consistent with chance
+lag_9_exact_colour,red,next includes violet,0.003327404743162346,0.01064643903600734,0.95,1.0,consistent with chance
+rate_mirror_ABA_size_w5,,next includes violet,0.03083265303703567,0.025329762016060013,0.8,1.0,consistent with chance
+after_last_exact_colour_red_w5,,next number is 8,-0.07773460387615647,-0.08470101575365309,0.75,1.0,consistent with chance
+lag_5_exact_colour,red,next number is 4,-0.01911448499748383,-0.025352844180412653,0.85,1.0,consistent with chance
+hot_ties_w5,,next number is 3,-0.027423002326324337,-0.019855613443749837,0.9,1.0,consistent with chance
+hot_ties_w10,,next includes violet,0.008424208216920939,0.014703197470777708,0.85,1.0,consistent with chance
+lag_5_size,,next includes green,0.007595326160340575,0.013765793822656783,0.95,1.0,consistent with chance
+lag_5_size,,next includes red,-0.007595326160340463,-0.01376579382265673,0.95,1.0,consistent with chance
+lag_4_member_green,,next number is 4,-0.05676567244564469,-0.06320399226472362,0.8,1.0,consistent with chance
+lag_4_member_red,,next number is 4,0.05676567244564469,0.06320399226472363,0.8,1.0,consistent with chance
+longest_streak_member_red_w5,,next number is 3,-0.024175473851486207,-0.016139013864526312,1.0,1.0,consistent with chance
+lag_9_exact_colour,green,next includes violet,0.07586928636339922,0.06927043571385928,0.95,1.0,consistent with chance
+streak_size_w10,,next number is 3,-0.0094762255447363,-0.014650919274734612,0.95,1.0,consistent with chance
+lag_10_number,,next number is 8,0.0025864673632395602,0.008330481830304293,0.8,1.0,consistent with chance
+rate_ABBB_exact_colour_w10,,next is Big,-0.004173156043254037,0.0016234055544457492,0.9,1.0,consistent with chance
+number_mean_w5,,next number is 1,-0.010820457886019848,-0.01794330104077372,0.5,1.0,consistent with chance
+pair_size_small_small_w10,,next number is 1,-0.0336552204782312,-0.03755817247140366,0.5,1.0,consistent with chance
+longest_streak_member_red_w10,,next includes violet,0.04716745801858274,0.05156846522189676,0.9,1.0,consistent with chance
+after_last_exact_colour_red_w10,,next number is 4,-0.04724555912615345,-0.05246526055107263,0.8,1.0,consistent with chance
+after_last_size_small_w10,,next number is 3,-0.04888821290839619,-0.05414106828774756,0.95,1.0,consistent with chance
+lag_2_exact_colour,red,next number is 8,-0.03615507630310932,-0.040482316626927854,0.75,1.0,consistent with chance
+share_number_8_w5,,next number is 4,0.07460470969529906,0.08102449564179207,0.85,1.0,consistent with chance
+after_last_exact_colour_red_w5,,next includes green,0.04367246195376664,0.047912564179866564,1.0,1.0,consistent with chance
+after_last_exact_colour_red_w5,,next includes red,-0.04367246195376664,-0.04791256417986653,1.0,1.0,consistent with chance
+share_number_3_w5,,next number is 3,-0.12936924547063014,-0.1255593366876096,1.0,1.0,consistent with chance
+pair_size_big_big_w10,,next includes green,0.02845201808984963,0.023937613521080137,0.95,1.0,consistent with chance
+pair_size_big_big_w10,,next includes red,-0.028452018089849745,-0.023937613521080075,0.95,1.0,consistent with chance
+pair_size_big_small_w5,,next number is 4,-0.013048782719527351,-0.018251614003930487,0.85,1.0,consistent with chance
+streak_exact_colour_w10,,next includes violet,0.037986858819879524,0.04272439906313036,0.95,1.0,consistent with chance
+rounds_since_number_0_w10,,next includes violet,0.002095345060344784,0.005009565524105725,0.95,1.0,consistent with chance
+share_number_4_w5,,next number is 1,-0.033314830232638426,-0.031013753452735254,0.5,1.0,consistent with chance
+entropy_number_w5,,next number is 3,-0.00870182113274443,-0.005534075409960934,1.0,1.0,consistent with chance
+share_number_6_w5,,next number is 3,-0.017857142857142808,-0.020985110046477507,0.95,1.0,consistent with chance
+pair_size_big_big_w5,,next includes green,0.008186113297125763,0.012090906469208813,0.95,1.0,consistent with chance
+pair_size_big_big_w5,,next includes red,-0.008186113297125763,-0.012090906469208781,0.95,1.0,consistent with chance
+share_number_1_w10,,next is Big,0.039310681377071985,0.04224325334580747,1.0,1.0,consistent with chance
+pair_size_big_big_w5,,next is Big,-0.08570645005418022,-0.08339575225006897,1.0,1.0,consistent with chance
+pair_size_small_small_w5,,next number is 1,0.03369311907145589,0.03653910246709709,0.5,1.0,consistent with chance
+rate_mirror_ABA_exact_colour_w10,,next number is 4,0.03760887072223009,0.04034709269707798,0.85,1.0,consistent with chance
+lag_2_size,,next number is 4,0.019518001458970678,0.02264194802228078,0.85,1.0,consistent with chance
+streak_member_green_w10,,next number is 1,0.008958257709471791,0.01101219090991137,0.5,1.0,consistent with chance
+hot_ties_w10,,next includes green,0.01922958401187018,0.016143195682307834,1.0,1.0,consistent with chance
+hot_ties_w10,,next includes red,-0.019229584011869895,-0.01614319568230781,1.0,1.0,consistent with chance
+lag_10_member_green,,next number is 8,0.042220033092074866,0.0402570144410011,0.8,1.0,consistent with chance
+lag_10_member_red,,next number is 8,-0.04222003309207494,-0.04025701444100107,0.8,1.0,consistent with chance
+last_number_previous_gap_w10,,next number is 4,0.03404916465655352,0.036610217485218165,0.85,1.0,consistent with chance
+rounds_since_number_1_w10,,next number is 3,-0.014409760442605724,-0.016132024714005898,1.0,1.0,consistent with chance
+lag_4_size,,next is Big,-0.06419407387663688,-0.06214123411539715,1.0,1.0,consistent with chance
+share_number_6_w10,,next includes green,0.005462279377870522,0.007586833213381552,1.0,1.0,consistent with chance
+share_number_6_w10,,next includes red,-0.00546227937787037,-0.0075868332133818776,1.0,1.0,consistent with chance
+rounds_since_number_0_w10,,next number is 1,-0.004459400256346494,-0.006816789378162022,0.5,1.0,consistent with chance
+lag_2_member_green,,next includes green,-0.0025062656641603475,-0.00447394655338803,1.0,1.0,consistent with chance
+lag_2_member_green,,next includes red,0.0025062656641604585,0.0044739465533880935,1.0,1.0,consistent with chance
+lag_2_member_red,,next includes green,0.0025062656641604585,0.004473946553388052,1.0,1.0,consistent with chance
+lag_2_member_red,,next includes red,-0.0025062656641603475,-0.004473946553388016,1.0,1.0,consistent with chance
+lag_5_exact_colour,red,next includes violet,0.003327404743162346,0.005033566750861162,0.95,1.0,consistent with chance
+lag_2_size,,next number is 3,-7.166458808248763e-17,0.0015391142725554613,1.0,1.0,consistent with chance
+lag_3_number,,next number is 3,-0.022223319697207342,-0.019881459981070486,1.0,1.0,consistent with chance
+share_number_6_w10,,next is Big,-0.03431317581537568,-0.03257414534877396,1.0,1.0,consistent with chance
+share_number_4_w10,,next number is 3,-3.138232846274275e-16,0.0010654589765711799,1.0,1.0,consistent with chance
+rate_ABB_exact_colour_w10,,next is Big,-0.01882775147095267,-0.017700266164824684,1.0,1.0,consistent with chance
+rate_mirror_ABBA_size_w10,,next number is 8,5.7482967662192e-17,-0.0010928799408348076,0.75,1.0,consistent with chance
+lag_10_member_green,,next number is 4,-0.03798685881987931,-0.037071893543003206,0.85,1.0,consistent with chance
+lag_10_member_red,,next number is 4,0.03798685881987927,0.03707189354300322,0.85,1.0,consistent with chance
+lag_2_size,,next includes green,0.01292611223882464,0.013474991063012929,1.0,1.0,consistent with chance
+lag_2_size,,next includes red,-0.01292611223882464,-0.01347499106301292,1.0,1.0,consistent with chance
+rate_ABB_exact_colour_w5,,next number is 3,-0.10012523486435176,-0.09950474035758064,0.95,1.0,consistent with chance
+lag_5_exact_colour,green,next number is 1,-0.03615507630310932,-0.03640854382006521,0.5,1.0,consistent with chance
+pair_size_small_small_w10,,next is Big,0.14277247840312968,0.14259270919764544,1.0,1.0,consistent with chance
+share_exact_colour_green_violet_w5,,next includes violet,-0.10744306187005065,-0.10753144881682553,0.85,1.0,consistent with chance
+share_number_5_w5,,next includes violet,-0.10744306187005065,-0.10753144881682553,0.85,1.0,consistent with chance
+rounds_since_number_5_w10,,next number is 8,-0.07077642963070044,-0.07070468535729535,0.8,1.0,consistent with chance

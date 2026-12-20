@@ -2,6 +2,34 @@
 
 The Manifest V3 extension reads completed rows in a visible HTML history table after you authorize the current tab. It sends them to the localhost desktop receiver. It does not click, scroll, navigate, paginate, call website APIs, read authentication data, or take gambling actions.
 
+## Live prediction panel
+
+After pairing and starting collection, a draggable panel appears only on the authorized tab. It shows Colour, Size and Number cards, each with the upcoming period ID. The popup shows the same cards. In Validated champion mode, colour and size follow the desktop's existing number estimate under standard 0–9 rules, including overlapping Violet labels for zero and five. The panel never generates a random fallback prediction.
+
+Use the header button to collapse the panel and expand **Last 10 visible periods** to review rows. Connection and last-sync indicators remain separate from prediction availability. Expired or unavailable validated estimates show **No estimate** with an explanation. Stop Collection removes the floating panel. Settings and synchronization diagnostics are collapsed in the popup when collection is active.
+
+After updating, reload the extension in `chrome://extensions`, reload the authorized tab, and start collection again. No additional Chrome permissions are required.
+
+## Research Preview
+
+Select **Research Preview · Selected Features v4** in the desktop dashboard.
+The paired floating panel automatically displays that workspace's stored
+forecast, with the same period, independent category choices and estimated
+probabilities. It also shows the last prediction versus actual, Correct/Wrong
+per category, wrong-streak statistics, and the last 10 issued predictions.
+Pending and expired rows stay visible. These are explicitly unvalidated model
+estimates, not verified accuracy. Empty statistics mean that no prospective
+observations exist yet.
+
+Colour is scored as an exact label, including the two combined violet labels.
+Min/max/average wrong streaks use completed nonzero runs; Current uses the trailing
+resolved run. Missing periods break runs. Changing this display mode does not
+change the validated champion or statistical validation.
+
+A fresh collected original is needed to issue a fresh forecast; stale history
+is never backfilled as a new prediction. Reload the extension and game tab after
+updating, and pair again if requested.
+
 ## Website permission check
 
 The intended source is the [WinGo 30-second history page on bdgin9.com](https://bdgin9.com/#/saasLottery/WinGo?gameCode=WinGo_30S&lottery=WinGo). The public page and robots information could not be accessed during the check. A search for terms or an authorized collection interface for the exact domain found no public evidence permitting the proposed automation. The reported Cloudflare block was respected. The demonstration uses the simulated local page. CSV, JSON, saved HTML, and screenshot import remain available for history you are permitted to export or otherwise collect.

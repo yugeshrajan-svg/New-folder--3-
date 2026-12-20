@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCAL SIMULATION · Research Preview rendering check</title>
+<style>body {margin: 8px; background: #0c1420} #host {max-width: 520px; margin: auto}</style>
+<div id="host"></div>
+<script src="../../panel-ui.js"></script>
+<script>
+// Synthetic test records only, isolated from every application database.
+const prediction = {
+  mode: "research_preview", validation: "unvalidated_research",
+  model_name: "Selected Features", model_version: 4, state: "ready",
+  period_id: "000124", after_period: "000123", snapshot_id: 42,
+  number: 0, colour: "green", size: "big",
+  probabilities: {number: .11, colour: .46, size: .52},
+  probability_text: {number: "11.00%", colour: "46.00%", size: "52.00%"},
+  expires_at: new Date(Date.now() + 30000).toISOString(),
+  wrong_streaks: {}, results: []
+};
+for (const key of ["colour", "size", "number"]) prediction.wrong_streaks[key] = {
+  minimum: null, maximum: null, average: null, current: 1
+};
+prediction.last_result = {period_id: "000123", number: 2, colour: "red", size: "small",
+  actual: {number: 7, colour: "green", size: "big"},
+  status: {number: "Wrong", colour: "Wrong", size: "Wrong"},
+  probability_text: prediction.probability_text};
+prediction.results = [{...prediction, actual: {number: null, colour: null, size: null},
+  status: {number: "Pending", colour: "Pending", size: "Pending"}}, prediction.last_result];
+const root = document.querySelector("#host").attachShadow({mode: "open"});
+const style = document.createElement("style"); style.textContent = WinGoPanelUI.style; root.append(style);
+const panel = WinGoPanelUI.create(document, {floating: true}); root.append(panel);
+WinGoPanelUI.render(panel, {running: true, connection: "Connected", prediction, history: []});
+const result = {
+  values: [...panel.querySelectorAll(".wingo-value")].map(x => x.textContent),
+  probabilities: [...panel.querySelectorAll(".wingo-probability")].map(x => x.textContent),
+  periods: [...panel.querySelectorAll(".wingo-period")].map(x => x.textContent),
+  historyVisible: !panel.querySelector(".wingo-preview-results").parentElement.hidden,
+  researchVisible: !panel.querySelector(".wingo-research").hidden,
+  visibleOriginalHistoryHidden: panel.querySelector(".wingo-history .wingo-table-scroll").hidden,
+  historyRows: panel.querySelectorAll(".wingo-preview-results tbody tr").length,
+  lastRows: panel.querySelectorAll(".wingo-last tbody tr").length,
+  streakRows: panel.querySelectorAll(".wingo-streaks tbody tr").length,
+  fits: panel.getBoundingClientRect().width <= innerWidth,
+  model: panel.querySelector(".wingo-model").textContent
+};
+const output = document.createElement("pre"); output.id = "result";
+output.textContent = JSON.stringify(result); document.body.append(output);
+</script>

@@ -378,7 +378,8 @@ def _model_health(report: dict, learning) -> dict:
             [
                 target
                 for target, result in performance["calibration"].items()
-                if result["p_value"] * len(performance["calibration"]) <= 0.05
+                if result["p_value"] is not None
+                and result["p_value"] * len(performance["calibration"]) <= 0.05
             ]
             if performance and performance["evaluated"]
             else []

@@ -10,8 +10,10 @@ from .domain import ResultRecord
 from .feedback_verification import audit
 from .feedback_verification import summary as review_summary
 from .learning_metrics import LABELS, REFERENCE, TARGETS, scored, target_calibration, target_scores
+from .learning_models import EQUAL_CHANCES
 from .learning_report import model_title
 from .model_registry import registry_status
+from .round_estimates import read_estimates
 from .self_learning import LearningError, LearningUpdate, SelfLearning, training_sequence
 from .training_jobs import HELD_STATES, job_recovery, job_state
 
@@ -45,10 +47,24 @@ class FloatingSnapshot:
     theoretical_chances: dict[str, dict[str, float]]
     verification: dict = field(default_factory=dict)
     review: dict | None = None
+    current_estimate: dict | None = None
+    estimate_history: tuple[dict, ...] = ()
+    consecutive: int = 0
+    champion_id: str | None = None
+    preview_mode: bool = False
+    preview: dict = field(default_factory=dict)
 
     @property
     def latest_result(self) -> ResultRecord | None:
         return self.recent_results[0] if self.recent_results else None
+
+    @property
+    def shows_equal_chances(self) -> bool:
+        return (
+            not self.preview_mode
+            and self.latest_result is not None
+            and (self.champion_id or "").rpartition("-v")[0] == EQUAL_CHANCES
+        )
 
 
 class FloatingResearchReader:
@@ -64,6 +80,7 @@ class FloatingResearchReader:
         self._chronology_error = ""
         self._sync: dict = {}
         self._champion: str | None = None
+        self._champion_id: str | None = None
         self._model_version: int | None = None
         self._last_training: str | None = None
         self._step = LearningUpdate("waiting", "No history is stored yet.")
@@ -92,6 +109,7 @@ class FloatingResearchReader:
             return
         champion = self.learning.champion()
         model_id = champion["model_id"] if champion else None
+        self._champion_id = model_id
         self._champion = model_title(model_id) if model_id else None
         self._model_version, self._last_training = self.learning.store.training_metadata(model_id)
         if self._sequence is None:
@@ -175,7 +193,30 @@ class FloatingResearchReader:
             state, detail, trigger = self._training_status(automatic)
             sync = self._sync["last_sync"]
             eligible = sum(row["status"] == "active" for row in self._registry)
+            current, history = None, ()
+            if self._recent_results:
+                current, history = read_estimates(
+                    self.learning.store, self._recent_results[0].period_id
+                )
+                if (
+                    not self._verification.get("verified")
+                    or self._sequence is None
+                    or (current and current["model_id"] != self._champion_id)
+                ):
+                    current = None
+            consecutive = (
+                self._sequence.items[-1].position_in_segment + 1
+                if self._sequence and self._sequence.items
+                else 0
+            )
+            preview_mode = self.learning.store.preview_mode()
             return FloatingSnapshot(
+                preview_mode=preview_mode,
+                preview=self._preview() if preview_mode else {},
+                current_estimate=current,
+                estimate_history=history,
+                consecutive=consecutive,
+                champion_id=self._champion_id,
                 record_count=count,
                 recent_results=self._recent_results,
                 newly_collected=sync["inserted"] if sync else 0,
@@ -197,3 +238,9 @@ class FloatingResearchReader:
                 verification=self._verification,
                 review=self._review,
             )
+
+    def _preview(self) -> dict:
+        from .research_preview import read_snapshot
+
+        latest = self._recent_results[0].period_id if self._recent_results else None
+        return read_snapshot(self.learning.store, latest)

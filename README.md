@@ -4,6 +4,20 @@ A Windows desktop application for **local historical-data research**. Phase 2 ad
 
 Phase 3A adds the [pattern analysis engine](#phase-3-pattern-analysis), Phase 3B adds [automatic features and statistical checks](#phase-3b-automatic-features-and-statistical-checks), Phase 3C adds [error analysis and self-learning](#phase-3c-error-analysis-and-self-learning), and Phase 3D adds [advanced models and background training](#phase-3d-advanced-models-and-background-training). Actual seeded random-reference outcomes are recorded for offline evaluation; they are not forecasts or claimed model performance. The application has no betting, payment, website-login automation, or security-bypass functionality. Storage, OCR, and analysis are local, without a paid API. Chrome reads displayed history only on an explicitly authorized page. Installing dependencies initially requires internet access or previously downloaded wheels.
 
+## Automatic next-number estimates
+
+The main dashboard and floating monitor show separate **Colour**, **Size**, and **Number** cards, each with the upcoming period ID. Colour and size follow the existing number estimate under standard 0–9 rules. Zero includes Red + Violet; five includes Green + Violet. These are three views of the same estimate, not three independently validated models.
+
+Start an authorized collection and choose **Open floating dashboard**. The prediction cards stay visible above a **Last 10 periods** table showing period, number, colour and Big/Small, newest first. **Prediction history** shows the last ten completed estimates and their outcomes. Hover a shortened period ID to read it in full. **Advanced view** opens the historical research controls. Automatic training compares models on later, held-out rounds and can restore an earlier model when its replacement performs poorly.
+
+The Chrome extension popup and draggable floating panel show the same live cards through the paired local bridge. Collapse the panel with its header button; expand **Last 10 visible periods** to review collected rows. Stopping collection removes the page panel. Both interfaces clear expired estimates even if the next refresh fails, and show the reason when no estimate is available. Reload the extension in `chrome://extensions` and reload the authorized tab after updating its files.
+
+The receiver uses the current champion after a fresh, clean batch. It needs at least ten consecutive results from the same source and enough history for the fitted model. It displays a number only when a trained model has displaced equal chances and assigns one number a unique top score of at least 0.20. Otherwise the panel shows **No estimate**. This threshold filters model scores. It does not establish a 20% win rate or guarantee an advantage.
+
+For the 30-second game, estimates expire from the panel 30 seconds after collection at the latest. The app cannot verify the game's clock. It assumes the next numeric ID follows the latest completed ID. A gap or a reset can leave that estimate unmatched. The app never advances the website or places bets.
+
+The local `round_estimates` table saves each issued estimate once before the result arrives. Only a later collection of that exact period from the same source can count as correct or wrong. Skipped rounds and offline simulations stay outside this score. All estimates remain stored across restarts, including older entries beyond the ten shown.
+
 ## Phase 3 pattern analysis
 
 Section 1 of Phase 3 describes the stored history in more depth and tests every apparent pattern against chance. **Patterns are research hypotheses, not verified prediction rules.** The analysis only reads the database.
@@ -103,7 +117,7 @@ On the 123 records, **0 of 2,639 tested pairs were unusual**. Without the correc
 
 ## Phase 3C error analysis and self-learning
 
-The app now simulates predictions on stored history, records every one permanently, explains the misses and retrains itself when enough new rounds arrive. **Everything is an offline simulation on past rounds, and past accuracy does not establish the probability of any future result.**
+The training engine simulates predictions on stored history, records every one permanently, explains the misses and retrains when enough new rounds arrive. Past accuracy does not establish the probability of a future result.
 
 Open **Error analysis** at the top right of the main window. It shows accuracy, performance history, why predictions missed, confusion matrices and calibration, colour overlap, training history and recommended improvements.
 
@@ -480,7 +494,7 @@ Choose the scan interval in the Chrome popup and start from the authorized histo
 
 ## Phase 5C floating desktop research dashboard
 
-Choose **Open floating dashboard** in the control panel. The compact view shows collection and training at a glance. The expanded view adds the ten latest stored results, offline evaluation counts and accuracy, calibration, and a review of archived simulations. The window remembers its geometry, opacity, theme, view, and always-on-top preference for each local database.
+Choose **Open floating dashboard** in the control panel. The default view shows [automatic next-number estimates](#automatic-next-number-estimates), the last ten completed periods, and a separate prediction-history tab. Recent periods remain available in compact mode. The footer shows the collection connection and last synchronization time. **Advanced view** adds collection details, training, offline accuracy, calibration and archived simulations. The window remembers its geometry, opacity, theme, view and always-on-top preference for each local database.
 
 The monitor reads SQLite and the persisted training state in the background while it is open. Historical accuracy and calibration come from evaluated outcomes. The simulation review shows archived model outputs and the corresponding actual result when available. Theoretical equal-chance probabilities appear separately as a reference.
 
@@ -518,7 +532,7 @@ During live collection a backup is made at most every 15 minutes and when a sess
 
 ## Phase 6A automatic result verification and feedback
 
-Every recorded result is matched with the offline predictions made for its round, and each prediction is then checked. **This is evaluation of stored history only. No prediction is made for a round before it is stored.**
+The offline evaluator scores simulations only on stored rounds. The separate next-number archive has its own matching rules.
 
 ![Research monitor with verification and the latest error review](docs/phase6a-feedback-dashboard.png)
 
@@ -547,7 +561,7 @@ It prints the checks and every review, and exits with 1 if any evaluation fails.
 
 ## Phase 6B adaptive learning and model improvement
 
-Each training cycle adapts its models to the stored history, using only evaluations that passed verification and only rounds before its test block. **Everything remains offline research on stored rounds; no prediction is made for an unrecorded round.** All 19 model types, the 618 features and every stored record are kept.
+Each training cycle adapts its models to stored history, using only simulations that passed verification and rounds before its test block. All 19 model types, the 618 features and every stored record are kept.
 
 | Capability | How it works |
 | --- | --- |
@@ -570,7 +584,7 @@ Each training cycle adapts its models to the stored history, using only evaluati
 
 ## Phase 6C integrated performance and reliability monitoring
 
-The **AI dashboard** now brings training, optimization, error analysis and model performance together with the health of the data and the computer. **Everything remains offline research and simulation on stored rounds.** All 19 model types, the 618 features, every stored record, rollback and restart recovery are kept.
+The **AI dashboard** brings training, optimization, error analysis and model performance together with the health of the data and the computer. Its metrics describe offline simulations on stored rounds. All 19 model types, the 618 features, every stored record, rollback and restart recovery are kept.
 
 | Capability | How it works |
 | --- | --- |
@@ -602,7 +616,7 @@ The sum of 1 / (*j* (*j* + 1)) over all *j* is 1, so no number of checks exceeds
 
 ## Phase 7 integration, compatibility and desktop packages
 
-Version 0.7.0 completes the integration of the earlier phases and prepares the desktop packages. **Everything remains offline research and simulation on stored rounds**: the extension reads only a page the user opens and chooses to send, nothing is clicked or placed on a website, and the local simulator stays the default source until permission to collect from a real website is confirmed. All 19 model types, the 618 features, automatic self-training, error analysis, model optimization, the floating dashboard and every stored record are kept. The mathematical formula engine follows in Phase 8.
+Version 0.7.0 completes the integration of the earlier phases and prepares the desktop packages. The extension reads only a page the user opens and chooses to send. It never clicks or places anything on a website. The local simulator stays the default source until permission to collect from a real website is confirmed. All 19 model types, the 618 features, automatic self-training, error analysis, model optimization, the floating dashboard and every stored record are kept. The mathematical formula engine follows in Phase 8.
 
 | Area | Change |
 | --- | --- |
@@ -616,3 +630,39 @@ Version 0.7.0 completes the integration of the earlier phases and prepares the d
 | Packages | Windows EXE and macOS APP with all modelling libraries, so all 19 model types work in the packaged app; see [Desktop packages](#desktop-packages-windows-exe-and-macos-app) |
 
 Python 3.11, 3.12 and 3.13 are supported. Chrome 116 or newer is needed for the extension.
+
+## Selected Features v4 Research Preview
+
+Choose **Display mode → Research Preview · Selected Features v4** on the main or
+floating desktop dashboard. The paired Chrome floating panel follows this shared
+workspace setting. Preview uses the saved `selected_features-v4` checkpoint; if
+it is unavailable, the panel explains that rather than substituting a model.
+
+Both interfaces read the same immutable, prospective forecast: upcoming period,
+independent colour, Big/Small and number choices, their model probabilities,
+model version, last resolved prediction and actual, wrong streaks, and the last
+10 issued predictions. These probabilities are **unvalidated model estimates**,
+not measured accuracy or a guarantee. Ties are labelled. Colour means the exact
+label, including Red + Violet and Green + Violet.
+
+Each fresh original received through the collector issues and commits the next
+forecast before displaying it. Duplicate batches do not change it. Results match
+only originals from the same source and game received after the forecast was
+stored. Importing old results never creates prospective wins. Preview history
+starts empty; offline evaluations do not populate it. After 30 seconds a stored
+forecast remains visible with an **Expired** label until fresh history arrives.
+Stale history, insufficient consecutive source history, or a missing checkpoint
+shows a waiting reason. No scores are invented to fill missing data.
+
+Wrong-streak minimum, maximum and average use completed nonzero runs of wrong
+resolved forecasts for this model, source and game. Current is the trailing run
+of resolved forecasts. Unobserved period gaps break runs. An em dash means there
+is not yet an observation, including no completed run for the historical metrics.
+The last 10 issued rows retain pending and expired forecasts as well as outcomes.
+
+Preview does not change the champion, promotion rules, statistical checks or
+automatic training preferences. All 19 registered model types remain available
+to the existing training and validation pipeline. Available saved model
+checkpoints also receive prospective background evaluations; unavailable or
+ineligible checkpoints do not produce fabricated records. Preview evaluations
+live in separate append-only tables and never count as champion evidence.

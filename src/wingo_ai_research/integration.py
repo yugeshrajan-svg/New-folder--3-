@@ -20,6 +20,7 @@ from .learning_metrics import performance, scored
 from .learning_models import EQUAL_CHANCES
 from .learning_report import DISCLAIMER, model_title, reliability
 from .research_sequence import build_sequence
+from .round_estimates import record_next
 from .self_learning import SelfLearning
 from .service import ImportOutcome, ImportService, ValidationFailed
 from .training_controller import TrainingController
@@ -71,8 +72,52 @@ class HistoryReceiver:
         self.authorization = authorization
         self.service = ImportService(repository)
         self._status_lock = Lock()
+        self._prediction_lock = Lock()
         self._status_revision: tuple[int, tuple[int, int]] | None = None
         self._status_snapshot: dict = {}
+        self._prediction_reader = None
+
+    def prediction_status(self) -> dict:
+        """A source-scoped, secret-free prediction view for the paired extension."""
+        from .floating_research import FloatingResearchReader
+        from .prediction_view import prediction_payload, waiting_reason
+
+        with self._prediction_lock:
+            # The public preview is already stored and source-scoped. Reading it
+            # must not rebuild the unrelated champion dashboard and its reviews
+            # on every history change. That work can exceed Chrome's deadline.
+            store = SelfLearning(self.repository).store
+            if store.preview_mode():
+                from .research_preview import read_snapshot
+
+                latest = self.repository.fetch_records(limit=1, newest_first=True)
+                return read_snapshot(
+                    store,
+                    latest[0].period_id if latest else None,
+                    source_id=self.authorization.source_id,
+                )
+            if self._prediction_reader is None:
+                self._prediction_reader = FloatingResearchReader(self.repository)
+            snapshot = self._prediction_reader.read()
+            if snapshot.preview_mode:
+                from .research_preview import read_snapshot
+
+                return read_snapshot(
+                    self._prediction_reader.learning.store,
+                    snapshot.latest_result.period_id if snapshot.latest_result else None,
+                    source_id=self.authorization.source_id,
+                )
+            current = snapshot.current_estimate
+            if current and current.get("source_id") != self.authorization.source_id:
+                current = None
+            latest = snapshot.latest_result.period_id if snapshot.latest_result else None
+            view = prediction_payload(latest, current)
+            view["reason"] = (
+                "Waiting for the matching result."
+                if view["state"] == "ready"
+                else waiting_reason(snapshot)
+            )
+            return view
 
     def sync_status(self) -> dict:
         """Read the current history summary and only this paired source's sync metadata."""
@@ -210,6 +255,53 @@ class HistoryReceiver:
             except (DatabaseError, OSError, sqlite3.Error, ValueError):
                 self.record_error("training")
                 outcome = replace(outcome, learning_warning=SYNC_ERRORS["training"])
+        if (
+            outcome.insertion.inserted
+            and not outcome.replayed
+            and not outcome.insertion.conflicts
+            and not report.invalid_rows
+            and not outcome.feature_warning
+            and not outcome.learning_warning
+            and outcome.learning_update
+            and (outcome.learning_update.verification or {}).get("verified")
+        ):
+            try:
+                record_next(SelfLearning(self.repository), identity)
+            except Exception:
+                # A model failure must not cause Chrome to resubmit a committed batch.
+                _LOG.exception("Could not prepare the next research estimate")
+                self.record_error("analysis")
+                outcome = replace(outcome, learning_warning="History saved. Estimate unavailable.")
+        # Preview is independent of champion qualification and validation evidence.
+        preview_store = None
+        try:
+            from .research_preview import match_results, record_failure
+            from .research_preview import record_next as record_preview
+
+            preview_store = SelfLearning(self.repository).store
+            match_results(preview_store)
+            if (
+                outcome.insertion.inserted
+                and not outcome.replayed
+                and preview_store.preview_mode()
+            ):
+                reason = record_preview(preview_store, identity)
+                if reason:
+                    outcome = replace(
+                        outcome,
+                        learning_warning=reason,
+                    )
+        except Exception as exc:
+            _LOG.exception("Could not update the prospective research preview")
+            if preview_store is not None:
+                try:
+                    record_failure(preview_store, f"Research inference unavailable: {exc}")
+                except Exception:
+                    _LOG.exception("Could not persist the research inference failure")
+            outcome = replace(
+                outcome,
+                learning_warning=f"Research inference unavailable: {exc}",
+            )
         return outcome
 
 

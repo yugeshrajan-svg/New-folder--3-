@@ -18,16 +18,19 @@ from .learning_errors import CAUSES, FOUND, POSSIBLE, rounds_to_detect
 from .learning_metrics import MIN_ROUNDS, TARGETS, chance_baselines, performance, scored
 from .learning_models import EQUAL_CHANCES, FAMILIES, MIN_LEVEL, family_of
 from .model_registry import ADVANCED, gpu_available, registry_status
+from .model_streaks import streak_report, write_streaks
 from .monitoring import health, render_health
 from .pattern_report import _markdown_table, new_export_folder, number_text
 from .research import _atomic_csv, _atomic_text, _json_text
+from .research_preview import MODEL_ID as PREVIEW_MODEL
 from .research_sequence import SequenceReport, build_sequence
 from .self_learning import SelfLearning, times
 from .training_jobs import PROFILES, Resources, TrainingFile, job_state
 
 TARGET_TITLES = {"number": "Number", "colour": "Exact colour", "size": "Big/Small"}
 DISCLAIMER = (
-    "Offline simulation on stored history. Past accuracy does not establish the probability of "
+    "Performance cards show historical simulations. The Model streaks tab also covers live "
+    "forecasts. Past accuracy does not establish the probability of "
     "any future result."
 )
 _CLEAR = 20
@@ -82,15 +85,15 @@ def reliability(result: dict, *, reference: bool) -> dict:
             "times_better_than_chance": 1.0,
         }
     if better >= _CLEAR:
-        verdict = "Better than equal chances on unseen rounds"
+        verdict = "Lower observed number log loss than equal chances in this simulation"
     elif better <= 1 / _CLEAR:
         verdict = "Worse than equal chances on unseen rounds"
     else:
         verdict = "No better than equal chances so far"
     return {
         "verdict": verdict + (f"; poorly calibrated for {', '.join(poor)}" if poor else ""),
-        "detail": f"Over {rounds:,} unseen rounds it fitted the results {times(better)} times as "
-        f"well as equal chances. {_CLEAR} times would be clear evidence.",
+        "detail": f"Across {rounds:,} simulations it fitted the results {times(better)} times as "
+        f"well as equal chances. {_CLEAR} is the descriptive reporting threshold.",
         "times_better_than_chance": better,
     }
 
@@ -102,19 +105,26 @@ def _views(learning: SelfLearning, report: dict | None) -> list[dict]:
     rows = learning.store.scoring_rows("evaluated_at IS NOT NULL")
     champion = [row for row in rows if row["role"] == "champion"]
     groups = [("champion", "Champion at the time", champion)]
+    families = {}
+    versions = {}
+    for row in rows:
+        name, model, period = row["model_name"], row["model_id"], row["period_id"]
+        versions.setdefault(model, []).append(row)
+        family = families.setdefault(name, {})
+        previous = family.get(period)
+        if previous is None or int(model.rpartition("-v")[2]) > int(
+            previous["model_id"].rpartition("-v")[2]
+        ):
+            family[period] = row
     groups += [
         (
             name,
             family.title,
-            [
-                row
-                for row in rows
-                if row["model_name"] == name and row["role"] in ("challenger", "reference")
-            ],
+            list(families.get(name, {}).values()),
         )
         for name, family in {**FAMILIES, **ADVANCED}.items()
-        if name != EQUAL_CHANCES
     ]
+    groups.extend((model, model_title(model), sample) for model, sample in versions.items())
     views = []
     for key, title, group in groups:
         if group:
@@ -304,7 +314,43 @@ def dashboard(repository: HistoryRepository, *, deep: bool = False) -> dict:
         for run in reversed(runs)
         if run["run_id"] in decisions and run["run_id"] in reports
     ]
+    promoted = {event["model_id"] for event in events if event["kind"] == "promoted"}
+
+    def validation(model_id):
+        if models[model_id]["model_name"] == EQUAL_CHANCES:
+            return "Equal-chance reference"
+        if model_id in promoted:
+            return "Passed promotion test"
+        if model_id == PREVIEW_MODEL:
+            return "Unvalidated research preview"
+        return "Unvalidated"
+
+    catalog = [dict(key="champion", title="Champion at the time", status="Historical role")]
+    for family in registered["models"]:
+        checkpoints = [m for m in models.values() if m["model_name"] == family["name"]]
+        eligibility = "Eligible" if family["status"] == "active" else family["status"].capitalize()
+        states = ", ".join(dict.fromkeys(validation(m["model_id"]) for m in checkpoints))
+        catalog.append(
+            dict(
+                key=family["name"],
+                title=family["title"],
+                status=f"{eligibility} · {states or 'No checkpoint'}",
+                note=family["note"],
+            )
+        )
+        for m in sorted(checkpoints, key=lambda m: m["model_version"]):
+            key = m["model_id"]
+            catalog.append(
+                dict(
+                    key=key,
+                    title=model_title(key),
+                    status=f"{eligibility} family · {validation(key)}",
+                    note=family["note"],
+                )
+            )
     result = {
+        "selector": catalog,
+        "streaks": streak_report(learning.store),
         "phase": "Phase 4D · AI training and performance",
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "database": str(repository.path),
@@ -567,6 +613,7 @@ def export_learning(repository: HistoryRepository, output_directory: str | Path)
                     for name in (
                         "predictions.csv",
                         "scores.csv",
+                        "model_streaks.csv",
                         "error_analysis.csv",
                         "training_history.csv",
                         "optimization_trials.csv",
@@ -581,6 +628,7 @@ def export_learning(repository: HistoryRepository, output_directory: str | Path)
                 },
             },
         }
+        write_streaks(staging / "model_streaks.csv", report["streaks"])
         _atomic_csv(
             staging / "predictions.csv",
             _PREDICTION_COLUMNS,
@@ -941,7 +989,9 @@ def render_learning_report(report: dict) -> str:
         "",
         report["disclaimer"],
         "",
-        "## Accuracy on unseen rounds",
+        "Full histories, matched comparisons and streak distributions are in model_streaks.csv.",
+        "",
+        "## Historical simulation accuracy",
         "",
         *_markdown_table(
             ["Model", "Target", "Rounds", "Correct", "Accuracy", "95% interval", "Chance", "p"]

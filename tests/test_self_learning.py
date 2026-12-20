@@ -260,7 +260,9 @@ def test_dashboard_and_export_agree_with_the_stored_predictions(tmp_path):
     for target in ("number", "colour", "size"):
         right = sum(row[f"{target}_correct"] for row in rows)
         assert report["totals"][target] == {"correct": right, "incorrect": len(rows) - right}
-    assert len(report["views"]) == 6 and report["recommendations"]
+    assert len(report["views"]) == 13 and report["recommendations"]
+    assert len(report["selector"]) == 26
+    assert next((tmp_path / "out").glob("learning_*/model_streaks.csv")).is_file()
     assert all(len(view["errors"]["findings"]) == 10 for view in report["views"])
     lines = (tmp_path / "out").glob("learning_*/predictions.csv")
     assert len(next(lines).read_text(encoding="utf-8").splitlines()) == len(rows) + 1

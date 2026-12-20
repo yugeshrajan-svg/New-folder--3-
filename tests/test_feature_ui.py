@@ -189,8 +189,9 @@ def test_empty_history(qtbot, tmp_path):
 
 def test_existing_tabs_are_unchanged(qtbot, tmp_path):
     window = window_with(qtbot, tmp_path)
-    assert window.tabs.count() == 7
-    assert window.tabs.tabText(6) == "Pattern Analysis"
+    assert window.tabs.count() == 8
+    assert window.tabs.tabText(1) == "Predictions"
+    assert window.tabs.tabText(7) == "Pattern Analysis"
 
 
 def test_pattern_tab_names_exact_colour(qtbot, tmp_path):

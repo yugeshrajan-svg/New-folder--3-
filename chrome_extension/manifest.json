@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
   "name": "WinGo AI Research — Displayed History",
-  "version": "0.6.0",
+  "version": "0.7.2",
   "minimum_chrome_version": "120",
-  "description": "Read visible historical table rows from a page you explicitly authorize and save locally.",
+  "description": "Live colour, size and number estimates with authorized visible-history collection saved locally.",
   "permissions": ["activeTab", "scripting", "storage", "alarms", "nativeMessaging"],
   "host_permissions": ["http://127.0.0.1/*"],
   "background": {"service_worker": "background.js"},
-  "action": {"default_title": "WinGo displayed history", "default_popup": "popup.html"},
+  "action": {"default_title": "WinGo live dashboard", "default_popup": "popup.html"},
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'; connect-src http://127.0.0.1:*"
   }

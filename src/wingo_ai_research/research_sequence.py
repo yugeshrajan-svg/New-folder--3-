@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from itertools import pairwise
 
 from .domain import ResultRecord
+from .periods import period_distance
 
 
 class ChronologyError(ValueError):
@@ -94,8 +95,10 @@ def build_sequence(
                 f"Numeric period aliases {previous!r} and {record.period_id!r}; reconcile first"
             )
         numeric_ids[numeric] = record.period_id
-    sorted_ids = sorted(numeric_ids)
-    missing = sum(max(right - left - 1, 0) for left, right in pairwise(sorted_ids))
+    sorted_ids = [numeric_ids[key] for key in sorted(numeric_ids)]
+    missing = sum(
+        max((period_distance(left, right) or 0) - 1, 0) for left, right in pairwise(sorted_ids)
+    )
     warnings: list[str] = []
     if order == "event":
         unknown = sum(record.timestamp_kind != "event" for record in history)
@@ -118,7 +121,7 @@ def build_sequence(
     previous: ResultRecord | None = None
     for record in history:
         if previous is not None:
-            gap = int(record.period_id) != int(previous.period_id) + 1
+            gap = period_distance(previous.period_id, record.period_id) != 1
             source = break_on_source_change and record.data_source != previous.data_source
             gap_boundaries += int(gap)
             source_boundaries += int(source)

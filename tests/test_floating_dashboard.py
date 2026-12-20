@@ -35,6 +35,12 @@ def test_visible_dashboard_refreshes_collected_results_while_workspace_is_busy(q
         qtbot.waitUntil(lambda: history.rowCount() == 10, timeout=5_000)
         assert window._busy
         assert [history.item(i, 0).text() for i in (0, 9)] == ["000112", "000103"]
+        assert history.isVisible()
+        assert window.dashboard.simple_estimate.isVisible()
+        window.dashboard.set_compact(True)
+        assert history.isVisible()
+        window.dashboard.set_advanced(True)
+        assert history.isVisible()
     finally:
         release.set()
     qtbot.waitUntil(lambda: window.dashboard.count.text() == "Stored records  12", timeout=10_000)

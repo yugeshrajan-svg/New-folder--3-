@@ -1,0 +1,76 @@
+{
+  "provenance": "Read-only snapshot of ten visible completed history rows; no URL, credentials, hidden rows, or website requests.",
+  "layout": {
+    "selector": "body",
+    "mode": "rows",
+    "columns": {
+      "period_id": 0,
+      "number": 1,
+      "size": 2,
+      "colour": 3
+    }
+  },
+  "rows": [
+    {
+      "colour": "red",
+      "number": "6",
+      "period_id": "20261219100052544",
+      "size": "big"
+    },
+    {
+      "colour": "red+violet",
+      "number": "0",
+      "period_id": "20261219100052543",
+      "size": "small"
+    },
+    {
+      "colour": "green",
+      "number": "7",
+      "period_id": "20261219100052542",
+      "size": "big"
+    },
+    {
+      "colour": "red",
+      "number": "4",
+      "period_id": "20261219100052541",
+      "size": "small"
+    },
+    {
+      "colour": "green",
+      "number": "1",
+      "period_id": "20261219100052540",
+      "size": "small"
+    },
+    {
+      "colour": "green",
+      "number": "3",
+      "period_id": "20261219100052539",
+      "size": "small"
+    },
+    {
+      "colour": "green",
+      "number": "7",
+      "period_id": "20261219100052538",
+      "size": "big"
+    },
+    {
+      "colour": "green",
+      "number": "1",
+      "period_id": "20261219100052537",
+      "size": "small"
+    },
+    {
+      "colour": "red",
+      "number": "8",
+      "period_id": "20261219100052536",
+      "size": "big"
+    },
+    {
+      "colour": "red+violet",
+      "number": "0",
+      "period_id": "20261219100052535",
+      "size": "small"
+    }
+  ],
+  "legacy_selected_hidden_svg_symbols": 53
+}

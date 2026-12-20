@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body { font: 14px sans-serif; padding: 8px; } table { width: 100%; }</style>
+<table class="history"><thead><tr><th>Period</th><th>Number</th><th>Colour</th><th>Big/Small</th></tr></thead>
+<tbody><tr><td>000100</td><td>7</td><td>green</td><td>big</td></tr></tbody></table>
+<div data-wingo-floating-panel data-fixture-orphan>Stale panel from a previous extension context</div>
+<script src="../../extraction.js"></script>
+<script src="../../panel-ui.js"></script>
+<script>
+// Synthetic page only: intercept the closed root to inspect isolation and expiry.
+let panelRoot;
+let listener;
+const batches = [];
+const originalShadow = Element.prototype.attachShadow;
+Element.prototype.attachShadow = function (options) {
+  const root = originalShadow.call(this, options);
+  if (this.hasAttribute("data-wingo-floating-panel")) panelRoot = root;
+  return root;
+};
+const state = {continue: true, running: true, connection: "Connected", prediction: {
+  period_id: "000101", number: 0, colour: "red+violet", size: "small", state: "ready",
+  expires_at: new Date(Date.now() + 700).toISOString()},
+  history: [{period_id: "000099", number: "0", colour: "red+violet", size: "small"}]};
+globalThis.chrome = {runtime: {id: "fixture-extension",
+  onMessage: {addListener: callback => { listener = callback; }},
+  sendMessage: async message => {
+    if (message.type === "wingo:panel") return state;
+    if (message.type === "wingo:batch") batches.push(message.rows);
+    return {continue: true};
+  }}};
+</script>
+<script src="../../content.js"></script>
+<script>
+listener({type: "wingo:begin", session: {id: "test-session", url: location.href, demo: true,
+  selector: "table.history", layout: {mode: "auto"}, intervalSeconds: 2}},
+  {id: "fixture-extension"}, () => {});
+const result = {};
+setTimeout(() => {
+  result.orphanRemoved = document.querySelector("[data-fixture-orphan]") === null;
+  result.singlePanel = document.querySelectorAll("[data-wingo-floating-panel]").length === 1;
+  result.values = [...panelRoot.querySelectorAll(".wingo-value")].map(node => node.textContent);
+  result.periods = [...panelRoot.querySelectorAll(".wingo-period")].map(node => node.textContent);
+  result.closed = document.querySelector("[data-wingo-floating-panel]").shadowRoot === null;
+  result.isolated = document.querySelectorAll(".wingo-card").length === 0;
+  result.fits = document.querySelector("[data-wingo-floating-panel]").getBoundingClientRect().width <= innerWidth;
+  const toggle = panelRoot.querySelector(".wingo-toggle");
+  toggle.click();
+  result.collapsed = toggle.getAttribute("aria-expanded") === "false";
+  toggle.click();
+}, 150);
+setTimeout(() => {
+  result.expired = [...panelRoot.querySelectorAll(".wingo-value")].every(node => node.textContent === "No estimate");
+  result.collectedPeriods = batches.flat().map(row => row.period_id);
+  listener({type: "wingo:stop", sessionId: "test-session"}, {id: "fixture-extension"}, () => {});
+  result.removed = document.querySelector("[data-wingo-floating-panel]") === null;
+  const output = document.createElement("pre");
+  output.id = "result";
+  output.textContent = JSON.stringify(result);
+  document.body.append(output);
+}, 1400);
+</script>

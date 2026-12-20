@@ -7,7 +7,7 @@ const vm = require("node:vm");
 const {webcrypto} = require("node:crypto");
 
 test("all shipped extension scripts pass JavaScript syntax compilation", () => {
-  for (const script of ["background.js", "content.js", "popup.js", "extraction.js"]) {
+  for (const script of ["background.js", "content.js", "popup.js", "extraction.js", "panel-ui.js"]) {
     const code = fs.readFileSync(path.join(__dirname, "..", script), "utf8");
     assert.doesNotThrow(() => new vm.Script(code, {filename: script}));
   }
@@ -49,10 +49,15 @@ const row = {period_id: "000123", number: "5", colour: "green+violet", size: "bi
 
 function worker(fetchImplementation = async (_, options) => response(JSON.parse(options.body)), {
   local = {}, pairing = {running: true, protocol_version: 1, game_id: "wingo-30s", source_id: "test-chrome"},
+  sessionStorage = {},
+  signals = AbortSignal,
 } = {}) {
-  const state = {storage: {}, local, injections: [], tabMessages: [], fetches: [],
+  const state = {storage: sessionStorage, local, injections: [], tabMessages: [], fetches: [],
     healthRequests: [], listeners: {}, now: Date.now()};
-  const clock = class extends Date { static now() { return state.now; } };
+  const clock = class extends Date {
+    constructor(...args) { super(...(args.length ? args : [state.now])); }
+    static now() { return state.now; }
+  };
   const chrome = {
     storage: {
       session: {
@@ -77,7 +82,7 @@ function worker(fetchImplementation = async (_, options) => response(JSON.parse(
     scripting: {executeScript: async details => { state.injections.push(details); }}
   };
   const context = vm.createContext({
-    chrome, URL, AbortSignal, AbortController, TextEncoder, crypto: webcrypto, Date: clock,
+    chrome, URL, AbortSignal: signals, AbortController, TextEncoder, crypto: webcrypto, Date: clock,
     fetch: async (...args) => {
       if (args[0].endsWith("/health")) {
         state.healthRequests.push(args);
@@ -90,6 +95,7 @@ function worker(fetchImplementation = async (_, options) => response(JSON.parse(
   });
   vm.runInContext(fs.readFileSync(path.join(__dirname, "../background.js"), "utf8"), context);
   state.message = (message, sender = popup) => context.handleMessage(message, sender);
+  state.resume = () => context.resumeCollection();
   state.start = overrides => state.message({
     type: "wingo:start", authorized: true, token,
     endpoint: "http://127.0.0.1:8765", selector: "table", ...overrides
@@ -112,6 +118,99 @@ function response(payload, replayed = false) {
     batch_id: payload.batch_id, replayed, counts: {inserted: 1}})};
 }
 
+test("floating panel receives only the selected session's public prediction fields", async () => {
+  const current = worker(undefined, {pairing: {running: true, protocol_version: 1,
+    game_id: "wingo-30s", source_id: "test-chrome", latest_completed_period: "000123",
+    prediction: {period_id: "000124", number: 0, colour: "red+violet", size: "small",
+      state: "ready", expires_at: new Date(Date.now() + 30000).toISOString()}}});
+  await current.start();
+  const message = {type: "wingo:panel", sessionId: current.session().id};
+  const sender = {tab: {id: 7}, frameId: 0, url: page};
+  const panel = await current.message(message, sender);
+  assert.equal(panel.prediction.number, 0);
+  assert.equal(panel.prediction.period_id, "000124");
+  assert.equal(JSON.stringify(panel).includes(token), false);
+  assert.equal(panel.endpoint, undefined);
+  assert.equal(panel.url, undefined);
+  assert.equal((await current.message(message, {...sender, frameId: 1})).continue, false);
+  assert.equal((await current.message(message, {...sender, tab: {id: 8}})).continue, false);
+  await current.batch({rows: [{...row, period_id: "000124", number: "0",
+    colour: "red+violet", size: "small"}]});
+  const completed = await current.message(message, sender);
+  assert.equal(completed.prediction.state, "waiting");
+  assert.equal(completed.prediction.period_id, "000125");
+  current.now += 31000;
+  assert.equal((await current.message(message, sender)).prediction.state, "waiting");
+});
+
+test("panel refreshes live predictions without collecting new website rows", async () => {
+  const pairing = {running: true, protocol_version: 1, game_id: "wingo-30s",
+    source_id: "test-chrome", latest_completed_period: "000123"};
+  const current = worker(undefined, {pairing});
+  await current.start();
+  await current.settle();
+  pairing.prediction = {period_id: "000124", number: 7, colour: "green", size: "big",
+    state: "ready", expires_at: new Date(current.now + 30000).toISOString()};
+  current.now += 2100;
+  const panel = await current.message({type: "wingo:panel", sessionId: current.session().id},
+    {tab: {id: 7}, frameId: 0, url: page});
+  assert.equal(panel.prediction.number, 7);
+  assert.equal(current.healthRequests.length, 2);
+  assert.equal(current.fetches.length, 0);
+});
+
+test("Research Preview keeps its authoritative independent categories, scores and expired snapshot", async () => {
+  const preview = {mode: "research_preview", validation: "unvalidated_research",
+    model_name: "Selected Features", model_version: 4, snapshot_id: 42,
+    state: "ready", period_id: "000124", after_period: "000123", number: 0, colour: "green", size: "big",
+    probabilities: {number: 0.11, colour: 0.46, size: 0.52},
+    probability_text: {number: "11.00%", colour: "46.00%", size: "52.00%"},
+    expires_at: new Date(Date.now() + 30000).toISOString(),
+    wrong_streaks: {number: {minimum: 1, maximum: 3, average: 2, current: 2}},
+    results: [], last_result: null};
+  const current = worker(undefined, {pairing: {running: true, protocol_version: 1,
+    game_id: "wingo-30s", source_id: "test-chrome", latest_completed_period: "000123", prediction: preview}});
+  await current.start();
+  await current.settle();
+  const sender = {tab: {id: 7}, frameId: 0, url: page};
+  const message = {type: "wingo:panel", sessionId: current.session().id};
+  const read = await current.message(message, sender);
+  assert.equal(read.prediction.number, 0);
+  assert.equal(read.prediction.colour, "green");
+  assert.equal(read.prediction.size, "big");
+  assert.equal(read.prediction.snapshot_id, 42);
+  assert.equal(read.prediction.probability_text.colour, "46.00%");
+  assert.equal(read.prediction.wrong_streaks.number.current, 2);
+  current.now += 31000;
+  const expired = await current.message(message, sender);
+  assert.equal(expired.prediction.state, "expired");
+  assert.equal(expired.prediction.number, 0);
+  assert.equal(expired.prediction.probabilities.number, 0.11);
+});
+
+test("Research Preview uses the authoritative database latest period when a cached preview is stale", async () => {
+  const preview = {mode: "research_preview", validation: "unvalidated_research",
+    model_name: "Selected Features", model_version: 4, snapshot_id: 42,
+    state: "expired", period_id: "20261219100052617", after_period: "20261219100052616",
+    number: 7, colour: "green", size: "big",
+    probabilities: {number: 0.11, colour: 0.46, size: 0.52},
+    expires_at: new Date(Date.now() - 1000).toISOString(),
+    reason: "Estimate expired · awaiting a fresh original result.",
+    wrong_streaks: {}, results: [], last_result: null};
+  const current = worker(undefined, {pairing: {running: true, protocol_version: 1,
+    game_id: "wingo-30s", source_id: "test-chrome",
+    latest_completed_period: "20261219100052648", prediction: preview}});
+  await current.start();
+  await current.settle();
+  const panel = await current.message({type: "wingo:panel", sessionId: current.session().id},
+    {tab: {id: 7}, frameId: 0, url: page});
+  assert.equal(panel.prediction.period_id, "20261219100052649");
+  assert.equal(panel.prediction.after_period, "20261219100052648");
+  assert.equal(panel.prediction.number, null);
+  assert.equal(panel.prediction.state, "waiting");
+  assert.match(panel.prediction.reason, /stored preview target is stale/);
+});
+
 test("background worker requires explicit permission and narrow loopback destination", async () => {
   const current = worker();
   await assert.rejects(current.start({authorized: false}), /Confirm/);
@@ -123,7 +222,7 @@ test("only selected tab is injected; page receives no desktop token", async () =
   const current = worker();
   assert.equal((await current.start()).ok, true);
   assert.equal(current.injections[0].target.tabId, 7);
-  assert.deepEqual(Array.from(current.injections[0].files), ["extraction.js", "content.js"]);
+  assert.deepEqual(Array.from(current.injections[0].files), ["extraction.js", "panel-ui.js", "content.js"]);
   assert.equal(current.session().token, token);
   assert.equal(JSON.stringify(current.tabMessages).includes(token), false);
   const status = await current.message({type: "wingo:status"});
@@ -380,4 +479,155 @@ test("the simulator authenticates a restarted receiver at a new port without reu
   assert.equal(state.saved.wingoPairedSimulator, undefined);
   assert.equal(state.current.wingoCollectionSession.running, false);
   assert.equal(state.alarm, null);
+});
+
+
+test("healthy receiver and historical database sync never imply a current collection", async () => {
+  const current = worker(undefined, {pairing: {running: true, protocol_version: 1,
+    game_id: "wingo-30s", source_id: "test-chrome", last_successful_sync: "2026-12-19T00:00:00Z"}});
+  await current.start();
+  let status = await current.message({type: "wingo:status"});
+  assert.equal(status.connection, "Connected");
+  assert.match(status.collection, /waiting for the first visible scan/);
+  current.now += 100000;
+  status = await current.message({type: "wingo:status"});
+  assert.equal(status.connection, "Connected");
+  assert.match(status.collection, /Collector stale/);
+  await current.batch();
+  await current.settle();
+  status = await current.message({type: "wingo:status"});
+  assert.match(status.collection, /Collection verified/);
+});
+
+test("suspended worker resumes durable outbox without another DOM scan or new authorization", async () => {
+  const offline = worker(async () => { throw new Error("offline"); });
+  await offline.start();
+  await offline.batch();
+  await offline.settle();
+  const saved = structuredClone(offline.storage);
+  saved.wingoCollectionSession.retryAfter = 0;
+  const batchId = offline.pending()[0].id;
+  const restarted = worker(undefined, {local: offline.local, sessionStorage: saved});
+  await restarted.resume();
+  await restarted.settle();
+  assert.equal(restarted.pending(), undefined);
+  assert.equal(restarted.fetches.length, 1);
+  assert.equal(JSON.parse(restarted.fetches[0][1].body).batch_id, batchId);
+  assert.equal(restarted.injections.length, 0);
+  assert.equal(restarted.tabMessages[0].message.type, "wingo:ping");
+});
+
+test("unexpected scan failure is visible while preserving the authorized session", async () => {
+  const current = worker();
+  await current.start();
+  const sender = {tab: {id: 7}, frameId: 0, url: page};
+  await current.message({type: "wingo:scan-error", sessionId: current.session().id}, sender);
+  assert.match((await current.message({type: "wingo:status"})).collection, /scan failed/);
+  assert.equal(current.session().running, true);
+  await current.batch();
+  await current.settle();
+  assert.equal(current.session().captureError, "");
+  assert.equal(current.fetches.length, 1);
+});
+
+test("runtime listener ignores unrelated internal messages", () => {
+  const current = worker();
+  let replied = false;
+  const result = current.listeners.message({type: "unrelated"}, popup, () => { replied = true; });
+  assert.equal(result, false);
+  assert.equal(replied, false);
+});
+
+
+test("hidden tabs pause visible collection while their durable queue remains usable", async () => {
+  const current = worker();
+  await current.start();
+  const sender = {tab: {id: 7}, frameId: 0, url: page};
+  await current.message({type: "wingo:sync", sessionId: current.session().id, visibility: "hidden"}, sender);
+  const paused = await current.message({type: "wingo:status"});
+  assert.equal(paused.connection, "Connected");
+  assert.match(paused.collection, /paused.*hidden/);
+  await current.batch();
+  await current.settle();
+  assert.match((await current.message({type: "wingo:status"})).collection, /Collection verified/);
+});
+
+test("row-selection failure is actionable and discovery counters are sanitized", async () => {
+  const current = worker();
+  await current.start();
+  await current.batch({rows: [], scan: {tableFound: true, layout: {
+    kind: "rows", problem: "rows_unmatched", fields: ["period_id", "number"], rows: 0,
+    candidates: 400, visibleCandidates: 12, groups: 3, selectedRows: 0,
+    token: "must not appear", arbitrary: "must not appear"}}});
+  await current.settle();
+  const status = await current.message({type: "wingo:status"});
+  assert.match(status.status, /Period column/);
+  assert.match(status.collection, /row selector and column order/);
+  assert.equal(status.scan.layout.candidates, 400);
+  assert.equal(status.scan.layout.visibleCandidates, 12);
+  assert.equal(status.scan.layout.selectedRows, 0);
+  assert.equal(JSON.stringify(status).includes("must not appear"), false);
+  assert.equal(current.fetches.length, 0);
+  await current.batch();
+  await current.settle();
+  assert.match((await current.message({type: "wingo:status"})).collection, /Collection verified/);
+});
+
+test("an acknowledgement timeout retains the exact batch and identifies the failed stage", async () => {
+  const current = worker(async (_, options) => {
+    options.signal.throwIfAborted();
+  }, {signals: {any: AbortSignal.any.bind(AbortSignal),
+    timeout: () => AbortSignal.abort(new DOMException("Delayed acknowledgement", "TimeoutError"))}});
+  await current.start();
+  await current.batch();
+  await current.settle();
+  const ids = current.fetches.map(([, options]) => JSON.parse(options.body).batch_id);
+  assert.equal(ids.length, 3);
+  assert.equal(new Set(ids).size, 1);
+  assert.equal(current.pending()[0].id, ids[0]);
+  assert.match(current.session().error, /acknowledge within 25 seconds.*kept locally/);
+  assert.equal(current.session().connection, "Retrying");
+});
+
+test("reconnection prioritizes new visible periods while retaining every captured batch", async () => {
+  const offline = worker(async () => { throw new Error("offline"); });
+  await offline.start();
+  for (const period_id of ["000123", "000124", "000125"]) {
+    await offline.batch({rows: [{...row, period_id}]});
+    await offline.settle();
+  }
+  const queued = structuredClone(offline.pending());
+  assert.equal(queued.length, 3);
+  const saved = structuredClone(offline.storage);
+  saved.wingoCollectionSession.retryAfter = 0;
+  const recovered = worker(undefined, {local: offline.local, sessionStorage: saved});
+  await recovered.resume();
+  await recovered.settle();
+  const delivered = recovered.fetches.map(([, options]) => JSON.parse(options.body));
+  assert.deepEqual(delivered.map(batch => batch.rows[0].period_id), ["000125", "000124", "000123"]);
+  assert.deepEqual(delivered.map(batch => batch.batch_id), queued.map(batch => batch.id).reverse());
+  assert.equal(recovered.pending(), undefined);
+});
+
+test("a long queue refreshes the public snapshot before its last acknowledgement", async () => {
+  const offline = worker(async () => { throw new Error("offline"); });
+  await offline.start();
+  for (const period_id of ["000123", "000124", "000125"]) {
+    await offline.batch({rows: [{...row, period_id}]});
+    await offline.settle();
+  }
+  const saved = structuredClone(offline.storage);
+  saved.wingoCollectionSession.retryAfter = 0;
+  const healthCounts = [];
+  const online = worker(async (_, options) => {
+    healthCounts.push(online.healthRequests.length);
+    online.now += 31000;
+    return response(JSON.parse(options.body));
+  }, {local: offline.local, sessionStorage: saved});
+  await online.resume();
+  await online.settle();
+  assert.equal(healthCounts.length, 3);
+  assert.ok(healthCounts[1] > healthCounts[0]);
+  assert.ok(healthCounts[2] > healthCounts[1]);
+  assert.equal(online.pending(), undefined);
 });

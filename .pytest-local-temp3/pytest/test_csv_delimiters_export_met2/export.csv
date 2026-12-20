@@ -1,0 +1,3 @@
+period_id	number	colour	size	timestamp	collection_timestamp	data_source	timestamp_kind
+
+000123	5	green+violet	big	2026-12-16T00:00:00Z	2026-12-16T01:00:00Z	archive	event

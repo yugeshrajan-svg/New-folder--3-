@@ -1,0 +1,13 @@
+source,field,name,p_value,adjusted_p_value,verdict,reason
+Phase 2,number,Number uniformity chi-square test,,,not enough data,Conservative chi-square validity check: observed and expected counts must all be >=5.
+Phase 2,size,Big/Small exact binomial test,0.1550019040032606,0.3100038080065212,consistent with chance,
+Phase 2,size,Gap-aware conditional binary runs test,0.2749200306823902,0.3100038080065212,consistent with chance,
+Phase 3A,number,Strongest link at any lag up to 10,0.36,1.0,consistent with chance,
+Phase 3A,number,Next depends on last result,0.82,1.0,consistent with chance,
+Phase 3A,number,Next depends on last two,0.52,1.0,consistent with chance,
+Phase 3A,colour,Strongest link at any lag up to 10,0.42,1.0,consistent with chance,
+Phase 3A,colour,Next depends on last result,0.5,1.0,consistent with chance,
+Phase 3A,colour,Next depends on last two,0.04,1.0,consistent with chance,
+Phase 3A,size,Strongest link at any lag up to 10,0.62,1.0,consistent with chance,
+Phase 3A,size,Next depends on last result,0.12,1.0,consistent with chance,
+Phase 3A,size,Next depends on last two,0.46,1.0,consistent with chance,

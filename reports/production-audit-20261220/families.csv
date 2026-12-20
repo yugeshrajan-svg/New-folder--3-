@@ -1,0 +1,20 @@
+﻿name,title,group,minimum_rounds,gpu,status,note,selector_status,checkpoints
+equal_chances,Equal chances,Statistical,0,False,active,Always trained.,Eligible · Equal-chance reference,1
+frequency,Number frequency,Statistical,0,False,active,Always trained.,Eligible · Unvalidated,8
+size_pattern,Big/Small pattern,Statistical,0,False,active,Always trained.,Eligible · Unvalidated,8
+markov_1,"Markov, last number",Markov chain,0,False,active,Always trained.,Eligible · Unvalidated,8
+markov_2,"Markov, last two numbers",Markov chain,0,False,active,Always trained.,Eligible · Unvalidated,8
+selected_features,Selected features,Linear,0,False,active,Always trained.,"Eligible · Unvalidated, Unvalidated research preview",8
+bayesian,Bayesian averaging,Bayesian,300,False,active,Trained in the next cycle.,Eligible · Unvalidated,5
+online,Online learning,Online,600,False,active,Trained in the next cycle.,Eligible · Unvalidated,4
+logistic_regression,Logistic regression,Linear,600,False,active,Trained in the next cycle.,Eligible · Unvalidated,4
+random_forest,Random Forest,Trees,2000,False,waiting for data,Needs 279 more training rounds.,Waiting for data · No checkpoint,0
+extra_trees,Extra Trees,Trees,2000,False,waiting for data,Needs 279 more training rounds.,Waiting for data · No checkpoint,0
+gradient_boosting,Gradient Boosting,Boosting,2000,False,waiting for data,Needs 279 more training rounds.,Waiting for data · No checkpoint,0
+xgboost,XGBoost,Boosting,3000,True,waiting for data,"Needs 1,279 more training rounds.",Waiting for data · No checkpoint,0
+lightgbm,LightGBM,Boosting,3000,False,waiting for data,"Needs 1,279 more training rounds.",Waiting for data · No checkpoint,0
+catboost,CatBoost,Boosting,3000,True,waiting for data,"Needs 1,279 more training rounds.",Waiting for data · No checkpoint,0
+gru,GRU network,Neural network,6000,False,waiting for data,"Needs 4,279 more training rounds.",Waiting for data · No checkpoint,0
+lstm,LSTM network,Neural network,6000,False,waiting for data,"Needs 4,279 more training rounds.",Waiting for data · No checkpoint,0
+weighted_ensemble,Weighted ensemble,Ensemble,600,False,active,Trained in the next cycle.,Eligible · Unvalidated,4
+stacking_ensemble,Stacking ensemble,Ensemble,2000,False,waiting for data,Needs 279 more training rounds.,Waiting for data · No checkpoint,0

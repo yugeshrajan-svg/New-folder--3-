@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 from ..feature_report import interval_text, percent
 from ..learning_metrics import WINDOWS
 from ..learning_report import TARGET_TITLES
+from ..model_streaks import FULL
 from ..pattern_report import number_text
 from ..training_jobs import job_state
 from .main_window import _fill, _label, _table
@@ -149,7 +150,10 @@ class LearningWindow(QDialog):
         controls = QHBoxLayout()
         controls.addWidget(_label("Show"))
         self.view_choice = QComboBox()
-        self.view_choice.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
+        self.view_choice.setMinimumContentsLength(26)
+        self.view_choice.setSizeAdjustPolicy(
+            QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+        )
         self.view_choice.currentIndexChanged.connect(self._show_view)
         controls.addWidget(self.view_choice)
         controls.addStretch()
@@ -177,7 +181,7 @@ class LearningWindow(QDialog):
         cards = QHBoxLayout()
         self.cards = {}
         for key, title in (
-            ("all", "All evaluated predictions"),
+            ("all", "Evaluated simulations"),
             ("rounds", "Rounds for this model"),
             *TARGET_TITLES.items(),
         ):
@@ -195,6 +199,7 @@ class LearningWindow(QDialog):
 
         self.views = QTabWidget()
         self._build_overview()
+        self._build_streaks()
         self._build_health()
         self._build_accuracy()
         self._build_comparison()
@@ -256,6 +261,116 @@ class LearningWindow(QDialog):
         )
         layout.addWidget(_label("Recent training jobs"))
         layout.addWidget(self.job_table, 2)
+
+    def _build_streaks(self):
+        layout = self._page("Model streaks")
+        self.streak_scope = QComboBox()
+        self.streak_scope.currentIndexChanged.connect(self._show_streaks)
+        layout.addWidget(self.streak_scope)
+        self.streak_note = _label("")
+        self.streak_note.setWordWrap(True)
+        layout.addWidget(self.streak_note)
+        self.streak_table = _table(
+            [
+                "Evidence",
+                "Source / game",
+                "Checkpoint or family",
+                "Target",
+                "Rounds",
+                "Comparable",
+                "Right",
+                "Wrong",
+                "Accuracy",
+                "Current at last result",
+                "Last period",
+                "Right min / max / mean",
+                "Wrong min / max / mean",
+                "Correct lengths × counts",
+                "Incorrect lengths × counts",
+            ]
+        )
+        layout.addWidget(self.streak_table)
+        layout.addWidget(
+            _label(
+                "Runs reset at gaps and checkpoint changes. Counts include the final observed run."
+            )
+        )
+
+    def _choose_streaks(self):
+        report = self.report["streaks"]
+        key = self.view_choice.currentData()
+        previous = self.streak_scope.currentData()
+        self.streak_scope.blockSignals(True)
+        self.streak_scope.clear()
+        self.streak_scope.addItem(FULL, "")
+        models = {m["model_id"] for m in self.report["models"] if m["model_name"] == key}
+        if key == "champion" and self.report["champion"]:
+            models.add(self.report["champion"]["model_id"])
+        for cohort, peers in report["cohorts"].items():
+            if key in peers or models.intersection(peers):
+                self.streak_scope.addItem(
+                    f"{cohort} · identical unseen periods · {len(peers)} checkpoints", cohort
+                )
+        self.streak_scope.setCurrentIndex(max(self.streak_scope.findData(previous), 0))
+        self.streak_scope.blockSignals(False)
+        self._show_streaks()
+
+    def _show_streaks(self, *_):
+        if self.report is None:
+            return
+        cohort = self.streak_scope.currentData()
+        model = self.view_choice.currentData()
+        rows = [
+            r
+            for r in self.report["streaks"]["rows"]
+            if r["cohort"] == cohort and (cohort or r["model"] == model)
+        ]
+        note = (
+            "Every checkpoint below scored the same original periods in this evidence stream."
+            if cohort
+            else "Full histories include disputed records. Comparable rounds pass evidence checks."
+        )
+        self.streak_note.setText(note if rows else "No resolved predictions for this selection.")
+
+        def lengths(r, side):
+            mean = r[side + "_average"]
+            return (
+                "—"
+                if mean is None
+                else f"{r[side + '_shortest']} / {r[side + '_longest']} / {mean:.2f}"
+            )
+
+        def distribution(r, side):
+            return (
+                ", ".join(
+                    f"{length} × {count}" for length, count in r[side + "_distribution"].items()
+                )
+                or "—"
+            )
+
+        _fill(
+            self.streak_table,
+            (
+                (
+                    r["evidence"],
+                    f"{r['source']} / {r['game']}",
+                    r["model"],
+                    TARGET_TITLES[r["target"]],
+                    r["evaluated"],
+                    r["comparable_rounds"],
+                    r["correct"],
+                    r["incorrect"],
+                    percent(r["accuracy"]),
+                    f"{r['current']} {r['current_length']}",
+                    r["last_period"],
+                    lengths(r, "correct"),
+                    lengths(r, "incorrect"),
+                    distribution(r, "correct"),
+                    distribution(r, "incorrect"),
+                )
+                for r in rows
+            ),
+        )
 
     def _build_health(self) -> None:
         layout = self._page("Health and reliability")
@@ -489,7 +604,9 @@ class LearningWindow(QDialog):
     def _build_history(self) -> None:
         layout = self._page("Performance history")
         layout.addWidget(
-            _label("Line: accuracy on unseen rounds. Whiskers: 95% interval. Dashes: chance alone.")
+            _label(
+                "Simulation accuracy with 95% intervals. Dashes show chance."
+            )
         )
         self.chart = HistoryChart()
         self.history_table = _table(
@@ -766,9 +883,7 @@ class LearningWindow(QDialog):
             spin.setEnabled(not busy and custom)
         self.save_limits.setEnabled(not busy and custom)
         self._training_buttons()
-        self.export_button.setEnabled(
-            not busy and self.report is not None and bool(self.report["views"])
-        )
+        self.export_button.setEnabled(not busy and self.report is not None)
         self.diagnostics_button.setEnabled(not busy and self.report is not None)
 
     def _training_buttons(self) -> None:
@@ -1018,8 +1133,14 @@ class LearningWindow(QDialog):
         chosen = self.view_choice.currentData()
         self.view_choice.blockSignals(True)
         self.view_choice.clear()
-        for view in report["views"]:
-            self.view_choice.addItem(view["title"], view["key"])
+        for item in report["selector"]:
+            title = f"{item['title']} · {item['status']}"
+            self.view_choice.addItem(title, item["key"])
+            self.view_choice.setItemData(
+                self.view_choice.count() - 1,
+                title + "  " + item.get("note", ""),
+                Qt.ItemDataRole.ToolTipRole,
+            )
         self.view_choice.setCurrentIndex(max(self.view_choice.findData(chosen), 0))
         self.view_choice.blockSignals(False)
         self._show_view()
@@ -1088,14 +1209,36 @@ class LearningWindow(QDialog):
         )
 
     def _view(self) -> dict | None:
-        index = self.view_choice.currentIndex()
-        return self.report["views"][index] if self.report and index >= 0 else None
+        if self.report:
+            key = self.view_choice.currentData()
+            return next((v for v in self.report["views"] if v["key"] == key), None)
+        return None
 
     def _show_view(self, *_) -> None:
         view = self._view()
         self._show_recent_evaluations()
+        if self.report:
+            self._choose_streaks()
         if view is None:
-            self.reliability_text.setText("No predictions are stored yet.")
+            for table in (
+                self.score_table,
+                self.history_table,
+                self.finding_table,
+                self.miss_table,
+                self.rolling_table,
+                self.calibration_table,
+                self.confusion_table,
+                self.member_table,
+            ):
+                table.setRowCount(0)
+            self.chart.show_blocks([])
+            for key in ("rounds", *TARGET_TITLES):
+                value, note = self.cards[key]
+                value.setText("0" if key == "rounds" else "—")
+                note.setText("No historical simulation results")
+            for label in (self.error_text, self.calibration_text, self.member_text):
+                label.clear()
+            self.reliability_text.setText("No historical simulations for this selection.")
             return
         result, reliability = view["performance"], view["reliability"]
         self.reliability_text.setText(f"{reliability['verdict']}. {reliability['detail']}")

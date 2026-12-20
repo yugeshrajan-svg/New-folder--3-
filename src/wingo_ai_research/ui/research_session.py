@@ -34,20 +34,27 @@ class ResearchSessionPanel(QFrame):
         layout.setSpacing(8)
 
         header = QHBoxLayout()
-        title = _status_label("OFFLINE RESEARCH SESSION", "eyebrow")
-        title.setWordWrap(False)
-        header.addWidget(title)
-        self.session = _status_label("Stopped", "windowStatus")
+        self.session = _status_label("Stopped", "sessionStatus")
         self.session.setWordWrap(False)
         header.addWidget(self.session)
         self.source = _status_label("", "muted")
         header.addWidget(self.source, 1)
-        self.automatic = QCheckBox("Automatic training")
-        self.automatic.setStyleSheet("background: transparent;")
-        header.addWidget(self.automatic)
+        self.dashboard_button = QPushButton("Open floating dashboard")
+        self.start_button = QPushButton("Start simulator")
+        self.stop_button = QPushButton("Stop session")
+        self.stop_button.setObjectName("stopSession")
+        self.history_button = QPushButton("Recorded history")
+        self.history_button.hide()
+        self.setup_button = QPushButton("Set up Chrome")
+        self.setup_button.setObjectName("primary")
+        for button in (self.history_button, self.start_button, self.stop_button, self.setup_button):
+            header.addWidget(button)
         layout.addLayout(header)
 
-        states = QGridLayout()
+        self.details = QWidget()
+        self.details.setObjectName("sessionDetails")
+        states = QGridLayout(self.details)
+        states.setContentsMargins(0, 5, 0, 0)
         states.setHorizontalSpacing(24)
         states.setVerticalSpacing(2)
         self.connection = _status_label("Stopped")
@@ -63,24 +70,9 @@ class ResearchSessionPanel(QFrame):
             states.setColumnStretch(column, 1)
             states.addWidget(_status_label(caption, "muted"), 0, column)
             states.addWidget(value, 1, column, Qt.AlignmentFlag.AlignTop)
-        layout.addLayout(states)
-
-        actions = QHBoxLayout()
-        self.start_button = QPushButton("Start research session")
-        self.start_button.setObjectName("primary")
-        self.stop_button = QPushButton("Stop research session")
-        self.dashboard_button = QPushButton("Open floating dashboard")
-        self.history_button = QPushButton("Return to recorded history")
-        self.history_button.hide()
-        for button in (
-            self.start_button,
-            self.stop_button,
-            self.dashboard_button,
-            self.history_button,
-        ):
-            actions.addWidget(button)
-        actions.addStretch(1)
-        layout.addLayout(actions)
+        self.automatic = QCheckBox("Automatic training")
+        states.addWidget(self.automatic, 0, 3, 2, 1)
+        layout.addWidget(self.details)
 
         notices = QHBoxLayout()
         self.error = _status_label("", "staleNotice")
@@ -95,6 +87,12 @@ class ResearchSessionPanel(QFrame):
 
     def set_session(self, status: str, *, can_start: bool, can_stop: bool) -> None:
         self.session.setText(status)
+        if self.session.property("active") != (status == "Active"):
+            self.session.setProperty("active", status == "Active")
+            self.session.style().unpolish(self.session)
+            self.session.style().polish(self.session)
+        self.start_button.setVisible(not can_stop or can_start)
+        self.stop_button.setVisible(can_stop)
         self.start_button.setEnabled(can_start)
         self.stop_button.setEnabled(can_stop)
 

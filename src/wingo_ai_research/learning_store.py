@@ -283,6 +283,20 @@ class LearningStore:
 
     # --- settings -------------------------------------------------------------------------
 
+    def preview_mode(self) -> bool:
+        rows = self._select("SELECT value FROM learning_meta WHERE key='research_preview'")
+        return bool(rows and rows[0]["value"] == "on")
+
+    def set_preview_mode(self, enabled: bool) -> None:
+        if type(enabled) is not bool:
+            raise ValueError("Research Preview must be enabled or disabled.")
+        self.initialize()
+        with self.writer() as connection, connection:
+            connection.execute(
+                "INSERT OR REPLACE INTO learning_meta VALUES ('research_preview', ?)",
+                ("on" if enabled else "off",),
+            )
+
     def automatic(self) -> bool:
         rows = self._select("SELECT value FROM learning_meta WHERE key='automatic'")
         return not rows or rows[0]["value"] == "on"
@@ -363,6 +377,7 @@ class LearningStore:
         """Newest archived model outputs, with the observed outcome where matched."""
         return self._select(
             "SELECT period_id, model_name, model_version, model_id, role, run_id, "
+            "past_results, number_correct, colour_correct, size_correct, "
             "predicted_number, predicted_colour, predicted_size, "
             "actual_number, actual_colour, actual_size, "
             "number_probabilities, colour_probabilities, size_probabilities, "

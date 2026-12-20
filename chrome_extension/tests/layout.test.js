@@ -35,11 +35,45 @@ function read(fixture, ...reads) {
     return JSON.parse(output[1].replace(/&lt;/g, "<").replace(/&gt;/g, ">")
       .replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&amp;/g, "&"));
   } finally {
+    assert.ok(path.resolve(profile).startsWith(path.resolve(os.tmpdir()) + path.sep));
     fs.rmSync(profile, {recursive: true, force: true});
   }
 }
 
 const row = (period_id, number, colour, size) => ({period_id, number, colour, size});
+const recorded = require("../../tests/fixtures/visible-history-v071.json");
+
+test("recorded body layout selects visible history instead of hidden SVG sprite symbols", browser, () => {
+  const [result, explicit] = read("recorded-body-sprites.html", {layout: recorded.layout},
+    {layout: {...recorded.layout, rowSelector: ".record-body > .van-row"}});
+  assert.deepEqual(explicit.rows, recorded.rows);
+  assert.deepEqual(result.rows, recorded.rows);
+  assert.equal(result.scan.layout.rows, 10);
+  assert.equal(result.scan.layout.selectedRows, 10);
+  assert.equal(result.scan.invalid, 0);
+  assert.ok(result.scan.layout.visibleCandidates >= 10);
+});
+
+test("configured row discovery ignores sprites, unrelated groups, hidden and offscreen rows", browser, () => {
+  const layout = {selector: "body", mode: "rows", columns: {period_id: 0, number: 1, size: 2, colour: 3}};
+  const [result, scoped, empty, hidden, wrongOrder] = read("configured-row-guards.html",
+    {layout}, {layout: {...layout, selector: ".history"}}, {layout: {...layout, selector: ".empty"}},
+    {layout: {...layout, rowSelector: "#offscreen-rows .entry"}},
+    {layout: {...layout, selector: ".history", columns: {period_id: 3, number: 1, size: 2, colour: 0}}});
+  const expected = [row("8101", "5", "green+violet", "big"), row("8104", "8", "red", "big")];
+  assert.deepEqual(result.rows, expected);
+  assert.deepEqual(scoped.rows, expected);
+  assert.equal(result.scan.pending, 1);
+  assert.equal(result.scan.invalid, 1);
+  assert.equal(result.scan.layout.reasons.colour, 1);
+  assert.equal(result.scan.layout.selectedRows, 4);
+  assert.deepEqual(empty.rows, []);
+  assert.equal(empty.scan.layout.problem, "rows");
+  assert.deepEqual(hidden.rows, []);
+  assert.equal(hidden.scan.layout.problem, "rows_hidden");
+  assert.deepEqual(wrongOrder.rows, []);
+  assert.equal(wrongOrder.scan.layout.problem, "rows_unmatched");
+});
 const DIV_ROWS = [
   row("202612170010", "0", "red+violet", "small"),
   row("202612170009", "5", "green+violet", "big"),
@@ -102,7 +136,7 @@ test("rows without a header use the configured column order", browser, () => {
 
 test("layout settings are respected and every refusal is explained", browser, () => {
   const [missing, notTable, textOnly, rowSelector, badCell, badContainer] = read("div-rows.html",
-    {layout: {}},
+    {layout: {selector: ".absent", mode: "rows"}},
     {layout: {selector: ".history", mode: "table"}},
     {layout: {selector: ".history", colourSource: "text"}},
     {layout: {selector: ".history", mode: "rows", rowSelector: ".history-body > .row"}},
@@ -141,7 +175,9 @@ test("layout settings are checked before use", () => {
   assert.throws(() => parser.normalizeLayout({rowSelector: "x".repeat(501)}), /^Error: Layout:/);
   assert.throws(() => parser.normalizeLayout({columns: {period_id: 0, number: 0, size: 1, colour: 2}}),
     /not valid/);
-  assert.throws(() => parser.columnsFromText("period, number, size"), /must name/);
+  assert.deepEqual(parser.columnsFromText("period, number, size"),
+    {period_id: 0, number: 1, size: 2, colour: -1});
+  assert.throws(() => parser.columnsFromText("number, size"), /must name/);
   assert.throws(() => parser.columnsFromText("period, issue, number, size, colour"), /Ambiguous/);
   assert.equal(parser.classifyCells(["12", "3", "Blue", "Small"],
     parser.columnMapping(["Period", "Number", "Colour", "Size"])).reason, "colour");
@@ -187,7 +223,7 @@ test("the worker passes only checked layout settings to the authorized tab", asy
   assert.equal(current.injections.length, 0);
   assert.equal((await current.start({mode: "rows", rowSelector: " .row ", colourSource: "indicator",
     columns: {period_id: 0, number: 1, size: 2, colour: 3}, script: "alert(1)"})).ok, true);
-  assert.deepEqual(Array.from(current.injections[0].files), ["extraction.js", "content.js"]);
+  assert.deepEqual(Array.from(current.injections[0].files), ["extraction.js", "panel-ui.js", "content.js"]);
   assert.deepEqual(JSON.parse(JSON.stringify(current.tabMessages[0].session.layout)), {mode: "rows", rowSelector: ".row",
     cellSelector: "", colourSource: "indicator", columns: {period_id: 0, number: 1, size: 2, colour: 3}});
   assert.equal(current.tabMessages[0].session.selector, ".history");

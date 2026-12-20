@@ -14,6 +14,7 @@ from pathlib import Path
 from .csv_import import CSVValidationIssue, CSVValidationReport
 from .domain import ResultRecord
 from .importers import canonical_header, parse_data
+from .periods import period_distance
 
 PROFILE_NAME = "standard-0-9"
 PROFILE_REFERENCE = "https://dmplay.kalam.trade/wingo-rules/"
@@ -193,11 +194,16 @@ def audit_periods(records: list[ResultRecord]) -> dict:
                 conflicts.append(record.period_id)
         else:
             seen[record.period_id] = record
-    numeric = sorted({int(period) for period in seen})
-    gaps = [
-        {"start": str(left + 1), "end": str(right - 1), "count": right - left - 1}
+    originals = {int(period): period for period in seen}
+    numeric = sorted(originals)
+    distances = [
+        (left, right, period_distance(originals[left], originals[right]))
         for left, right in zip(numeric, numeric[1:], strict=False)
-        if right > left + 1
+    ]
+    gaps = [
+        {"start": str(left + 1), "end": str(right - 1), "count": distance - 1}
+        for left, right, distance in distances
+        if distance is not None and distance > 1
     ]
     aliases = {}
     for period in seen:
@@ -210,7 +216,8 @@ def audit_periods(records: list[ResultRecord]) -> dict:
         "numeric_aliases": [ids for ids in aliases.values() if len(ids) > 1],
         "missing_periods": sum(g["count"] for g in gaps),
         "missing_ranges": gaps,
+        "unquantified_boundaries": sum(distance is None for _, _, distance in distances),
         "gap_assumption": (
-            "Single consecutive numeric period sequence with step 1; interior gaps only."
+            "Consecutive counters within a date and series; date/series boundaries are unknown."
         ),
     }

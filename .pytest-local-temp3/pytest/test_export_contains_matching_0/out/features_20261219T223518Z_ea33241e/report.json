@@ -1,0 +1,1347 @@
+{
+  "phase": "Phase 3B · Feature engineering and statistical research",
+  "created_at": "2026-12-19T22:35:17+00:00",
+  "database": "C:\\Users\\yuges\\OneDrive\\Documents\\GitHub\\New-folder--3-\\.pytest-local-temp3\\pytest\\test_export_contains_matching_0\\db\\history.sqlite3",
+  "feature_file": "C:\\Users\\yuges\\OneDrive\\Documents\\GitHub\\New-folder--3-\\.pytest-local-temp3\\pytest\\test_export_contains_matching_0\\db\\history.features.sqlite3",
+  "record_count": 60,
+  "history_fingerprint": "5d59d020c64de00f562a46491fb6f78edbdc384241aeb7eff7610a3c5e32290b",
+  "up_to_date": true,
+  "sequence": {
+    "order": "period",
+    "chronology_verified": false,
+    "segment_lengths": [
+      30,
+      30
+    ],
+    "missing_periods": 10
+  },
+  "features": {
+    "total": 618,
+    "catalogue_version": "cc3566017263e89f",
+    "windows": [
+      5,
+      10,
+      20,
+      50,
+      100,
+      500
+    ],
+    "groups": [
+      {
+        "group": "previous_results",
+        "description": "The last 1 to 10 results",
+        "count": 60
+      },
+      {
+        "group": "rolling_shares",
+        "description": "Share of each label in the window",
+        "count": 114
+      },
+      {
+        "group": "recurrence",
+        "description": "Rounds since each number appeared",
+        "count": 66
+      },
+      {
+        "group": "transitions",
+        "description": "Which labels followed which in the window",
+        "count": 126
+      },
+      {
+        "group": "pattern_rates",
+        "description": "How often each pattern occurred in the window",
+        "count": 108
+      },
+      {
+        "group": "distribution",
+        "description": "Entropy, average, spread and variety",
+        "count": 36
+      },
+      {
+        "group": "hot_cold",
+        "description": "Highest and lowest number counts",
+        "count": 36
+      },
+      {
+        "group": "streaks",
+        "description": "Current and longest streaks",
+        "count": 72
+      }
+    ]
+  },
+  "training_sets": [
+    {
+      "past_results": 5,
+      "rows": 50,
+      "features": 123,
+      "note": "Far fewer rows than features: a fitted model would mostly learn noise.",
+      "exported": true
+    },
+    {
+      "past_results": 10,
+      "rows": 40,
+      "features": 229,
+      "note": "Far fewer rows than features: a fitted model would mostly learn noise.",
+      "exported": true
+    },
+    {
+      "past_results": 20,
+      "rows": 20,
+      "features": 305,
+      "note": "Far fewer rows than features: a fitted model would mostly learn noise.",
+      "exported": true
+    },
+    {
+      "past_results": 50,
+      "rows": 0,
+      "features": 381,
+      "note": "Empty: needs an unbroken run of 51; the longest unbroken run is 30.",
+      "exported": false
+    },
+    {
+      "past_results": 100,
+      "rows": 0,
+      "features": 457,
+      "note": "Empty: needs an unbroken run of 101; the longest unbroken run is 30.",
+      "exported": false
+    },
+    {
+      "past_results": 500,
+      "rows": 0,
+      "features": 533,
+      "note": "Empty: needs an unbroken run of 501; the longest unbroken run is 30.",
+      "exported": false
+    }
+  ],
+  "distributions": {
+    "records": 60,
+    "number": {
+      "0": 5,
+      "1": 7,
+      "2": 5,
+      "3": 11,
+      "4": 8,
+      "5": 4,
+      "6": 5,
+      "7": 3,
+      "8": 8,
+      "9": 4
+    },
+    "exact_colour": {
+      "red": 26,
+      "green": 25,
+      "violet": 0,
+      "red+violet": 5,
+      "green+violet": 4
+    },
+    "colour_membership": {
+      "red": 31,
+      "green": 29,
+      "violet": 9
+    },
+    "size": {
+      "small": 36,
+      "big": 24
+    }
+  },
+  "colour_streaks": {
+    "min_length": 5,
+    "exact": {
+      "longest": 4,
+      "current": {
+        "value": "red",
+        "length": 1
+      },
+      "streaks": []
+    },
+    "membership": {
+      "red": {
+        "longest": 5,
+        "current": 1,
+        "streaks": [
+          {
+            "value": "red",
+            "length": 5,
+            "start_period": "41",
+            "end_period": "45",
+            "segment_id": 1,
+            "cut_off_by_gap_or_end": false,
+            "may_have_started_earlier": true
+          },
+          {
+            "value": "red",
+            "length": 5,
+            "start_period": "57",
+            "end_period": "61",
+            "segment_id": 1,
+            "cut_off_by_gap_or_end": false,
+            "may_have_started_earlier": false
+          }
+        ]
+      },
+      "green": {
+        "longest": 4,
+        "current": 0,
+        "streaks": []
+      },
+      "violet": {
+        "longest": 1,
+        "current": 0,
+        "streaks": []
+      }
+    },
+    "definition": "Exact-colour streaks need the identical label, so red+violet ends a red streak. Membership streaks need the colour to be part of each result, so red+violet continues both a red and a violet streak."
+  },
+  "update_log": [
+    {
+      "id": 1,
+      "finished_at": "2026-12-19T22:35:17+00:00",
+      "trigger": "research",
+      "status": "updated",
+      "records": 60,
+      "new_rows": 60,
+      "recalculated_rows": 0,
+      "unchanged_rows": 0,
+      "removed_rows": 0,
+      "duplicates": 0,
+      "conflicts": 0,
+      "feature_count": 618,
+      "catalogue_version": "cc3566017263e89f",
+      "training_rows": {
+        "5": 50,
+        "10": 40,
+        "20": 20,
+        "50": 0,
+        "100": 0,
+        "500": 0
+      },
+      "distributions": {
+        "records": 60,
+        "number": {
+          "0": 5,
+          "1": 7,
+          "2": 5,
+          "3": 11,
+          "4": 8,
+          "5": 4,
+          "6": 5,
+          "7": 3,
+          "8": 8,
+          "9": 4
+        },
+        "exact_colour": {
+          "red": 26,
+          "green": 25,
+          "violet": 0,
+          "red+violet": 5,
+          "green+violet": 4
+        },
+        "colour_membership": {
+          "red": 31,
+          "green": 29,
+          "violet": 9
+        },
+        "size": {
+          "small": 36,
+          "big": 24
+        }
+      },
+      "duration_seconds": 0.0289535000010801,
+      "message": "60 new, 0 recalculated, 0 removed."
+    }
+  ],
+  "verification": {
+    "record_count": 60,
+    "settings": {
+      "order": "period",
+      "level": 10,
+      "seed": 1,
+      "significance": 0.05,
+      "random_reorderings": 19,
+      "pattern_reorderings": 49
+    },
+    "standard_tests": [
+      {
+        "source": "Phase 2",
+        "id": "number_uniform_chi_square",
+        "name": "Number uniformity chi-square test",
+        "field": "number",
+        "p_value": null,
+        "adjusted_p_value": null,
+        "verdict": "not enough data",
+        "reason": "Conservative chi-square validity check: observed and expected counts must all be >=5."
+      },
+      {
+        "source": "Phase 2",
+        "id": "size_fair_binomial",
+        "name": "Big/Small exact binomial test",
+        "field": "size",
+        "p_value": 0.1550019040032606,
+        "adjusted_p_value": 0.3100038080065212,
+        "verdict": "consistent with chance",
+        "reason": null
+      },
+      {
+        "source": "Phase 2",
+        "id": "segmented_size_runs",
+        "name": "Gap-aware conditional binary runs test",
+        "field": "size",
+        "p_value": 0.2749200306823902,
+        "adjusted_p_value": 0.3100038080065212,
+        "verdict": "consistent with chance",
+        "reason": null
+      },
+      {
+        "source": "Phase 3A",
+        "id": "number:autocorrelation:any_lag",
+        "name": "Strongest link at any lag up to 10",
+        "field": "number",
+        "p_value": 0.36,
+        "adjusted_p_value": 1.0,
+        "verdict": "consistent with chance",
+        "reason": null
+      },
+      {
+        "source": "Phase 3A",
+        "id": "number:markov:1",
+        "name": "Next depends on last result",
+        "field": "number",
+        "p_value": 0.82,
+        "adjusted_p_value": 1.0,
+        "verdict": "consistent with chance",
+        "reason": null
+      },
+      {
+        "source": "Phase 3A",
+        "id": "number:markov:2",
+        "name": "Next depends on last two",
+        "field": "number",
+        "p_value": 0.52,
+        "adjusted_p_value": 1.0,
+        "verdict": "consistent with chance",
+        "reason": null
+      },
+      {
+        "source": "Phase 3A",
+        "id": "colour:autocorrelation:any_lag",
+        "name": "Strongest link at any lag up to 10",
+        "field": "colour",
+        "p_value": 0.42,
+        "adjusted_p_value": 1.0,
+        "verdict": "consistent with chance",
+        "reason": null
+      },
+      {
+        "source": "Phase 3A",
+        "id": "colour:markov:1",
+        "name": "Next depends on last result",
+        "field": "colour",
+        "p_value": 0.5,
+        "adjusted_p_value": 1.0,
+        "verdict": "consistent with chance",
+        "reason": null
+      },
+      {
+        "source": "Phase 3A",
+        "id": "colour:markov:2",
+        "name": "Next depends on last two",
+        "field": "colour",
+        "p_value": 0.04,
+        "adjusted_p_value": 1.0,
+        "verdict": "consistent with chance",
+        "reason": null
+      },
+      {
+        "source": "Phase 3A",
+        "id": "size:autocorrelation:any_lag",
+        "name": "Strongest link at any lag up to 10",
+        "field": "size",
+        "p_value": 0.62,
+        "adjusted_p_value": 1.0,
+        "verdict": "consistent with chance",
+        "reason": null
+      },
+      {
+        "source": "Phase 3A",
+        "id": "size:markov:1",
+        "name": "Next depends on last result",
+        "field": "size",
+        "p_value": 0.12,
+        "adjusted_p_value": 1.0,
+        "verdict": "consistent with chance",
+        "reason": null
+      },
+      {
+        "source": "Phase 3A",
+        "id": "size:markov:2",
+        "name": "Next depends on last two",
+        "field": "size",
+        "p_value": 0.46,
+        "adjusted_p_value": 1.0,
+        "verdict": "consistent with chance",
+        "reason": null
+      }
+    ],
+    "confidence_intervals": [
+      {
+        "field": "number",
+        "label": "0",
+        "count": 5,
+        "records": 60,
+        "share": 0.08333333333333333,
+        "interval_95": [
+          0.03612045660173076,
+          0.1806894201833441
+        ],
+        "simultaneous_95": [
+          0.02583898793494578,
+          0.23756093038406195
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "number",
+        "label": "1",
+        "count": 7,
+        "records": 60,
+        "share": 0.11666666666666667,
+        "interval_95": [
+          0.0576772064005603,
+          0.2217878802417086
+        ],
+        "simultaneous_95": [
+          0.04308480204002417,
+          0.2792431228134629
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "number",
+        "label": "2",
+        "count": 5,
+        "records": 60,
+        "share": 0.08333333333333333,
+        "interval_95": [
+          0.03612045660173076,
+          0.1806894201833441
+        ],
+        "simultaneous_95": [
+          0.02583898793494578,
+          0.23756093038406195
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "number",
+        "label": "3",
+        "count": 11,
+        "records": 60,
+        "share": 0.18333333333333332,
+        "interval_95": [
+          0.10557796889197638,
+          0.2991975374646805
+        ],
+        "simultaneous_95": [
+          0.08323095123364688,
+          0.35695298668879905
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "number",
+        "label": "4",
+        "count": 8,
+        "records": 60,
+        "share": 0.13333333333333333,
+        "interval_95": [
+          0.0691410948058697,
+          0.24165159676499615
+        ],
+        "simultaneous_95": [
+          0.05250530356750646,
+          0.2992866245532203
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "number",
+        "label": "5",
+        "count": 4,
+        "records": 60,
+        "share": 0.06666666666666667,
+        "interval_95": [
+          0.0262286987245062,
+          0.15925357313197167
+        ],
+        "simultaneous_95": [
+          0.018210834649548077,
+          0.21572508040221994
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "number",
+        "label": "6",
+        "count": 5,
+        "records": 60,
+        "share": 0.08333333333333333,
+        "interval_95": [
+          0.03612045660173076,
+          0.1806894201833441
+        ],
+        "simultaneous_95": [
+          0.02583898793494578,
+          0.23756093038406195
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "number",
+        "label": "7",
+        "count": 3,
+        "records": 60,
+        "share": 0.05,
+        "interval_95": [
+          0.017149502164395668,
+          0.13700516476348518
+        ],
+        "simultaneous_95": [
+          0.01144834422546237,
+          0.19302356755906597
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "number",
+        "label": "8",
+        "count": 8,
+        "records": 60,
+        "share": 0.13333333333333333,
+        "interval_95": [
+          0.0691410948058697,
+          0.24165159676499615
+        ],
+        "simultaneous_95": [
+          0.05250530356750646,
+          0.2992866245532203
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "number",
+        "label": "9",
+        "count": 4,
+        "records": 60,
+        "share": 0.06666666666666667,
+        "interval_95": [
+          0.0262286987245062,
+          0.15925357313197167
+        ],
+        "simultaneous_95": [
+          0.018210834649548077,
+          0.21572508040221994
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "exact_colour",
+        "label": "red",
+        "count": 26,
+        "records": 60,
+        "share": 0.43333333333333335,
+        "interval_95": [
+          0.31572396804686764,
+          0.5589656122387443
+        ],
+        "simultaneous_95": [
+          0.28346499914200557,
+          0.5964777874747385
+        ],
+        "reference": 0.4,
+        "reference_inside": true
+      },
+      {
+        "field": "exact_colour",
+        "label": "green",
+        "count": 25,
+        "records": 60,
+        "share": 0.4166666666666667,
+        "interval_95": [
+          0.3006427855834161,
+          0.5427191897735989
+        ],
+        "simultaneous_95": [
+          0.26917557042980667,
+          0.5807529128411234
+        ],
+        "reference": 0.4,
+        "reference_inside": true
+      },
+      {
+        "field": "exact_colour",
+        "label": "violet",
+        "count": 0,
+        "records": 60,
+        "share": 0.0,
+        "interval_95": [
+          0.0,
+          0.06017185214208986
+        ],
+        "simultaneous_95": [
+          0.0,
+          0.09957089962558043
+        ],
+        "reference": 0.0,
+        "reference_inside": true
+      },
+      {
+        "field": "exact_colour",
+        "label": "red+violet",
+        "count": 5,
+        "records": 60,
+        "share": 0.08333333333333333,
+        "interval_95": [
+          0.03612045660173076,
+          0.1806894201833441
+        ],
+        "simultaneous_95": [
+          0.028242980055579736,
+          0.22139943629907063
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "exact_colour",
+        "label": "green+violet",
+        "count": 4,
+        "records": 60,
+        "share": 0.06666666666666667,
+        "interval_95": [
+          0.0262286987245062,
+          0.15925357313197167
+        ],
+        "simultaneous_95": [
+          0.02005203840555661,
+          0.19957607460327978
+        ],
+        "reference": 0.1,
+        "reference_inside": true
+      },
+      {
+        "field": "colour_membership",
+        "label": "red",
+        "count": 31,
+        "records": 60,
+        "share": 0.5166666666666667,
+        "interval_95": [
+          0.39307810032592494,
+          0.6382495046026722
+        ],
+        "simultaneous_95": [
+          0.36764808375011043,
+          0.6627788953323828
+        ],
+        "reference": 0.5,
+        "reference_inside": true
+      },
+      {
+        "field": "colour_membership",
+        "label": "green",
+        "count": 29,
+        "records": 60,
+        "share": 0.48333333333333334,
+        "interval_95": [
+          0.36175049539732795,
+          0.6069218996740751
+        ],
+        "simultaneous_95": [
+          0.33722110466761734,
+          0.6323519162498896
+        ],
+        "reference": 0.5,
+        "reference_inside": true
+      },
+      {
+        "field": "colour_membership",
+        "label": "violet",
+        "count": 9,
+        "records": 60,
+        "share": 0.15,
+        "interval_95": [
+          0.08097440580167743,
+          0.2611458906977855
+        ],
+        "simultaneous_95": [
+          0.07075299526792257,
+          0.2902804439997226
+        ],
+        "reference": 0.2,
+        "reference_inside": true
+      },
+      {
+        "field": "size",
+        "label": "small",
+        "count": 36,
+        "records": 60,
+        "share": 0.6,
+        "interval_95": [
+          0.4736605349204075,
+          0.7143050946511744
+        ],
+        "simultaneous_95": [
+          0.4558823839484919,
+          0.7286651831629462
+        ],
+        "reference": 0.5,
+        "reference_inside": true
+      },
+      {
+        "field": "size",
+        "label": "big",
+        "count": 24,
+        "records": 60,
+        "share": 0.4,
+        "interval_95": [
+          0.2856949053488255,
+          0.5263394650795924
+        ],
+        "simultaneous_95": [
+          0.27133481683705385,
+          0.5441176160515081
+        ],
+        "reference": 0.5,
+        "reference_inside": true
+      }
+    ],
+    "random_baseline": {
+      "model": "uniform_random",
+      "seed": 1,
+      "context_window": 10,
+      "eligible_rounds": 40,
+      "targets": [
+        {
+          "target": "number",
+          "total": 40,
+          "correct": 1,
+          "accuracy": 0.025,
+          "interval_95": [
+            0.004426831502681396,
+            0.1288136896347409
+          ],
+          "chance_rate": 0.1,
+          "chance_inside": true
+        },
+        {
+          "target": "colour",
+          "total": 40,
+          "correct": 7,
+          "accuracy": 0.175,
+          "interval_95": [
+            0.08745413746035918,
+            0.3194999033178771
+          ],
+          "chance_rate": 0.25,
+          "chance_inside": true
+        },
+        {
+          "target": "size",
+          "total": 40,
+          "correct": 19,
+          "accuracy": 0.475,
+          "interval_95": [
+            0.32935470112678905,
+            0.6250263789330752
+          ],
+          "chance_rate": 0.5,
+          "chance_inside": true
+        }
+      ],
+      "note": "Random guesses, not added to the stored prediction ledger. Any later method must beat this range on new records, not on the records used to develop it."
+    },
+    "feature_screen": {
+      "status": "performed",
+      "reason": null,
+      "level": 10,
+      "rows": 40,
+      "features": 229,
+      "feature_names": [
+        "lag_1_number",
+        "lag_1_exact_colour",
+        "lag_1_size",
+        "lag_1_member_red",
+        "lag_1_member_green",
+        "lag_1_member_violet",
+        "lag_2_number",
+        "lag_2_exact_colour",
+        "lag_2_size",
+        "lag_2_member_red",
+        "lag_2_member_green",
+        "lag_2_member_violet",
+        "lag_3_number",
+        "lag_3_exact_colour",
+        "lag_3_size",
+        "lag_3_member_red",
+        "lag_3_member_green",
+        "lag_3_member_violet",
+        "lag_4_number",
+        "lag_4_exact_colour",
+        "lag_4_size",
+        "lag_4_member_red",
+        "lag_4_member_green",
+        "lag_4_member_violet",
+        "lag_5_number",
+        "lag_5_exact_colour",
+        "lag_5_size",
+        "lag_5_member_red",
+        "lag_5_member_green",
+        "lag_5_member_violet",
+        "lag_6_number",
+        "lag_6_exact_colour",
+        "lag_6_size",
+        "lag_6_member_red",
+        "lag_6_member_green",
+        "lag_6_member_violet",
+        "lag_7_number",
+        "lag_7_exact_colour",
+        "lag_7_size",
+        "lag_7_member_red",
+        "lag_7_member_green",
+        "lag_7_member_violet",
+        "lag_8_number",
+        "lag_8_exact_colour",
+        "lag_8_size",
+        "lag_8_member_red",
+        "lag_8_member_green",
+        "lag_8_member_violet",
+        "lag_9_number",
+        "lag_9_exact_colour",
+        "lag_9_size",
+        "lag_9_member_red",
+        "lag_9_member_green",
+        "lag_9_member_violet",
+        "lag_10_number",
+        "lag_10_exact_colour",
+        "lag_10_size",
+        "lag_10_member_red",
+        "lag_10_member_green",
+        "lag_10_member_violet",
+        "share_number_0_w5",
+        "share_number_1_w5",
+        "share_number_2_w5",
+        "share_number_3_w5",
+        "share_number_4_w5",
+        "share_number_5_w5",
+        "share_number_6_w5",
+        "share_number_7_w5",
+        "share_number_8_w5",
+        "share_number_9_w5",
+        "share_exact_colour_red_w5",
+        "share_exact_colour_green_w5",
+        "share_exact_colour_violet_w5",
+        "share_exact_colour_red_violet_w5",
+        "share_exact_colour_green_violet_w5",
+        "share_member_red_w5",
+        "share_member_green_w5",
+        "share_member_violet_w5",
+        "share_size_big_w5",
+        "after_last_number_0_w5",
+        "after_last_number_1_w5",
+        "after_last_number_2_w5",
+        "after_last_number_3_w5",
+        "after_last_number_4_w5",
+        "after_last_number_5_w5",
+        "after_last_number_6_w5",
+        "after_last_number_7_w5",
+        "after_last_number_8_w5",
+        "after_last_number_9_w5",
+        "after_last_exact_colour_red_w5",
+        "after_last_exact_colour_green_w5",
+        "after_last_exact_colour_violet_w5",
+        "after_last_exact_colour_red_violet_w5",
+        "after_last_exact_colour_green_violet_w5",
+        "pair_size_small_small_w5",
+        "pair_size_small_big_w5",
+        "pair_size_big_small_w5",
+        "pair_size_big_big_w5",
+        "after_last_size_small_w5",
+        "after_last_size_big_w5",
+        "rate_ABAB_number_w5",
+        "rate_AABB_number_w5",
+        "rate_ABB_number_w5",
+        "rate_ABBB_number_w5",
+        "rate_mirror_ABA_number_w5",
+        "rate_mirror_ABBA_number_w5",
+        "rate_ABAB_exact_colour_w5",
+        "rate_AABB_exact_colour_w5",
+        "rate_ABB_exact_colour_w5",
+        "rate_ABBB_exact_colour_w5",
+        "rate_mirror_ABA_exact_colour_w5",
+        "rate_mirror_ABBA_exact_colour_w5",
+        "rate_ABAB_size_w5",
+        "rate_AABB_size_w5",
+        "rate_ABB_size_w5",
+        "rate_ABBB_size_w5",
+        "rate_mirror_ABA_size_w5",
+        "rate_mirror_ABBA_size_w5",
+        "entropy_number_w5",
+        "entropy_exact_colour_w5",
+        "entropy_size_w5",
+        "number_mean_w5",
+        "number_std_w5",
+        "distinct_numbers_w5",
+        "hot_count_w5",
+        "cold_count_w5",
+        "hot_ties_w5",
+        "cold_ties_w5",
+        "last_number_is_hot_w5",
+        "last_number_is_cold_w5",
+        "longest_streak_number_w5",
+        "longest_streak_exact_colour_w5",
+        "longest_streak_size_w5",
+        "longest_streak_member_red_w5",
+        "longest_streak_member_green_w5",
+        "longest_streak_member_violet_w5",
+        "share_number_0_w10",
+        "share_number_1_w10",
+        "share_number_2_w10",
+        "share_number_3_w10",
+        "share_number_4_w10",
+        "share_number_5_w10",
+        "share_number_6_w10",
+        "share_number_7_w10",
+        "share_number_8_w10",
+        "share_number_9_w10",
+        "share_exact_colour_red_w10",
+        "share_exact_colour_green_w10",
+        "share_exact_colour_violet_w10",
+        "share_exact_colour_red_violet_w10",
+        "share_exact_colour_green_violet_w10",
+        "share_member_red_w10",
+        "share_member_green_w10",
+        "share_member_violet_w10",
+        "share_size_big_w10",
+        "rounds_since_number_0_w10",
+        "rounds_since_number_1_w10",
+        "rounds_since_number_2_w10",
+        "rounds_since_number_3_w10",
+        "rounds_since_number_4_w10",
+        "rounds_since_number_5_w10",
+        "rounds_since_number_6_w10",
+        "rounds_since_number_7_w10",
+        "rounds_since_number_8_w10",
+        "rounds_since_number_9_w10",
+        "last_number_previous_gap_w10",
+        "after_last_number_0_w10",
+        "after_last_number_1_w10",
+        "after_last_number_2_w10",
+        "after_last_number_3_w10",
+        "after_last_number_4_w10",
+        "after_last_number_5_w10",
+        "after_last_number_6_w10",
+        "after_last_number_7_w10",
+        "after_last_number_8_w10",
+        "after_last_number_9_w10",
+        "after_last_exact_colour_red_w10",
+        "after_last_exact_colour_green_w10",
+        "after_last_exact_colour_violet_w10",
+        "after_last_exact_colour_red_violet_w10",
+        "after_last_exact_colour_green_violet_w10",
+        "pair_size_small_small_w10",
+        "pair_size_small_big_w10",
+        "pair_size_big_small_w10",
+        "pair_size_big_big_w10",
+        "after_last_size_small_w10",
+        "after_last_size_big_w10",
+        "rate_ABAB_number_w10",
+        "rate_AABB_number_w10",
+        "rate_ABB_number_w10",
+        "rate_ABBB_number_w10",
+        "rate_mirror_ABA_number_w10",
+        "rate_mirror_ABBA_number_w10",
+        "rate_ABAB_exact_colour_w10",
+        "rate_AABB_exact_colour_w10",
+        "rate_ABB_exact_colour_w10",
+        "rate_ABBB_exact_colour_w10",
+        "rate_mirror_ABA_exact_colour_w10",
+        "rate_mirror_ABBA_exact_colour_w10",
+        "rate_ABAB_size_w10",
+        "rate_AABB_size_w10",
+        "rate_ABB_size_w10",
+        "rate_ABBB_size_w10",
+        "rate_mirror_ABA_size_w10",
+        "rate_mirror_ABBA_size_w10",
+        "entropy_number_w10",
+        "entropy_exact_colour_w10",
+        "entropy_size_w10",
+        "number_mean_w10",
+        "number_std_w10",
+        "distinct_numbers_w10",
+        "hot_count_w10",
+        "cold_count_w10",
+        "hot_ties_w10",
+        "cold_ties_w10",
+        "last_number_is_hot_w10",
+        "last_number_is_cold_w10",
+        "streak_number_w10",
+        "longest_streak_number_w10",
+        "streak_exact_colour_w10",
+        "longest_streak_exact_colour_w10",
+        "streak_size_w10",
+        "longest_streak_size_w10",
+        "streak_member_red_w10",
+        "longest_streak_member_red_w10",
+        "streak_member_green_w10",
+        "longest_streak_member_green_w10",
+        "streak_member_violet_w10",
+        "longest_streak_member_violet_w10"
+      ],
+      "columns": 269,
+      "outcomes": [
+        "next number is 0",
+        "next number is 1",
+        "next number is 2",
+        "next number is 3",
+        "next number is 4",
+        "next number is 5",
+        "next number is 6",
+        "next number is 7",
+        "next number is 8",
+        "next number is 9",
+        "next is Big",
+        "next includes red",
+        "next includes green",
+        "next includes violet"
+      ],
+      "random_reorderings": 19,
+      "seed": 1,
+      "significance": 0.05,
+      "pairs_tested": 1400,
+      "pairs_without_enough_variation": 2366,
+      "unusual": 0,
+      "unadjusted_below_significance": 0,
+      "verdict": "consistent with chance",
+      "pairs": [
+        {
+          "feature": "share_number_1_w5",
+          "label": "",
+          "outcome": "next number is 8",
+          "correlation": 0.5391478606027589,
+          "chance_average": 0.06625100199754003,
+          "strength": 3.077462124067379,
+          "p_value": 0.05,
+          "adjusted_p_value": 0.2,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "rounds_since_number_4_w10",
+          "label": "",
+          "outcome": "next includes green",
+          "correlation": -0.3367973219192248,
+          "chance_average": 0.05769408884408818,
+          "strength": 2.813220573349119,
+          "p_value": 0.05,
+          "adjusted_p_value": 0.65,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "rounds_since_number_4_w10",
+          "label": "",
+          "outcome": "next includes red",
+          "correlation": 0.33679732191922507,
+          "chance_average": -0.05769408884408815,
+          "strength": 2.81322057334912,
+          "p_value": 0.05,
+          "adjusted_p_value": 0.65,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "lag_2_number",
+          "label": "",
+          "outcome": "next number is 8",
+          "correlation": 0.2524459739829466,
+          "chance_average": -0.05476592638227386,
+          "strength": 2.669254279077698,
+          "p_value": 0.05,
+          "adjusted_p_value": 0.75,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "lag_10_exact_colour",
+          "label": "green",
+          "outcome": "next is Big",
+          "correlation": -0.42857142857142844,
+          "chance_average": -0.014227442167970061,
+          "strength": 2.6027820645277484,
+          "p_value": 0.05,
+          "adjusted_p_value": 0.85,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "rate_ABB_size_w5",
+          "label": "",
+          "outcome": "next is Big",
+          "correlation": -0.4530333378893932,
+          "chance_average": -0.03844553535595751,
+          "strength": 2.4581570292704464,
+          "p_value": 0.05,
+          "adjusted_p_value": 0.9,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "after_last_size_small_w10",
+          "label": "",
+          "outcome": "next number is 8",
+          "correlation": -0.3149030780450017,
+          "chance_average": 0.07627938035910786,
+          "strength": 2.446087937925349,
+          "p_value": 0.05,
+          "adjusted_p_value": 0.95,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "pair_size_big_big_w10",
+          "label": "",
+          "outcome": "next includes violet",
+          "correlation": 0.29166756554491813,
+          "chance_average": -0.038414866635809605,
+          "strength": 2.385065408688593,
+          "p_value": 0.05,
+          "adjusted_p_value": 0.95,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "after_last_size_small_w10",
+          "label": "",
+          "outcome": "next includes green",
+          "correlation": 0.3083814593717506,
+          "chance_average": -0.016531421637294527,
+          "strength": 2.3783939823995293,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "after_last_size_small_w10",
+          "label": "",
+          "outcome": "next includes red",
+          "correlation": -0.3083814593717506,
+          "chance_average": 0.016531421637294548,
+          "strength": 2.3783939823995297,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "share_number_4_w5",
+          "label": "",
+          "outcome": "next includes green",
+          "correlation": 0.27394544316453623,
+          "chance_average": -0.05080732817012244,
+          "strength": 2.3769382620721147,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "share_number_4_w5",
+          "label": "",
+          "outcome": "next includes red",
+          "correlation": -0.27394544316453645,
+          "chance_average": 0.05080732817012225,
+          "strength": 2.3769382620721133,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "share_number_4_w5",
+          "label": "",
+          "outcome": "next number is 4",
+          "correlation": -0.20982172726556322,
+          "chance_average": 0.021190154002813426,
+          "strength": 2.328713767398233,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "lag_10_member_green",
+          "label": "",
+          "outcome": "next is Big",
+          "correlation": -0.3476767476825577,
+          "chance_average": -0.016770446115211425,
+          "strength": 2.3122279258956104,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "lag_10_member_red",
+          "label": "",
+          "outcome": "next is Big",
+          "correlation": 0.34767674768255774,
+          "chance_average": 0.01677044611521141,
+          "strength": 2.3122279258956113,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "lag_3_exact_colour",
+          "label": "green",
+          "outcome": "next is Big",
+          "correlation": 0.4951759739721277,
+          "chance_average": 0.05064451562708322,
+          "strength": 2.25025975074989,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "rounds_since_number_4_w10",
+          "label": "",
+          "outcome": "next number is 4",
+          "correlation": 0.14309927378149573,
+          "chance_average": -0.06397031766787326,
+          "strength": 2.212775022906532,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "share_number_4_w10",
+          "label": "",
+          "outcome": "next number is 4",
+          "correlation": -0.20512903762734863,
+          "chance_average": 0.018804298411077558,
+          "strength": 2.1595138135949137,
+          "p_value": 0.1,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "after_last_exact_colour_red_violet_w10",
+          "label": "",
+          "outcome": "next is Big",
+          "correlation": -0.2516299559794226,
+          "chance_average": 0.05059410103772254,
+          "strength": 2.1583266641509407,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "rate_ABB_size_w5",
+          "label": "",
+          "outcome": "next number is 1",
+          "correlation": 0.32368692037257424,
+          "chance_average": -0.00768211055238612,
+          "strength": 2.1497568929431594,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "share_number_6_w5",
+          "label": "",
+          "outcome": "next includes violet",
+          "correlation": 0.3947710169758615,
+          "chance_average": 0.027165083685437564,
+          "strength": 2.149008765541741,
+          "p_value": 0.1,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "rate_ABBB_size_w10",
+          "label": "",
+          "outcome": "next number is 1",
+          "correlation": -0.25308553412176543,
+          "chance_average": 0.016524559055689735,
+          "strength": 2.1325910920936884,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "longest_streak_member_red_w5",
+          "label": "",
+          "outcome": "next is Big",
+          "correlation": -0.3015791136430543,
+          "chance_average": 0.01254533117370668,
+          "strength": 2.1165294995365196,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "share_exact_colour_green_w5",
+          "label": "",
+          "outcome": "next is Big",
+          "correlation": 0.36078471286745,
+          "chance_average": 0.022487825974213994,
+          "strength": 2.107510344466312,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        },
+        {
+          "feature": "share_number_3_w5",
+          "label": "",
+          "outcome": "next number is 1",
+          "correlation": -0.15398020123051603,
+          "chance_average": -0.0005677570990011121,
+          "strength": 2.095131789608971,
+          "p_value": 0.05,
+          "adjusted_p_value": 1.0,
+          "verdict": "consistent with chance"
+        }
+      ]
+    },
+    "summary": {
+      "checks": 13,
+      "unusual": 0,
+      "not_enough_data": 1,
+      "shares_outside_reference": 0,
+      "false_alarm_rule": "Phase 2 tests, Phase 3A tests and the feature screen are each held to a 5% chance of any false alarm, so up to 15% across all three."
+    },
+    "warnings": [
+      "Numeric period order is an explicit unverified proxy for event chronology. Collection timestamps are not event times; source event order needs verification.",
+      "1 nonconsecutive observed transition(s) split the history; no streak, pattern, transition, or lag crosses these boundaries.",
+      "49 random reorderings are too few for 46 tests: nothing could be flagged. Use at least 920.",
+      "19 reorderings are too few to flag any feature. Use at least 20.",
+      "40 rows for 229 features: a model fitted to this set would mostly learn noise."
+    ],
+    "interpretation": "These checks describe past records. A link marked unusual is a research hypothesis to confirm on new records, not a prediction rule, and 'consistent with chance' does not prove the results are random."
+  },
+  "artifacts": {
+    "directory": "C:\\Users\\yuges\\OneDrive\\Documents\\GitHub\\New-folder--3-\\.pytest-local-temp3\\pytest\\test_export_contains_matching_0\\out\\features_20261219T223518Z_ea33241e",
+    "files": [
+      "colour_streaks.csv",
+      "confidence_intervals.csv",
+      "feature_catalogue.csv",
+      "feature_screen.csv",
+      "report.json",
+      "report.md",
+      "standard_tests.csv",
+      "training_10_past_results_features.csv",
+      "training_10_past_results_outcomes.csv",
+      "training_20_past_results_features.csv",
+      "training_20_past_results_outcomes.csv",
+      "training_5_past_results_features.csv",
+      "training_5_past_results_outcomes.csv",
+      "update_log.csv"
+    ]
+  }
+}

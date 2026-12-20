@@ -21,6 +21,7 @@ from .feature_engine import (
     CATALOGUE,
     CATALOGUE_VERSION,
     CONTEXT_LEVELS,
+    MAX_CONTEXT,
     Codes,
     compute_features,
     encode_records,
@@ -107,6 +108,17 @@ def build_rounds(sequence: SequenceReport, *, latest: int) -> Rounds:
         ),
         encode_records(tuple(records)),
     )
+
+
+def next_inputs(segment: tuple[ResultRecord, ...]) -> Inputs:
+    """Compute one past-only row after the latest uninterrupted history."""
+    if not segment:
+        raise ValueError("A completed round is required.")
+    recent = segment[-MAX_CONTEXT:]
+    # Row t reads only positions < t. Supply an unused final slot to the
+    # same feature builder as training, without creating a result in storage.
+    features = compute_features((*recent, recent[-1]), start=len(recent))
+    return Inputs(features, np.array([len(recent)], dtype=np.int64))
 
 
 def log_losses(probabilities: np.ndarray, actual: np.ndarray) -> np.ndarray:

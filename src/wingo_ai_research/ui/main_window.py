@@ -23,7 +23,7 @@ from PySide6.QtCore import (
     Signal,
     Slot,
 )
-from PySide6.QtGui import QDesktopServices
+from PySide6.QtGui import QColor, QDesktopServices
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -70,7 +70,9 @@ from ..simulation import (
     simulation_database,
 )
 from .floating_dashboard import FloatingResearchDashboard
+from .preview_details import PreviewDetails
 from .research_session import ResearchSessionPanel
+from .round_summary import WARNING, RoundSummary, app_icon, result_colours
 from .tasks import Job as _Job
 
 
@@ -109,10 +111,29 @@ def _table(headers: list[str]) -> QTableWidget:
 
 def _fill(table: QTableWidget, rows) -> None:
     rows = list(rows)
-    table.setRowCount(len(rows))
-    for row_index, values in enumerate(rows):
-        for column, value in enumerate(values):
-            table.setItem(row_index, column, QTableWidgetItem(str(value)))
+    header = table.horizontalHeader()
+    modes = [header.sectionResizeMode(column) for column in range(table.columnCount())]
+    updates = table.updatesEnabled()
+    sorting = table.isSortingEnabled()
+    try:
+        table.setUpdatesEnabled(False)
+        table.setSortingEnabled(False)
+        # Accessibility/layout queries can force ResizeToContents during each
+        # setItem. With 500 rows that repeatedly measures the entire table while
+        # Qt holds the GIL, starving the receiver. Size once after the batch.
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
+        table.setRowCount(len(rows))
+        for row_index, values in enumerate(rows):
+            for column, value in enumerate(values):
+                table.setItem(row_index, column, QTableWidgetItem(str(value)))
+    finally:
+        if modes and all(mode == modes[0] for mode in modes):
+            header.setSectionResizeMode(modes[0])
+        else:
+            for column, mode in enumerate(modes):
+                header.setSectionResizeMode(column, mode)
+        table.setSortingEnabled(sorting)
+        table.setUpdatesEnabled(updates)
 
 
 def _receiver_marker(database: Path) -> Path | None:
@@ -138,7 +159,9 @@ class MainWindow(QMainWindow):
         self._sync_simulator: Callable | None = None
         self._next_simulator_sync = 0.0
         self.setWindowTitle("WinGo AI Research" + (" · Local simulation" if simulation else ""))
-        self.resize(1120, 860)
+        self.setWindowIcon(app_icon())
+        screen = self.screen().availableGeometry()
+        self.resize(min(1120, screen.width() - 32), min(720, screen.height() - 50))
         self._settings = settings  # the launcher passes one; without it nothing is remembered
         self._database_seen = False
         self._start_pending = False
@@ -186,11 +209,14 @@ class MainWindow(QMainWindow):
         self._floating_pool = QThreadPool(self)
         self._floating_pool.setMaxThreadCount(1)
         self._floating_job = None
+        self._preview_mode_job = None
         self._floating_timer = QTimer(self)
         self._floating_timer.setInterval(2000)
         self._floating_timer.timeout.connect(self._refresh_floating_dashboard)
         self._floating_timer.start()
         self._build_ui(database_path)
+        self.summary.mode_control.requested.connect(self._choose_preview_mode)
+        self.dashboard.mode_control.requested.connect(self._choose_preview_mode)
         self.collection_timer = QTimer(self)
         self.collection_timer.setInterval(1000)
         self.collection_timer.timeout.connect(self._poll_collection)
@@ -227,21 +253,39 @@ class MainWindow(QMainWindow):
         central = QWidget()
         self.setCentralWidget(central)
         layout = QVBoxLayout(central)
-        layout.setContentsMargins(28, 22, 28, 22)
-        layout.setSpacing(14)
+        layout.setContentsMargins(20, 16, 20, 12)
+        layout.setSpacing(12)
         heading = QHBoxLayout()
-        titles = QVBoxLayout()
-        titles.addWidget(_label("WinGo AI Research", "title"))
-        titles.addWidget(_label("Historical collection and offline research", "muted"))
-        heading.addLayout(titles, 1)
+        heading.setSpacing(10)
+        icon = QLabel()
+        icon.setPixmap(self.windowIcon().pixmap(34, 34))
+        heading.addWidget(icon)
+        title = _label("WinGo AI Research", "title")
+        title.setWordWrap(False)
+        heading.addWidget(title)
+        mode = _label("SIMULATOR" if self.simulation else "RECORDED", "modeBadge")
+        mode.setToolTip(
+            "Synthetic results in a separate database"
+            if self.simulation
+            else "Your local collection database"
+        )
+        mode.setWordWrap(False)
+        heading.addWidget(mode)
+        heading.addStretch()
+        self._build_session_panel()
+        self.advanced_view_button = QPushButton("Advanced view")
+        self.advanced_view_button.clicked.connect(
+            lambda: self._set_advanced_view(not self._advanced_view)
+        )
+        heading.addWidget(self.advanced_view_button)
         self.features_button = QPushButton("Feature research")
         self.features_button.clicked.connect(self.show_features)
         self.learning_button = QPushButton("AI dashboard")
         self.learning_button.clicked.connect(self.show_learning)
         heading.addWidget(self.learning_button)
         heading.addWidget(self.features_button)
+        heading.addWidget(self.dashboard_button)
         layout.addLayout(heading)
-        self._build_session_panel()
         layout.addWidget(self.session_panel)
 
         self.workspace = QWidget()
@@ -249,76 +293,89 @@ class MainWindow(QMainWindow):
         workspace.setContentsMargins(0, 0, 0, 0)
         workspace.setSpacing(layout.spacing())
         layout.addWidget(self.workspace)
-        cards = QHBoxLayout()
-        self.record_count = _label("—", "metric")
-        self.gap_count = _label("—", "metric")
-        self.database_state = _label("Connecting", "metric")
-        for title, metric in (
-            ("STORED RECORDS", self.record_count),
-            ("POTENTIAL MISSING PERIODS", self.gap_count),
-            ("SQLITE STATUS", self.database_state),
+        self.summary = RoundSummary()
+        workspace.addWidget(self.summary)
+        self.metrics = QFrame()
+        self.metrics.setObjectName("card")
+        metrics = QHBoxLayout(self.metrics)
+        metrics.setContentsMargins(14, 8, 14, 8)
+        self.record_count = _label("—", "metricSmall")
+        self.new_record_count = _label("0", "metricSmall")
+        self.duplicate_count = _label("0", "metricSmall")
+        self.gap_count = _label("—", "metricSmall")
+        self.database_state = _label("Connecting", "metricSmall")
+        self.database_state.setToolTip(str(database_path.resolve()))
+        self.latest_period = _label("—", "metricSmall")
+        for name, value in (
+            ("Stored", self.record_count),
+            ("This session", self.new_record_count),
+            ("Duplicates", self.duplicate_count),
+            ("Missing", self.gap_count),
+            ("Database", self.database_state),
+            ("Latest period", self.latest_period),
         ):
-            card = QFrame()
-            card.setObjectName("card")
-            card_layout = QVBoxLayout(card)
-            card_layout.addWidget(_label(title, "eyebrow"))
-            card_layout.addWidget(metric)
-            cards.addWidget(card)
-        workspace.addLayout(cards)
-        collection_cards = QHBoxLayout()
-        self.new_record_count = _label("0", "metric")
-        self.duplicate_count = _label("0", "metric")
-        self.latest_period = _label("—", "metric")
-        self.latest_period.setStyleSheet("font-size: 19px;")
-        for title, metric in (
-            ("NEW RECORDS · THIS SESSION", self.new_record_count),
-            ("DUPLICATES REJECTED · THIS SESSION", self.duplicate_count),
-            ("LATEST COMPLETED PERIOD", self.latest_period),
-        ):
-            card = QFrame()
-            card.setObjectName("card")
-            card_layout = QVBoxLayout(card)
-            card_layout.addWidget(_label(title, "eyebrow"))
-            card_layout.addWidget(metric)
-            collection_cards.addWidget(card)
-        workspace.addLayout(collection_cards)
-        workspace.addWidget(_label(f"Database: {database_path.resolve()}", "muted"))
+            metric = QVBoxLayout()
+            metric.setSpacing(2)
+            metric.addWidget(_label(name, "muted"))
+            metric.addWidget(value)
+            metrics.addLayout(metric, 2 if value is self.latest_period else 1)
+        workspace.addWidget(self.metrics)
 
+        self.import_panel = QFrame()
+        self.import_panel.setObjectName("card")
+        imports = QVBoxLayout(self.import_panel)
         controls = QHBoxLayout()
-        self.choose_button = QPushButton("Import Data")
-        self.choose_button.setObjectName("primary")
+        self.choose_button = QPushButton("Choose file…")
         self.choose_button.clicked.connect(self.choose_csv)
         controls.addWidget(self.choose_button)
-        controls.addWidget(_label("Naive timestamp zone:"))
+        controls.addWidget(_label("Time zone for rows without an offset"))
         self.timezone = QComboBox()
         self.timezone.setEditable(True)
         self.timezone.addItems(["UTC", "Asia/Kolkata", "Europe/London", "America/New_York"])
-        self.timezone.setToolTip("Only affects CSV timestamps without a UTC offset")
+        self.timezone.setToolTip("Applies when you choose a file to validate")
         controls.addWidget(self.timezone)
-        self.refresh_button = QPushButton("Refresh database")
-        self.refresh_button.clicked.connect(self.refresh)
-        controls.addWidget(self.refresh_button)
-        self.export_button = QPushButton("Export CSV")
-        self.export_button.clicked.connect(self.choose_export)
-        controls.addWidget(self.export_button)
-        workspace.addLayout(controls)
-
-        self.preview_summary = _label(
-            "Import CSV, JSON, a saved HTML history table, or a screenshot for review."
-        )
-        workspace.addWidget(self.preview_summary)
-        commit_controls = QHBoxLayout()
-        self.partial = QCheckBox("Import valid rows even if other rows are invalid")
+        controls.addStretch()
+        self.close_import = QPushButton("Cancel import")
+        self.close_import.clicked.connect(self._cancel_import)
+        controls.addWidget(self.close_import)
+        imports.addLayout(controls)
+        self.preview_summary = _label("", "muted")
+        imports.addWidget(self.preview_summary)
+        self.commit_controls = QWidget()
+        self.commit_controls.setObjectName("commitControls")
+        commit = QHBoxLayout(self.commit_controls)
+        commit.setContentsMargins(0, 0, 0, 0)
+        self.partial = QCheckBox("Skip invalid rows")
         self.partial.toggled.connect(self._update_controls)
         self.commit_button = QPushButton("Import validated records")
+        self.commit_button.setObjectName("primary")
         self.commit_button.setEnabled(False)
         self.commit_button.clicked.connect(self.commit)
-        commit_controls.addWidget(self.partial)
-        commit_controls.addStretch()
-        commit_controls.addWidget(self.commit_button)
-        workspace.addLayout(commit_controls)
+        commit.addWidget(self.partial)
+        commit.addStretch()
+        commit.addWidget(self.commit_button)
+        imports.addWidget(self.commit_controls)
+        workspace.addWidget(self.import_panel)
+        self.import_panel.hide()
+        self.commit_controls.hide()
 
         self.tabs = QTabWidget()
+        toolbar = QWidget()
+        actions = QHBoxLayout(toolbar)
+        actions.setContentsMargins(0, 0, 0, 4)
+        self.history_count = _label("", "muted")
+        self.history_count.setWordWrap(False)
+        actions.addWidget(self.history_count)
+        self.import_button = QPushButton("Import…")
+        self.import_button.clicked.connect(self._open_import)
+        self.refresh_button = QPushButton("Refresh")
+        self.refresh_button.clicked.connect(self.refresh)
+        self.export_button = QPushButton("Export CSV")
+        self.export_button.clicked.connect(self.choose_export)
+        for button in (self.refresh_button, self.import_button, self.export_button):
+            button.setObjectName("toolbarButton")
+            actions.addWidget(button)
+        self.tabs.setCornerWidget(toolbar)
         self.history = _table(
             [
                 "Period ID",
@@ -333,9 +390,25 @@ class MainWindow(QMainWindow):
         )
         self.issues = _table(["CSV line", "Field", "Validation issue"])
         self.gaps = _table(["First missing (numeric)", "Last missing (numeric)", "Count"])
-        self.tabs.addTab(self.history, "Stored history · up to 500")
+        self.history.setObjectName("roundHistory")
+        self.history.setShowGrid(False)
+        self.history.verticalHeader().setDefaultSectionSize(36)
+        self.history.setSelectionMode(QTableWidget.SelectionMode.SingleSelection)
+        self.history_empty = _label(
+            "No results yet. Set up Chrome, import a file or start the simulator.", "muted"
+        )
+        self.history_empty.setParent(self.history.viewport())
+        self.history_empty.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.history_empty.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        empty = QVBoxLayout(self.history.viewport())
+        empty.addWidget(self.history_empty)
+        self.tabs.addTab(self.history, "History")
+        self.preview_details = PreviewDetails()
+        self.preview_details.details.hide()
+        self.tabs.addTab(self.preview_details, "Predictions")
+        self._displayed_preview_mode = False
         self.tabs.addTab(self.issues, "Validation issues")
-        self.tabs.addTab(self.gaps, "Potential missing periods · up to 500 ranges")
+        self.tabs.addTab(self.gaps, "Gaps")
         self.conflicts = _table(
             ["Period ID", "Detected at (UTC)", "Data source", "Incoming result"]
         )
@@ -346,16 +419,22 @@ class MainWindow(QMainWindow):
         self._build_feature_window()
         self._build_learning_window()
         layout.addWidget(self.tabs, 1)
-        layout.addWidget(
-            _label(
-                "Gap checks assume one consecutive numeric period sequence with step 1. "
-                "Date/session resets can create large apparent gaps; "
-                "review them against your source.",
-                "muted",
-            )
+        self.gap_help = _label(
+            "Gaps count missing counters within a date and series. "
+            "Date/series boundaries have unknown missing counts; no rounds are invented.",
+            "muted",
         )
-        self.notice = _label("Local files only. Import data you are authorized to use.")
-        layout.addWidget(self.notice)
+        layout.addWidget(self.gap_help)
+        footer = QHBoxLayout()
+        self.notice = _label("Local database  ·  " + database_path.name, "muted")
+        self.notice.setToolTip(str(database_path.resolve()))
+        footer.addWidget(self.notice, 1)
+        warning = _label(WARNING, "muted")
+        warning.setWordWrap(False)
+        footer.addWidget(warning)
+        layout.addLayout(footer)
+        self.tabs.currentChanged.connect(self._workspace_changed)
+        self._set_advanced_view(False)
         self.progress = QProgressBar()
         self.progress.setRange(0, 0)
         self.progress.setMaximumHeight(5)
@@ -369,20 +448,34 @@ class MainWindow(QMainWindow):
         panel.automatic.clicked.connect(self.set_automatic_training)
         self.dashboard_button = panel.dashboard_button
         self.dashboard_button.clicked.connect(self.show_dashboard)
+        panel.setup_button.clicked.connect(self._open_collection)
         panel.history_button.clicked.connect(self.return_to_history)
         panel.history_button.setVisible(self.simulation)
 
     def _build_collection_tab(self):
         panel = QWidget()
+        panel.setObjectName("collectionSetup")
         form = QVBoxLayout(panel)
+        form.setContentsMargins(16, 14, 16, 14)
+        form.setSpacing(10)
         form.addWidget(
             _label(
-                "Chrome collection reads displayed, completed history rows only. "
-                "Use it on pages where the website permits collection and you are authorized. "
-                "It does not navigate, place bets, or read authentication data."
+                "Simulator settings" if self.simulation else "1   Connect your page", "sectionTitle"
+            )
+        )
+        form.addWidget(
+            _label(
+                "This workspace uses generated rounds. Return to recorded history for Chrome."
+                if self.simulation
+                else "Paste the exact address of the history tab. Only visible, completed rounds "
+                "are collected. The extension never reads sign-in details or places bets.",
+                "muted",
             )
         )
         fields = QGridLayout()
+        fields.setColumnStretch(1, 1)
+        fields.setHorizontalSpacing(12)
+        fields.setVerticalSpacing(8)
         self.authorized_url = QLineEdit()
         self.authorized_url.setPlaceholderText("https://example.com/authorized-history-page")
         self.collection_game = QLineEdit()
@@ -397,39 +490,52 @@ class MainWindow(QMainWindow):
         self.collection_token = QLineEdit()
         self.collection_token.setReadOnly(True)
         self.collection_token.setEchoMode(QLineEdit.EchoMode.Password)
-        fields.addWidget(_label("Authorized history URL"), 0, 0)
+        fields.addWidget(_label("History URL"), 0, 0)
         fields.addWidget(self.authorized_url, 0, 1)
-        fields.addWidget(_label("Local bridge port"), 1, 0)
-        fields.addWidget(self.collection_port, 1, 1)
-        fields.addWidget(_label("Session pairing token"), 2, 0)
-        fields.addWidget(self.collection_token, 2, 1)
-        self.copy_token_button = QPushButton("Copy pairing token")
-        self.copy_token_button.clicked.connect(
-            lambda: QApplication.clipboard().setText(self.collection_token.text())
-        )
-        fields.addWidget(self.copy_token_button, 2, 2)
-        fields.addWidget(_label("Game ID"), 3, 0)
-        fields.addWidget(self.collection_game, 3, 1)
-        fields.addWidget(_label("Source ID"), 4, 0)
-        fields.addWidget(self.collection_source, 4, 1)
+        fields.addWidget(_label("Game ID"), 1, 0)
+        fields.addWidget(self.collection_game, 1, 1)
+        self.source_caption = _label("Source ID")
+        fields.addWidget(self.source_caption, 2, 0)
+        fields.addWidget(self.collection_source, 2, 1)
         form.addLayout(fields)
         self.permission = QCheckBox(
-            "I am authorized to collect displayed history from this page, "
-            "and it belongs to the game stored in this database."
+            "I have permission to collect this page's history for the game in this database."
         )
         self.permission.toggled.connect(self._update_controls)
         form.addWidget(self.permission)
+        form.addWidget(
+            _label(
+                "Optional Chrome pairing" if self.simulation else "2   Pair Chrome", "sectionTitle"
+            )
+        )
+        pairing = QHBoxLayout()
+        pairing.addWidget(_label("Port"))
+        pairing.addWidget(self.collection_port)
+        pairing.addWidget(_label("Pairing token"))
+        self.collection_token.setPlaceholderText("Available after you start collection")
+        pairing.addWidget(self.collection_token, 1)
+        self.copy_token_button = QPushButton("Copy pairing token")
+        self.copy_token_button.clicked.connect(self._copy_token)
+        pairing.addWidget(self.copy_token_button)
+        form.addLayout(pairing)
         buttons = QHBoxLayout()
         self.start_button = QPushButton("Start Collection")
+        self.start_button.setObjectName("primary")
         self.start_button.clicked.connect(self.start_session)
         self.stop_button = QPushButton("Stop Collection")
         self.stop_button.clicked.connect(self.stop_collection)
         buttons.addWidget(self.start_button)
         buttons.addWidget(self.stop_button)
-        buttons.addStretch()
-        form.addLayout(buttons)
         self.collection_status = _label("Stopped. No Chrome connection is active.")
-        form.addWidget(self.collection_status)
+        buttons.addWidget(self.collection_status, 1)
+        form.addLayout(buttons)
+        form.addWidget(
+            _label(
+                "Copy the token into the extension. Select Start Collection in Chrome "
+                "and keep the history table visible. Pair again after restarting the app.",
+                "muted",
+            )
+        )
         self.collection_summary = _label("Database records — · Latest completed period —", "muted")
         self.collection_contact = _label("Browser contact —", "muted")
         form.addWidget(self.collection_summary)
@@ -448,17 +554,6 @@ class MainWindow(QMainWindow):
         extension.addWidget(self.extension_button)
         extension.addWidget(self.extension_folder, 1)
         form.addLayout(extension)
-        form.addWidget(
-            _label(
-                "Load the extension folder shown above in Chrome's extension developer mode. "
-                "After starting here, pair the extension with the local bridge port and token, "
-                "then authorize the current tab and choose a sync interval in the Chrome popup. "
-                "Keep the history table visible. Temporary interruptions retry automatically. "
-                "After a desktop restart, start the listener and pair again "
-                "to resume queued batches.",
-                "muted",
-            )
-        )
         self.backup_status = _label("Automatic backups: checking on startup…", "muted")
         form.addWidget(self.backup_status)
         form.addStretch()
@@ -467,7 +562,8 @@ class MainWindow(QMainWindow):
         self.collection_panel.setFrameShape(QFrame.Shape.NoFrame)
         self.collection_panel.setWidgetResizable(True)
         self.collection_panel.setWidget(panel)
-        self.tabs.addTab(self.collection_panel, "Chrome collection")
+        tab_name = "Simulator" if self.simulation else "Chrome collection"
+        self.tabs.addTab(self.collection_panel, tab_name)
         self.open_page_button = QPushButton("Open simulated page")
         self.open_page_button.clicked.connect(
             lambda: QDesktopServices.openUrl(QUrl(self.authorized_url.text()))
@@ -483,6 +579,15 @@ class MainWindow(QMainWindow):
             self.simulation_pace.currentIndexChanged.connect(self._change_simulation_pace)
             fields.addWidget(_label("Simulation pace"), 5, 0)
             fields.addWidget(self.simulation_pace, 5, 1, 1, 2)
+
+    def _copy_token(self):
+        if self.collection_token.text():
+            QApplication.clipboard().setText(self.collection_token.text())
+            self.copy_token_button.setText("Token copied")
+            QTimer.singleShot(1800, self._reset_copy_button)
+
+    def _reset_copy_button(self):
+        self.copy_token_button.setText("Copy pairing token")
 
     def _fill_simulation_fields(self):
         self.permission.setChecked(True)  # the page and its results belong to this app
@@ -557,10 +662,6 @@ class MainWindow(QMainWindow):
         self.patterns.analyze_button.clicked.connect(self.analyze_patterns)
         self.patterns.export_button.clicked.connect(self.choose_pattern_export)
         self.tabs.addTab(self.patterns, "Pattern Analysis")
-        # Its tables need the height; every other tab keeps the full import area.
-        self.tabs.currentChanged.connect(
-            lambda _: self.workspace.setVisible(self.tabs.currentWidget() is not self.patterns)
-        )
 
     @Slot()
     def analyze_patterns(self):
@@ -968,6 +1069,93 @@ class MainWindow(QMainWindow):
         )
 
     @Slot()
+    def _open_collection(self):
+        self.tabs.setCurrentWidget(self.collection_panel)
+        self.collection_panel.verticalScrollBar().setValue(0)
+        if self.authorized_url.isEnabled() and not self.simulation:
+            self.authorized_url.setFocus()
+        elif self.copy_token_button.isEnabled():
+            self.copy_token_button.setFocus()
+
+    def _open_import(self):
+        self.tabs.setCurrentWidget(self.issues if self._report else self.history)
+        if self._report is None:
+            self.preview_summary.setText("Choose a CSV, JSON, HTML table or screenshot to review.")
+        self.import_panel.show()
+        self._workspace_changed()
+        self.choose_button.setFocus()
+
+    def _cancel_import(self):
+        self._report = None
+        self.partial.setChecked(False)
+        self.issues.setRowCount(0)
+        self.import_panel.hide()
+        self.commit_controls.hide()
+        self.tabs.setCurrentWidget(self.history)
+        self.tabs.setTabVisible(self.tabs.indexOf(self.issues), self._advanced_view)
+        self._workspace_changed()
+        self._update_controls()
+
+    def _workspace_changed(self):
+        current = self.tabs.currentWidget()
+        self.workspace.setVisible(current is not self.patterns)
+        importing = not self.import_panel.isHidden()
+        predictions_open = current is self.preview_details
+        # Keep the same live cards on simple History and on the scrollable Predictions page.
+        container = (
+            self.preview_details.page_layout if predictions_open else self.workspace.layout()
+        )
+        if container.indexOf(self.summary) < 0:
+            container.insertWidget(0, self.summary)
+        self.summary.setVisible(
+            predictions_open
+            or (current is self.history and not self._advanced_view and not importing)
+        )
+        self.metrics.setVisible(
+            self._advanced_view
+            and current not in (self.collection_panel, self.preview_details)
+            and not importing
+        )
+        self.gap_help.setVisible(current is self.gaps)
+        self.history_count.setVisible(current is self.history and not self._advanced_view)
+        self._update_controls()
+
+    @Slot(bool)
+    def _set_advanced_view(self, advanced: bool):
+        self._advanced_view = bool(advanced)
+        self.advanced_view_button.setText("Simple view" if advanced else "Advanced view")
+        self.features_button.setVisible(advanced)
+        self.learning_button.setVisible(advanced)
+        self.session_panel.details.setVisible(advanced)
+        self.collection_source.setVisible(advanced or bool(self.collection_source.text()))
+        self.source_caption.setVisible(advanced or bool(self.collection_source.text()))
+        self.backup_status.setVisible(advanced)
+        self.collection_summary.setVisible(advanced)
+        self.stop_button.setVisible(advanced)
+        for index in range(self.tabs.count()):
+            page = self.tabs.widget(index)
+            visible = (
+                advanced
+                or page in (self.history, self.collection_panel, self.preview_details)
+            )
+            if page is self.issues and self._report is not None:
+                visible = True
+            if not visible and page is self.tabs.currentWidget():
+                self.tabs.setCurrentWidget(self.history)
+            self.tabs.setTabVisible(index, visible)
+        header = self.history.horizontalHeader()
+        for index in (4, 5, 7):
+            self.history.setColumnHidden(index, not advanced)
+        header.setSectionResizeMode(
+            QHeaderView.ResizeMode.ResizeToContents if advanced else QHeaderView.ResizeMode.Stretch
+        )
+        header.setStretchLastSection(advanced)
+        if not advanced:
+            header.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+            header.setSectionResizeMode(6, QHeaderView.ResizeMode.ResizeToContents)
+        self._workspace_changed()
+
+    @Slot()
     def show_dashboard(self):
         self.dashboard.setWindowState(
             self.dashboard.windowState() & ~Qt.WindowState.WindowMinimized
@@ -979,16 +1167,81 @@ class MainWindow(QMainWindow):
 
     @Slot()
     def _refresh_floating_dashboard(self):
-        if self._floating_job is not None or not self.dashboard.isVisible():
+        if self._closing or self._floating_job is not None:
             return
-        if self.dashboard.isMinimized():
+        monitor = self.dashboard.isVisible() and not self.dashboard.isMinimized()
+        if not monitor and (not self.summary.isVisible() or self.isMinimized()):
             return
         job = _Job(self._floating_reader.read)
         self._floating_job = job
-        job.signals.succeeded.connect(self.dashboard.display)
-        job.signals.failed.connect(self.dashboard.set_refresh_error)
+        job.signals.succeeded.connect(self._display_rounds)
+        job.signals.failed.connect(self._rounds_failed)
         job.signals.finished.connect(self._floating_read_finished)
         self._floating_pool.start(job)
+
+    @Slot(object)
+    def _display_rounds(self, snapshot):
+        if self._preview_mode_job is not None:
+            return
+        if snapshot.preview_mode:
+            self.preview_details.render(snapshot.preview)
+        self.preview_details.details.setVisible(snapshot.preview_mode)
+        if (
+            snapshot.preview_mode
+            and not self._displayed_preview_mode
+            and self.tabs.currentWidget() is self.history
+        ):
+            self.tabs.setCurrentWidget(self.preview_details)
+        self._displayed_preview_mode = snapshot.preview_mode
+        if self.dashboard.isVisible():
+            self.dashboard.display(snapshot)
+        if (
+            not snapshot.preview_mode
+            and snapshot.latest_result
+            and snapshot.latest_result.period_id != self.latest_period.text()
+        ):
+            self.summary.clear_estimate()
+        else:
+            self.summary.show_estimate(snapshot)
+
+    @Slot(bool)
+    def _choose_preview_mode(self, enabled):
+        if self._preview_mode_job is not None:
+            return
+        self.summary.mode_control.setEnabled(False)
+        self.dashboard.mode_control.setEnabled(False)
+
+        def configure():
+            from ..research_preview import initialize, seed_current
+
+            store = self._floating_reader.learning.store
+            store.set_preview_mode(enabled)
+            if enabled:
+                initialize(store)
+                seed_current(store)
+            return enabled
+
+        job = _Job(configure)
+        self._preview_mode_job = job
+        job.signals.failed.connect(self._preview_mode_failed)
+        job.signals.finished.connect(self._preview_mode_finished)
+        self._floating_pool.start(job)
+
+    @Slot(str)
+    def _preview_mode_failed(self, message):
+        self.notice.setText(f"Research Preview: {message}")
+
+    @Slot()
+    def _preview_mode_finished(self):
+        self._preview_mode_job = None
+        self.summary.mode_control.setEnabled(True)
+        self.dashboard.mode_control.setEnabled(True)
+        self._refresh_floating_dashboard()
+
+    @Slot(str)
+    def _rounds_failed(self, message):
+        self.summary.clear_estimate()
+        self.dashboard.set_refresh_error(message)
 
     @Slot()
     def _floating_read_finished(self):
@@ -996,6 +1249,8 @@ class MainWindow(QMainWindow):
 
     def _update_controls(self, *_):
         for widget in (
+            self.import_button,
+            self.close_import,
             self.choose_button,
             self.refresh_button,
             self.timezone,
@@ -1030,6 +1285,7 @@ class MainWindow(QMainWindow):
             and (self._report.is_valid or self.partial.isChecked())
         )
         self.commit_button.setEnabled(not self._busy and can_commit)
+        self.timezone.setEnabled(not self._busy and self._report is None)
 
     def _show_session(self, running: bool, ready: bool):
         panel = self.session_panel
@@ -1041,18 +1297,42 @@ class MainWindow(QMainWindow):
         panel.set_session(status, can_start=ready, can_stop=running or training)
         panel.automatic.setEnabled(not self._busy)
         panel.history_button.setEnabled(not self._closing)
+        in_setup = self.tabs.currentWidget() is self.collection_panel
+        panel.setup_button.setVisible(not self.simulation and not in_setup and not running)
+        if in_setup and not self.simulation:
+            panel.start_button.hide()
+        self.start_button.setVisible(not running and not self.simulation)
+        panel.start_button.setText(
+            "Start Chrome collection"
+            if self.permission.isChecked() and not self.simulation
+            else "Start simulator"
+        )
+        primary = self.simulation or self.permission.isChecked()
+        name = "primary" if primary else "simulate"
+        if panel.start_button.objectName() != name:
+            panel.start_button.setObjectName(name)
+            panel.start_button.style().unpolish(panel.start_button)
+            panel.start_button.style().polish(panel.start_button)
         if self.simulation:
-            source = "Local simulator · separate database, your recorded history is unchanged"
+            source = "Local simulator  ·  Saved separately from recorded history"
             self.open_page_button.setEnabled(running)
         elif self.permission.isChecked():
-            source = "Authorized page in Chrome"
+            source = "Chrome  ·  " + (self.collection_game.text().strip() or "Authorized page")
         else:
-            source = "Website permission not confirmed · Start opens the local simulator"
+            source = (
+                "Permission not confirmed. Check the box below to enable collection."
+                if in_setup
+                else "Chrome permission not confirmed. The simulator uses sample data."
+            )
         panel.source.setText(source)
 
     def _set_connection(self, status: str, detail: str = ""):
         self.dashboard.collection.setText(f"Data connection  {status}")
         self.session_panel.connection.setText(" · ".join(filter(None, (status, detail))))
+        self.session_panel.session.setToolTip(self.session_panel.connection.text())
+        if self._bridge is not None and self._bridge.status["running"]:
+            source = "Simulator" if self.simulation else self.collection_game.text() or "Chrome"
+            self.session_panel.source.setText(f"{source}  ·  {status}")
 
     def _run_job(self, function: Callable, callback: Callable, failed: Callable | None = None):
         """Run off the UI thread. ``failed`` handles errors of automatic work without a dialog."""
@@ -1130,6 +1410,9 @@ class MainWindow(QMainWindow):
     def validate_path(self, path: Path):
         if self._busy:
             return
+        self.import_panel.show()
+        self.commit_controls.hide()
+        self._workspace_changed()
         self._report = None
         self._source_name = path.name
         self.partial.setChecked(False)
@@ -1155,6 +1438,10 @@ class MainWindow(QMainWindow):
 
     def _show_validation(self, report: CSVValidationReport):
         self._report = report
+        self.import_panel.show()
+        self.commit_controls.show()
+        self.partial.setVisible(bool(report.invalid_rows))
+        self.tabs.setTabVisible(self.tabs.indexOf(self.issues), True)
         collection_only = sum(r.timestamp_kind == "collection" for r in report.records)
         self.preview_summary.setText(
             f"{self._source_name} · {report.total_rows:,} rows · "
@@ -1227,7 +1514,7 @@ class MainWindow(QMainWindow):
         health = system_health(self.repository, backups=self.service.backups, settings=settings)
         return (
             database,
-            self.repository.fetch_records(limit=500),
+            self.repository.fetch_records(limit=500, newest_first=True),
             self.repository.detect_missing_periods(),
             self.repository.metrics(),
             backup,
@@ -1290,6 +1577,15 @@ class MainWindow(QMainWindow):
             f"Ready · {status.records:,} records · latest {status.latest_completed_period or '—'}"
         )
         self.record_count.setText(f"{status.records:,}")
+        self.history_count.setText(
+            f"{status.records:,} rounds"
+            if status.records <= 500
+            else f"Latest 500 of {status.records:,}"
+        )
+        self.history_empty.setVisible(not records)
+        self.summary.show_history(records, synchronization["last_sync"])
+        if self.latest_period.text() != status.latest_completed_period:
+            self.summary.clear_estimate()
         self.patterns.history_changed(status.records)
         self.gap_count.setText(f"{gaps.total_missing:,}")
         self.database_state.setText("Ready")
@@ -1348,14 +1644,26 @@ class MainWindow(QMainWindow):
                     r.number,
                     r.colour,
                     r.size,
-                    r.timestamp.isoformat(),
+                    r.timestamp.strftime("%Y-%m-%d  %H:%M:%S"),
                     r.timestamp_kind,
-                    r.collection_timestamp.isoformat(),
+                    r.collection_timestamp.strftime("%Y-%m-%d  %H:%M:%S"),
                     r.data_source,
                 )
                 for r in records
             ),
         )
+        for index, row in enumerate(records):
+            ink = QColor(result_colours(row.colour)[0])
+            for column in (1, 2):
+                item = self.history.item(index, column)
+                item.setForeground(ink)
+                if column == 1:
+                    font = item.font()
+                    font.setBold(True)
+                    font.setPixelSize(16)
+                    item.setFont(font)
+            self.history.item(index, 4).setToolTip(row.timestamp.isoformat())
+            self.history.item(index, 6).setToolTip(row.collection_timestamp.isoformat())
         if backup_warning:
             self.backup_status.setText(f"Automatic backup needs attention: {backup_warning}")
         elif backup:
@@ -1456,6 +1764,10 @@ class MainWindow(QMainWindow):
             self.notice.setText(message)
         self.dashboard.import_result.setText(message)
         self.tabs.setCurrentWidget(self.history)
+        self.import_panel.hide()
+        self.commit_controls.hide()
+        self.tabs.setTabVisible(self.tabs.indexOf(self.issues), self._advanced_view)
+        self._workspace_changed()
 
     def _show_session_counts(self):
         self.new_record_count.setText(f"{self._session_inserted:,}")
@@ -1628,6 +1940,7 @@ class MainWindow(QMainWindow):
                     demo_script=script,
                     demo_history=demo_history if feed is not None else None,
                     status_provider=receiver.sync_status,
+                    prediction_provider=receiver.prediction_status,
                 ).start()
 
             port = int(self.collection_port.text().strip())
@@ -1677,8 +1990,11 @@ class MainWindow(QMainWindow):
                 if snapshot["backlog"]:
                     rows = [
                         {
-                            "period_id": period, "number": number, "colour": colour,
-                            "size": size, "game_id": game,
+                            "period_id": period,
+                            "number": number,
+                            "colour": colour,
+                            "size": size,
+                            "game_id": game,
                         }
                         for period, number, colour, size, _, game in snapshot["rows"]
                     ]
@@ -1744,6 +2060,7 @@ class MainWindow(QMainWindow):
         if self._bridge is not None:
             self._bridge.stop()
         self.collection_token.clear()
+        self._reset_copy_button()
         suffix = (
             " An already accepted batch may finish saving."
             if self._collection_inflight.is_set()
@@ -1774,6 +2091,7 @@ class MainWindow(QMainWindow):
             )
         if error:
             self.dashboard.sync_error.setText(f"Last collection error  {error['message']}")
+        self.sync_errors.setVisible(bool(synchronization["recent_errors"]))
         _fill(
             self.sync_errors,
             (
@@ -1862,8 +2180,14 @@ class MainWindow(QMainWindow):
             return
         contact = status["last_contact"]
         label = (
-            "Chrome paired" if contact else "Local simulator connected"
-        ) if self.simulation else ("Paired" if contact else "Listening for Chrome")
+            ("Chrome paired" if contact else "Local simulator connected")
+            if self.simulation
+            else ("Paired" if contact else "Listening for Chrome")
+        )
+        if contact and not status["batches"]:
+            label = "Receiver reachable · no collection yet"
+        elif status.get("collection_state") == "stale":
+            label = "Receiver reachable · collection stale"
         detail = ""
         if contact:
             stamp = datetime.fromisoformat(contact).astimezone(UTC).strftime("%H:%M:%S UTC")
@@ -2035,30 +2359,63 @@ class MainWindow(QMainWindow):
 
 
 STYLE = """
-QWidget { background: #101923; color: #e3edf4; font-family: 'Segoe UI'; font-size: 13px; }
-QLabel#title { font-size: 26px; font-weight: 650; }
-QLabel#metric { font-size: 25px; font-weight: 650; color: #63e2c6; }
-QLabel#eyebrow { color: #9aafbf; font-size: 11px; font-weight: 600; }
-QLabel#muted { color: #9aafbf; font-size: 12px; }
-QLabel#windowStatus { color: #63e2c6; font-weight: 600; }
-QLabel#windowStatus[warning="true"], QLabel#staleNotice { color: #f2c166; font-weight: 600; }
-QFrame#card { background: #192633; border: 1px solid #2c4052; border-radius: 10px; }
-QFrame#card QLabel { background: transparent; }
-QPushButton { background: #23384a; border: 1px solid #38566b; padding: 9px 14px;
-              border-radius: 6px; font-weight: 600; }
-QPushButton:hover { background: #2b4a60; }
-QPushButton#primary { background: #196e60; border-color: #36b99c; }
-QPushButton:disabled { color: #6b8191; background: #1a2631; border-color: #253644; }
-QComboBox { background: #192633; padding: 7px; border: 1px solid #38566b; border-radius: 4px; }
-QTableWidget { background: #14202c; alternate-background-color: #192835; gridline-color: #293d4e;
-               border: 1px solid #293d4e; selection-background-color: #235b64; }
-QHeaderView::section { background: #223444; padding: 9px; border: 0; font-weight: 600; }
+QWidget { background: #0d1523; color: #ecf3fc; font-family: 'Segoe UI'; font-size: 13px; }
+QLabel, QCheckBox, QWidget#recentNumbers, QWidget#sessionDetails, QWidget#commitControls {
+    background: transparent; }
+QLabel#title { font-size: 21px; font-weight: 700; }
+QLabel#sectionTitle { color: #e2efff; font-size: 15px; font-weight: 700; }
+QLabel#metric { font-size: 28px; font-weight: 700; color: #68e4ca; }
+QLabel#resultDetail, QLabel#metricSmall { font-size: 15px; font-weight: 600; }
+QLabel#eyebrow { color: #a9bfd5; font-size: 11px; font-weight: 700; }
+QLabel#muted { color: #acbed2; font-size: 12px; }
+QLabel#windowStatus { color: #68e4ca; font-weight: 600; }
+QLabel#windowStatus[warning="true"], QLabel#staleNotice { color: #ffd18a; font-weight: 600; }
+QLabel#sessionStatus, QLabel#modeBadge {
+    color: #c6d6e8; background: #25364e; border-radius: 6px; padding: 5px 9px; font-weight: 600; }
+QLabel#modeBadge { font-size: 10px; color: #b4caf9; background: #1d304d; }
+QLabel#sessionStatus[active="true"] { background: #153e39; color: #71e4c9; }
+QFrame#card, QWidget#collectionSetup {
+    background: #152235; border: 1px solid #293c53; border-radius: 12px; }
+QFrame#estimateCard { background: #112d33; border: 1px solid #25605f; border-radius: 12px; }
+QPushButton { background: #203149; border: 1px solid #354c66; padding: 8px 13px;
+              border-radius: 7px; font-weight: 600; }
+QPushButton#toolbarButton { padding: 5px 11px; font-size: 12px; }
+QPushButton:hover { background: #2a435e; border-color: #6687a7; }
+QPushButton:pressed { background: #142338; }
+QPushButton#primary { background: #54dec4; color: #072e2d; border-color: #64ead0; }
+QPushButton#primary:hover { background: #80f2d7; }
+QPushButton#primary:pressed { background: #36b59d; }
+QPushButton#stopSession { background: #422534; border-color: #894859; color: #ffacb7; }
+QPushButton#stopSession:hover { background: #592f3e; }
+QPushButton:disabled, QPushButton#primary:disabled {
+    color: #8599b0; background: #19283b; border-color: #293c53; }
+QLineEdit, QComboBox, QPlainTextEdit {
+    background: #101c2d; padding: 6px 8px; border: 1px solid #39526d;
+    border-radius: 6px; selection-background-color: #276578; }
+QLineEdit:disabled, QComboBox:disabled { color: #97abc0; }
+QPushButton:focus, QComboBox:focus, QLineEdit:focus, QPlainTextEdit:focus {
+    border-color: #6cebd1; }
+QTableWidget { background: #131f31; alternate-background-color: #162437; gridline-color: #263950;
+    border: 1px solid #293d55; border-radius: 8px; selection-background-color: #214d5b;
+    selection-color: #f4fcff; }
+QTableWidget#roundHistory::item { padding: 0 14px; }
+QTableWidget#roundHistory::item:hover { background: #20344a; }
+QHeaderView, QHeaderView::section { background: #203149; }
+QHeaderView::section { padding: 8px 12px; border: 0; font-weight: 600; color: #bdd0e5; }
 QTabWidget::pane { border: 0; }
-QTabBar::tab { background: #172431; color: #9aafbf; padding: 10px 14px; }
-QTabBar::tab:selected { background: #223747; color: #63e2c6; }
+QTabBar::tab { background: #0d1523; color: #a6bbd3; padding: 9px 13px;
+               border-bottom: 2px solid #283950; font-weight: 600; }
+QTabBar::tab:hover { color: #e4efff; }
+QTabBar::tab:selected { color: #68e4ca; border-bottom: 2px solid #54dec4; }
 QCheckBox { spacing: 7px; }
 QProgressBar { border: 0; background: #192633; }
-QProgressBar::chunk { background: #36b99c; }
+QProgressBar::chunk { background: #54dec4; }
+QScrollBar:vertical { width: 11px; background: #101a29; }
+QScrollBar:horizontal { height: 11px; background: #101a29; }
+QScrollBar::handle { background: #435a74; border-radius: 5px; min-height: 22px; min-width: 22px; }
+QScrollBar::handle:hover { background: #6a87a7; }
+QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
 """
 
 
@@ -2107,6 +2464,7 @@ def _report_errors(workspaces: Workspaces) -> None:
     from logging.handlers import RotatingFileHandler
 
     log = logging.getLogger("wingo_ai_research")
+    log.setLevel(logging.INFO)
     handler = RotatingFileHandler(
         workspaces.history.with_suffix(".log"),
         maxBytes=512 * 1024,

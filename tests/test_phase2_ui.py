@@ -124,3 +124,36 @@ def test_cannot_restart_while_old_batch_is_finishing(qtbot, tmp_path):
     window._collection_inflight.clear()
     window._poll_collection()
     assert window.start_button.isEnabled()
+
+
+def test_healthy_receiver_contact_is_distinct_from_successful_collection(qtbot, tmp_path):
+    from urllib.parse import urlsplit
+
+    window = ready(qtbot, tmp_path)
+    window.authorized_url.setText("https://example.test/history")
+    window.collection_port.setText("0")
+    window.permission.setChecked(True)
+    window.start_collection()
+    bridge = window._bridge
+    try:
+        address = urlsplit(bridge.address)
+        connection = http.client.HTTPConnection(address.hostname, address.port, timeout=10)
+        connection.request(
+            "POST",
+            "/health",
+            body='{"version":1}',
+            headers={
+                "Origin": "chrome-extension://" + "a" * 32,
+                "Authorization": f"Bearer {bridge.token}",
+                "Content-Type": "application/json",
+            },
+        )
+        response = connection.getresponse()
+        status = json.loads(response.read())
+        connection.close()
+        assert response.status == 200 and status["batches"] == 0
+        window._poll_collection()
+        assert "no collection yet" in window.session_panel.connection.text()
+        assert window.repository.count_records() == 0
+    finally:
+        window.stop_collection()

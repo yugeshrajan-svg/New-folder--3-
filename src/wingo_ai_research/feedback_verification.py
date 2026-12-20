@@ -26,10 +26,12 @@ from bisect import bisect_left
 from collections import Counter
 from collections.abc import Callable
 from datetime import datetime
+from functools import lru_cache
 
 import numpy as np
 
 from .colour import memberships
+from .domain import ResultRecord
 from .error_budget import level as budget_level
 from .feature_engine import CATALOGUE_VERSION, MAX_CONTEXT, compute_features
 from .learning_errors import CAUSES, FOUND, analyze_errors
@@ -248,6 +250,19 @@ def _times(value) -> list[float]:
     return sorted({_seconds(item) for item in value})
 
 
+@lru_cache(maxsize=1024)
+def _past_features(records: tuple[ResultRecord, ...], catalogue_version: str) -> np.ndarray:
+    """Reuse only an exact, immutable historical input window and engine version.
+
+    Each review still compares every archived value. New/late/corrected history
+    changes the window key; timestamps deciding which rounds were available are
+    applied before this function is called. Never cache a verification verdict.
+    """
+    values = compute_features(records, start=len(records) - 1)[0].copy()
+    values.setflags(write=False)
+    return values
+
+
 class _History:
     """The stored rounds in period order, with when each one was imported."""
 
@@ -304,7 +319,9 @@ class _History:
             sequence = build_sequence(available, order="period")
             item = sequence.items[-1]
             segment = sequence.segments[item.segment_id]
-            self.earlier[key] = compute_features(segment, start=item.position_in_segment)[0]
+            start = max(0, item.position_in_segment - MAX_CONTEXT)
+            window = segment[start : item.position_in_segment + 1]
+            self.earlier[key] = _past_features(window, CATALOGUE_VERSION)
         return self.earlier[key]
 
 

@@ -46,7 +46,7 @@
       return {status: "pending"};
     }
     const period = pick("period_id");
-    const colour = pick("colour").toLowerCase().split(/[\s,+/]+/).filter(Boolean)
+    const colour = mapping.colour === -1 ? expectedLabels(number).colour : pick("colour").toLowerCase().split(/[\s,+/]+/).filter(Boolean)
       .map(word => word === "purple" ? "violet" : word).sort().join("+");
     const size = pick("size").toLowerCase();
     if (!/^[0-9]{1,64}$/.test(period)) return {status: "invalid", reason: "period"};
@@ -76,9 +76,22 @@
   }
 
   function visibleGaps(rows) {
-    const periods = [...new Set(rows.map(row => BigInt(row.period_id)))].sort((a, b) => a > b ? 1 : a < b ? -1 : 0);
+    const scope = value => {
+      if (!/^\d{17}$/.test(value)) return null;
+      const year = +value.slice(0, 4), month = +value.slice(4, 6), day = +value.slice(6, 8);
+      const date = new Date(0);
+      date.setUTCFullYear(year, month - 1, day);
+      return year >= 1 && date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 &&
+        date.getUTCDate() === day ? value.slice(0, 13) : null;
+    };
+    const periods = [...new Map(rows.map(row => [BigInt(row.period_id), row.period_id])).values()]
+      .sort((a, b) => BigInt(a) > BigInt(b) ? 1 : BigInt(a) < BigInt(b) ? -1 : 0);
     let gaps = 0n;
-    for (let i = 1; i < periods.length; i++) gaps += periods[i] - periods[i - 1] - 1n;
+    for (let i = 1; i < periods.length; i++) {
+      const left = scope(periods[i - 1]), right = scope(periods[i]);
+      if ((left || right) && left !== right) continue;
+      gaps += BigInt(periods[i]) - BigInt(periods[i - 1]) - 1n;
+    }
     return gaps.toString();
   }
 
@@ -120,9 +133,11 @@
     const used = new Set();
     const clean = {};
     for (const [field, index] of Object.entries(columns)) {
-      if (!accepted.has(field) || !Number.isInteger(index) || index < 0 || index > MAX_COLUMN ||
+      const derivedColour = field === "colour" && index === -1;
+      if (!accepted.has(field) || !Number.isInteger(index) ||
+          (!derivedColour && (index < 0 || index > MAX_COLUMN)) ||
           used.has(index)) throw new Error("Layout: the column order is not valid.");
-      used.add(index);
+      if (!derivedColour) used.add(index);
       clean[field] = index;
     }
     if (!required.every(field => Object.hasOwn(clean, field))) {
@@ -135,7 +150,18 @@
   function columnsFromText(text) {
     const labels = String(text).split(/[,;|]/).map(label => label.trim());
     if (labels.length > MAX_COLUMN + 1) throw new Error("Layout: too many columns in the column order.");
-    const mapping = columnMapping(labels);
+    let mapping = columnMapping(labels);
+    if (!mapping) {
+      const fields = labels.map(canonicalHeader);
+      const found = {};
+      for (const [index, field] of fields.entries()) {
+        if (accepted.has(field) && !Object.hasOwn(found, field)) found[field] = index;
+      }
+      if (Object.hasOwn(found, "period_id") && Object.hasOwn(found, "number") &&
+          Object.hasOwn(found, "size") && !Object.hasOwn(found, "colour")) {
+        mapping = {...found, colour: -1};
+      }
+    }
     if (!mapping) throw new Error("Layout: the column order must name Period, Number, Colour and Big/Small.");
     return mapping;
   }
@@ -304,12 +330,19 @@
   /* Elements with at least three cells, in document order: the possible rows of a DIV layout. */
   function candidateRows(container, layout) {
     const view = container.ownerDocument.defaultView;
-    const walker = container.ownerDocument.createTreeWalker(container, view.NodeFilter.SHOW_ELEMENT);
+    const walker = container.ownerDocument.createTreeWalker(container, view.NodeFilter.SHOW_ELEMENT, {
+      acceptNode(element) {
+        // A sprite's <symbol>/<path> descendants are not HTML history rows.
+        // Reject the subtree, so a large sprite cannot exhaust the traversal limit.
+        return element.namespaceURI !== "http://www.w3.org/1999/xhtml" ||
+          ["SCRIPT", "STYLE", "TEMPLATE"].includes(element.tagName)
+          ? view.NodeFilter.FILTER_REJECT : view.NodeFilter.FILTER_ACCEPT;
+      },
+    });
     const found = [];
     let visited = 0;
     for (let element = walker.nextNode(); element && visited < 20000; element = walker.nextNode()) {
       visited++;
-      if (["SCRIPT", "STYLE", "TEMPLATE", "svg"].includes(element.tagName)) continue;
       if (cellsOf(element, layout.cellSelector).length >= 3) found.push(element);
     }
     return found;
@@ -348,15 +381,31 @@
       : null;
     if (layout.columns) {
       if (candidates) return {kind: "rows", mapping: layout.columns, rows: candidates};
-      // Without a header, the largest group of alike rows is the history.
+      // Group before removing ancestors: page wrappers must not hide nested rows.
       const groups = new Map();
-      for (const row of outermost(candidateRows(container, layout))) {
+      const all = candidateRows(container, layout);
+      const lastColumn = Math.max(...Object.values(layout.columns));
+      let visibleCandidates = 0;
+      for (const row of all) {
+        if (cellsOf(row, layout.cellSelector).length <= lastColumn || !displayed(row, view)) continue;
+        visibleCandidates++;
         const key = row.tagName + "|" + cellsOf(row, layout.cellSelector).length + "|" +
           (row.classList[0] || "");
         groups.set(key, [...(groups.get(key) || []), row]);
       }
-      const rows = [...groups.values()].sort((a, b) => b.length - a.length)[0] || [];
-      return rows.length ? {kind: "rows", mapping: layout.columns, rows} : {problem: "rows"};
+      const ranked = [...groups.values()].map(rows => ({rows, periods: rows.filter(row =>
+        /^[0-9]{1,64}$/.test(visibleText(cellsOf(row, layout.cellSelector)[layout.columns.period_id],
+          null, view))).length})).sort((a, b) => b.periods - a.periods || b.rows.length - a.rows.length);
+      const selected = ranked[0];
+      const rows = selected?.periods ? outermost(selected.rows).filter(row => {
+        const cells = cellsOf(row, layout.cellSelector);
+        return !Object.entries(layout.columns).filter(([, index]) => index >= 0).every(([field, index]) =>
+          canonicalHeader(visibleText(cells[index], null, view)) === field);
+      }) : [];
+      const problem = rows.length ? "" : all.length && !visibleCandidates ? "rows_hidden"
+        : visibleCandidates ? "rows_unmatched" : "rows";
+      return {kind: "rows", mapping: layout.columns, rows, problem,
+        discovery: {candidates: all.length, visibleCandidates, groups: groups.size, selectedRows: rows.length}};
     }
     let header = cached(container, layout);
     if (header && !container.contains(header.row)) header = null;
@@ -391,10 +440,15 @@
   function readLayout(doc, settings, game) {
     const view = doc.defaultView;
     const layout = normalizeLayout(settings);
+    const allowTextFallback = layout.mode === "auto" && layout.colourSource === "auto" &&
+      !layout.rowSelector && !layout.cellSelector;
     const containers = selectAll(doc, layout.selector, "The history table CSS selector is invalid.");
     let problem = containers.length ? "" : "container";
     for (const container of containers.slice(0, 50)) {
-      if (!displayed(container, view)) {
+      // Some mobile single-page apps give <body> an empty layout box while their
+      // visible history is rendered by positioned descendants. The body is still
+      // a valid scan scope; visibility is checked on the actual rows and cells.
+      if (container !== doc.body && !displayed(container, view)) {
         problem ||= "container";
         continue;
       }
@@ -403,8 +457,14 @@
         if (!problem || problem === "container") problem = found.problem;
         continue;
       }
-      return readRows(found, layout, game, view);
+      const result = readRows(found, layout, game, view);
+      if (result.rows.length) return result;
+      const textRows = allowTextFallback ? readVisibleTextRows(doc, game) : null;
+      if (textRows?.rows.length) return textRows;
+      return result;
     }
+    const textRows = allowTextFallback ? readVisibleTextRows(doc, game) : null;
+    if (textRows?.rows.length) return textRows;
     const diagnostics = {kind: "none", problem: problem || "container", fields: [], rows: 0, conflicts: 0,
       colourFromText: 0, colourFromIndicators: 0, reasons: {}};
     return {rows: [], scan: {pending: 0, invalid: 0, repeats: 0, gaps: "0", tableFound: false,
@@ -415,9 +475,10 @@
     const rows = [];
     const reasons = {};
     const scan = {pending: 0, invalid: 0, repeats: 0, gaps: "0", tableFound: true};
-    const diagnostics = {kind: found.kind, problem: "", rows: 0, conflicts: 0, colourFromText: 0,
+    const diagnostics = {kind: found.kind, problem: found.problem || "", rows: 0, conflicts: 0, colourFromText: 0,
       colourFromIndicators: 0, reasons,
       fields: Object.entries(found.mapping).sort((a, b) => a[1] - b[1]).map(([field]) => field)};
+    if (found.discovery) Object.assign(diagnostics, found.discovery);
     const seen = new Set();
     const periods = new Map();
     const invalid = reason => {
@@ -462,7 +523,44 @@
       if (rows.length >= 5000) break;
     }
     scan.gaps = visibleGaps(rows);
+    if (found.rows.length && !diagnostics.rows) diagnostics.problem = "rows_hidden";
     scan.layout = diagnostics;
+    return {rows, scan};
+  }
+
+  // BDG renders its history as deeply nested mobile cards. When the visual
+  // row structure is not exposed as usable cells, recover only the visible
+  // completed row pattern from the page text. Colour follows the declared
+  // standard 0-9 profile and is never read from hidden data or an API.
+  function readVisibleTextRows(doc, game) {
+    const text = String(doc.body?.innerText || "");
+    const pattern = /(\d{10,64})\s+([0-9])\s+(Small|Big)\b/gi;
+    const rows = [];
+    const seen = new Set();
+    let match;
+    while ((match = pattern.exec(text))) {
+      const number = match[2];
+      const labels = expectedLabels(number);
+      const row = {
+        period_id: match[1],
+        number,
+        colour: labels.colour,
+        size: match[3].toLowerCase(),
+      };
+      const identity = JSON.stringify(row);
+      if (!seen.has(identity)) {
+        seen.add(identity);
+        rows.push(row);
+      }
+      if (rows.length >= 5000) break;
+    }
+    const scan = {pending: 0, invalid: 0, repeats: 0, gaps: "0", tableFound: rows.length > 0,
+      layout: {
+        kind: "rows", problem: "", rows: rows.length, conflicts: 0,
+        colourFromText: rows.length, colourFromIndicators: 0, reasons: {},
+        fields: ["period_id", "number", "colour", "size"],
+      }};
+    scan.gaps = visibleGaps(rows);
     return {rows, scan};
   }
 

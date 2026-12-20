@@ -1,0 +1,4 @@
+period_id,number,colour,size,timestamp
+0001,5,green,big,2026-01-01T00:00:00Z
+2,1,green,small,2026-01-01 00:01:00
+3,99,green,big,2026-01-01 00:02:00

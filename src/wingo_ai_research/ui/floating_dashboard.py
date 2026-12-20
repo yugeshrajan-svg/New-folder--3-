@@ -7,7 +7,7 @@ from hashlib import sha256
 from typing import TYPE_CHECKING
 
 from PySide6.QtCore import QByteArray, QSettings, QSize, Qt
-from PySide6.QtGui import QActionGroup
+from PySide6.QtGui import QActionGroup, QColor
 from PySide6.QtWidgets import (
     QBoxLayout,
     QDialog,
@@ -20,10 +20,16 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QTableWidget,
     QTableWidgetItem,
+    QTabWidget,
     QToolButton,
     QVBoxLayout,
     QWidget,
 )
+
+from ..learning_report import model_title
+from .prediction_cards import PredictionCards
+from .preview_details import PreviewDetails, PreviewModeControl
+from .round_summary import WARNING, app_icon, estimate_text, result_colours
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -32,8 +38,8 @@ if TYPE_CHECKING:
 
 
 TARGETS = {"number": "Number", "colour": "Exact colour", "size": "Big/Small"}
-DEFAULT_SIZES = {False: QSize(1060, 810), True: QSize(456, 505)}
-MINIMUM_SIZES = {False: QSize(760, 560), True: QSize(390, 330)}
+DEFAULT_SIZES = {False: QSize(540, 760), True: QSize(420, 760)}
+MINIMUM_SIZES = {False: QSize(460, 360), True: QSize(370, 320)}
 
 
 def _label(text: str = "", style: str = "body") -> QLabel:
@@ -89,7 +95,7 @@ def _fill(table: QTableWidget, rows, *, collapse: bool = True) -> None:
             item.setToolTip(value)
             table.setItem(row_index, column, item)
     if collapse:
-        table.setFixedHeight(31 + 25 * len(rows))
+        table.setFixedHeight(31 + table.verticalHeader().defaultSectionSize() * len(rows))
         table.setVisible(bool(rows))
 
 
@@ -148,12 +154,14 @@ class FloatingResearchDashboard(QWidget):
     ):
         super().__init__(parent, Qt.WindowType.Window)
         self.setObjectName("floatingResearch")
-        self.setWindowTitle("WinGo · Research monitor")
+        self.setWindowIcon(app_icon())
+        self.setWindowTitle("WinGo · Floating round monitor")
         # The app passes its settings; without them, like the main window, it remembers nothing.
         self._settings = settings
         workspace = sha256(str(database_path.resolve()).encode()).hexdigest()
         self._group = f"floating-research/{workspace}"
         self._compact = self._setting("compact", False, bool)
+        self._advanced = self._setting("advanced", False, bool)
         self._theme = self._setting("theme", "dark", str)
         self._opacity = self._setting("opacity", 100, int)
         self._on_top = self._setting("always-on-top", True, bool)
@@ -194,13 +202,18 @@ class FloatingResearchDashboard(QWidget):
         layout.setContentsMargins(17, 15, 17, 10)
         layout.setSpacing(10)
         header = QHBoxLayout()
-        header.addWidget(_label("Research monitor", "monitorTitle"), 1)
+        icon = QLabel()
+        icon.setPixmap(self.windowIcon().pixmap(28, 28))
+        header.addWidget(icon)
+        header.addWidget(_label("WinGo", "monitorTitle"), 1)
         self.view_button = QPushButton()
-        self.view_button.clicked.connect(lambda: self.set_compact(not self._compact))
+        self.view_button.clicked.connect(lambda: self.set_advanced(not self._advanced))
         header.addWidget(self.view_button)
         header.addWidget(self._window_settings())
         layout.addLayout(header)
 
+        # Keep the next round visible while the history and research details scroll.
+        layout.addWidget(self._simple_view())
         self.refresh_error = _label(style="monitorWarning")
         self.refresh_error.hide()
         layout.addWidget(self.refresh_error)
@@ -213,11 +226,21 @@ class FloatingResearchDashboard(QWidget):
         inside = QVBoxLayout(body)
         inside.setContentsMargins(0, 0, 0, 0)
         inside.setSpacing(10)
+        self.history_tabs = QTabWidget()
+        self.history_tabs.setObjectName("monitorTabs")
+        self.history_tabs.addTab(self._recent_history(), "Last 10 periods")
+        self.history_tabs.addTab(self._estimate_results(), "Prediction history")
+        self.preview_details = PreviewDetails()
+        self.history_tabs.addTab(self.preview_details, "Research Preview")
+        self._displayed_preview_mode = False
+        inside.addWidget(self.history_tabs)
         self.overview = QBoxLayout(QBoxLayout.Direction.LeftToRight)
         self.overview.setSpacing(10)
         self.overview.addWidget(self._history_summary(), 1)
         self.overview.addWidget(self._training_summary(), 1)
-        inside.addLayout(self.overview)
+        self.overview_widget = QWidget()
+        self.overview_widget.setLayout(self.overview)
+        inside.addWidget(self.overview_widget)
 
         self.details = QWidget()
         details = QHBoxLayout(self.details)
@@ -229,9 +252,17 @@ class FloatingResearchDashboard(QWidget):
         inside.addStretch()
         scroll.setWidget(body)
         layout.addWidget(scroll, 1)
-        layout.addWidget(
-            _label("Offline research · Historical accuracy measures past results.", "monitorMuted")
-        )
+        footer = QHBoxLayout()
+        self.collection = _label("Data connection  Stopped", "monitorChip")
+        footer.addWidget(self.collection, 2)
+        self.sync_caption = _label("No sync yet", "monitorMuted")
+        self.sync_caption.setWordWrap(False)
+        self.sync_caption.setAlignment(Qt.AlignmentFlag.AlignRight)
+        footer.addWidget(self.sync_caption, 1)
+        layout.addLayout(footer)
+        footer_note = _label(WARNING, "monitorMuted")
+        footer_note.setToolTip("Period IDs assume consecutive rounds. The game can reset them.")
+        layout.addWidget(footer_note)
 
     def _window_settings(self) -> QToolButton:
         button = QToolButton()
@@ -242,6 +273,9 @@ class FloatingResearchDashboard(QWidget):
         self._pin_action = menu.addAction("Always on top")
         self._pin_action.setCheckable(True)
         self._pin_action.triggered.connect(self.set_always_on_top)
+        self._compact_action = menu.addAction("Compact layout")
+        self._compact_action.setCheckable(True)
+        self._compact_action.triggered.connect(self.set_compact)
         theme = menu.addMenu("Appearance")
         group = QActionGroup(theme)
         self._theme_actions = {}
@@ -263,14 +297,106 @@ class FloatingResearchDashboard(QWidget):
         button.setMenu(menu)
         return button
 
+    def _simple_view(self) -> QFrame:
+        card, layout = _card()
+        card.setObjectName("monitorPrediction")
+        layout.setContentsMargins(12, 12, 12, 12)
+        layout.setSpacing(4)
+        self.mode_control = PreviewModeControl()
+        layout.addWidget(self.mode_control)
+        heading = QHBoxLayout()
+        heading.addWidget(_label("NEXT PREDICTION", "monitorCaption"), 1)
+        self.estimate_state = _label("Waiting", "monitorChip")
+        heading.addWidget(self.estimate_state)
+        layout.addLayout(heading)
+        self.simple_round = _label(style="monitorMuted")
+        self.simple_round.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        layout.addWidget(self.simple_round)
+        self.simple_latest = _label("Waiting for history", "monitorMuted")
+        self.prediction_cards = PredictionCards(dark=self._theme != "light")
+        self.simple_estimate = self.prediction_cards.values["number"]
+        self.prediction_cards.expired.connect(self._estimate_expired)
+        self.simple_model = _label(style="monitorMuted")
+        self.simple_status = _label("Waiting for a completed round.")
+        self.simple_warning = _label(WARNING, "monitorWarning")
+        layout.addWidget(self.prediction_cards)
+        layout.addWidget(self.simple_status)
+        layout.addWidget(self.simple_model)
+        layout.addWidget(self.simple_warning)
+        self.simple_warning.hide()  # The warning is always visible in the window footer.
+        layout.addSpacing(4)
+        layout.addWidget(self.simple_latest)
+        return card
+
+    def _estimate_expired(self) -> None:
+        if self._snapshot and self._snapshot.preview_mode:
+            self.estimate_state.setText("Expired preview")
+            self.simple_status.setText("Estimate expired · awaiting a fresh original result.")
+            return
+        self.estimate_state.setText("Waiting")
+        self.simple_status.setText("Estimate expired. Waiting for a fresh result.")
+
+    def _recent_history(self) -> QFrame:
+        card, layout = _card()
+        layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+        heading = QHBoxLayout()
+        heading.addWidget(_label("Newest first", "monitorSection"), 1)
+        self.history_count = _label("0 / 10", "monitorChip")
+        self.history_count.setWordWrap(False)
+        heading.addWidget(self.history_count)
+        layout.addLayout(heading)
+        self.history = _table("Period", "Number", "Colour", "Size")
+        self.history.setObjectName("recentHistory")
+        self.history.setAccessibleName("Last ten completed periods, newest first")
+        self.history.verticalHeader().setDefaultSectionSize(25)
+        self.history.horizontalHeader().setStretchLastSection(False)
+        self.history.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        self.history.setTextElideMode(Qt.TextElideMode.ElideLeft)
+        self.history.hide()
+        self.no_history = _label(
+            "No completed periods yet. Start collection to see the latest 10 results here.",
+            "monitorMuted",
+        )
+        layout.addWidget(self.history)
+        layout.addWidget(self.no_history)
+        return card
+
+    def _estimate_results(self) -> QFrame:
+        card, layout = _card()
+        layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+        self.simple_summary = _label("Last 10 completed estimates", "monitorSection")
+        layout.addWidget(self.simple_summary)
+        self.simple_predictions = _table("Round", "Model", "Predicted", "Actual", "Result", "Data")
+        self.simple_predictions.setObjectName("simplePredictions")
+        header = self.simple_predictions.horizontalHeader()
+        header.setStretchLastSection(False)
+        header.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        self.simple_predictions.hide()
+        layout.addWidget(self.simple_predictions)
+        self.simple_detail = _label("", "monitorMuted")
+        self.simple_detail.hide()
+        self.simple_predictions.itemSelectionChanged.connect(self._selected_estimate)
+        layout.addWidget(self.simple_detail)
+        self.simple_no_predictions = _label(
+            "No completed estimates yet. Skipped rounds do not count.", "monitorMuted"
+        )
+        layout.addWidget(self.simple_no_predictions)
+        return card
+
+    def _selected_estimate(self) -> None:
+        table = self.simple_predictions
+        row = table.currentRow()
+        if row < 0 or not table.item(row, 5):
+            self.simple_detail.hide()
+            return
+        self.simple_detail.setText(
+            f"{table.item(row, 1).text()}  ·  {table.item(row, 5).text()} rounds"
+        )
+        self.simple_detail.setVisible(table.isColumnHidden(1))
+
     def _history_summary(self) -> QFrame:
         card, layout = _card()
-        heading = QHBoxLayout()
-        heading.addWidget(_label("Historical data", "monitorSection"), 1)
-        self.collection = _label("Data connection  Stopped", "monitorChip")
-        self.collection.setWordWrap(False)
-        heading.addWidget(self.collection)
-        layout.addLayout(heading)
+        layout.addWidget(_label("Historical data", "monitorSection"))
 
         self.state = _label("Connecting to local database…", "monitorMuted")
         self.latest = _label("Latest completed period  —", "monitorHighlight")
@@ -316,13 +442,7 @@ class FloatingResearchDashboard(QWidget):
         return card
 
     def _history_details(self) -> QFrame:
-        card, layout = _card("Last 10 completed results")
-        self.history = _table("Period", "Number", "Colour", "Big/Small")
-        self.history.setObjectName("recentHistory")
-        self.history.hide()
-        self.no_history = _label("No completed results imported.", "monitorMuted")
-        layout.addWidget(self.history)
-        layout.addWidget(self.no_history)
+        card, layout = _card("Collection details")
         self.gaps = _label("Potential missing periods  —", "monitorMuted")
         self.duplicates = _label("Duplicates rejected this session  0", "monitorMuted")
         self.conflicts = _label("Conflicts detected  —", "monitorMuted")
@@ -373,9 +493,94 @@ class FloatingResearchDashboard(QWidget):
         layout.addStretch()
         return card
 
+    def _display_estimates(self, snapshot: FloatingSnapshot) -> None:
+        latest = snapshot.latest_result
+        self.simple_latest.setText(
+            f"Last collected  {latest.period_id}  ·  Number {latest.number}"
+            if latest
+            else "Waiting for history"
+        )
+        view = estimate_text(snapshot)
+        self.mode_control.sync(snapshot.preview_mode)
+        self.simple_round.setText(f"Period  {view.period}")
+        if snapshot.preview_mode:
+            self.prediction_cards.display_payload(snapshot.preview)
+            self.estimate_state.setText(
+                snapshot.preview.get("state", "waiting").title() + " preview"
+            )
+            self.preview_details.render(snapshot.preview)
+        else:
+            self.prediction_cards.display_champion(snapshot)
+            self.estimate_state.setText(
+                "Equal chances" if snapshot.shows_equal_chances
+                else "Awaiting result" if view.value != "No estimate" else "Waiting"
+            )
+        self.history_tabs.setTabVisible(2, snapshot.preview_mode)
+        if snapshot.preview_mode != self._displayed_preview_mode:
+            self.history_tabs.setCurrentIndex(2 if snapshot.preview_mode else 0)
+        self._displayed_preview_mode = snapshot.preview_mode
+        self.simple_model.setText(f"Model  {view.model}")
+        self.simple_model.setVisible(snapshot.preview_mode or self._advanced)
+        self.simple_status.setText(view.status)
+        rows = snapshot.estimate_history
+        correct = sum(row["predicted_number"] == row["actual_number"] for row in rows)
+        self.simple_summary.setText(
+            f"Last {len(rows)} estimates  ·  {correct} correct  ·  {len(rows) - correct} wrong"
+            if rows
+            else "Last 10 completed estimates"
+        )
+        _fill(
+            self.simple_predictions,
+            (
+                (
+                    row["period_id"],
+                    model_title(row["model_id"]),
+                    row["predicted_number"],
+                    row["actual_number"],
+                    "Correct" if row["predicted_number"] == row["actual_number"] else "Wrong",
+                    row["past_results"],
+                )
+                for row in rows
+            ),
+        )
+        self.simple_no_predictions.setVisible(not rows)
+        for index, row in enumerate(rows):
+            correct = row["predicted_number"] == row["actual_number"]
+            colour = "green" if correct else "red"
+            ink, _ = result_colours(colour, self._theme == "dark")
+            self.simple_predictions.item(index, 4).setForeground(QColor(ink))
+        self._selected_estimate()
+
+    def _display_history(self, snapshot: FloatingSnapshot) -> None:
+        records = snapshot.recent_results[:10]
+        _fill(
+            self.history,
+            (
+                (
+                    row.period_id,
+                    row.number,
+                    row.colour.title().replace("+", " + "),
+                    row.size.title(),
+                )
+                for row in records
+            ),
+        )
+        self.history_count.setText(f"{len(records)} / 10")
+        self.no_history.setVisible(not records)
+        for index, row in enumerate(records):
+            ink, _ = result_colours(row.colour, self._theme == "dark")
+            for column in (1, 2):
+                self.history.item(index, column).setForeground(QColor(ink))
+            number = self.history.item(index, 1)
+            font = number.font()
+            font.setBold(True)
+            number.setFont(font)
+            number.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+
     def display(self, snapshot: FloatingSnapshot) -> None:
         self._snapshot = snapshot
         self.set_refresh_error("")
+        self._display_estimates(snapshot)
         latest = snapshot.latest_result
         self.latest.setText(f"Latest completed period  {latest.period_id if latest else '—'}")
         result = _result(latest.number, latest.colour, latest.size) if latest else "—"
@@ -383,10 +588,15 @@ class FloatingResearchDashboard(QWidget):
         self.count.setText(f"Stored records  {snapshot.record_count:,}")
         if snapshot.last_sync:
             stamp = _stamp(snapshot.last_sync)
+            local = datetime.fromisoformat(snapshot.last_sync).astimezone()
+            self.sync_caption.setText(f"Synced {local:%H:%M:%S}")
+            self.sync_caption.setToolTip(stamp)
             self.last_sync.setText(
                 f"Last successful synchronization  {stamp} · {snapshot.newly_collected:,} new"
             )
-        elif self.last_sync.text() != "Last successful synchronization  —":
+        else:
+            self.sync_caption.setText("No sync yet")
+            self.sync_caption.setToolTip("")
             self.last_sync.setText("Last successful synchronization  —")
         errors = snapshot.collection_errors
         if errors:
@@ -406,12 +616,7 @@ class FloatingResearchDashboard(QWidget):
         self.last_training.setText(f"Last training  {_stamp(snapshot.last_training)}")
         self.next_trigger.setText(f"Next retraining  {snapshot.next_trigger}")
 
-        history = tuple(
-            (row.period_id, row.number, row.colour, row.size.title())
-            for row in snapshot.recent_results
-        )
-        _fill(self.history, history)
-        self.no_history.setVisible(not history)
+        self._display_history(snapshot)
         accuracy = []
         calibration = []
         evaluated = snapshot.accuracy.get("number", {}).get("evaluated", 0)
@@ -469,6 +674,11 @@ class FloatingResearchDashboard(QWidget):
         self.health.setToolTip("\n".join(notices) or "No problems found.")
 
     def set_refresh_error(self, message: str) -> None:
+        if message:
+            if not (self._snapshot and self._snapshot.preview_mode):
+                self.prediction_cards.clear()
+            self.estimate_state.setText("Refreshing")
+            self.simple_status.setText("Waiting for the database to refresh.")
         self.refresh_error.setText("Showing the last data read from SQLite. Refresh will retry.")
         self.refresh_error.setToolTip(message)
         self.refresh_error.setVisible(bool(message))
@@ -544,9 +754,29 @@ class FloatingResearchDashboard(QWidget):
             QBoxLayout.Direction.TopToBottom if self._compact else QBoxLayout.Direction.LeftToRight
         )
         self.overview.setDirection(direction)
-        self.details.setVisible(not self._compact)
+        self.overview_widget.setVisible(self._advanced)
+        self.details.setVisible(self._advanced and not self._compact)
+        self.simple_model.setVisible(self._advanced)
+        self.simple_latest.setVisible(self._advanced)
+        self.view_button.setText("Simple view" if self._advanced else "Advanced view")
+        self._compact_action.setChecked(self._compact)
         self.setMinimumSize(MINIMUM_SIZES[self._compact])
-        self.view_button.setText("Expand" if self._compact else "Compact")
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        narrow = event.size().width() < 600
+        self.history.horizontalHeaderItem(1).setText(
+            "No." if event.size().width() < 480 else "Number"
+        )
+        for column in (1, 5):
+            self.simple_predictions.setColumnHidden(column, narrow)
+        self.simple_predictions.horizontalHeader().setStretchLastSection(narrow)
+        self._selected_estimate()
+
+    def set_advanced(self, advanced: bool) -> None:
+        self._advanced = bool(advanced)
+        self._write("advanced", self._advanced)
+        self._apply_view()
 
     def set_compact(self, compact: bool) -> None:
         if compact == self._compact:
@@ -581,6 +811,10 @@ class FloatingResearchDashboard(QWidget):
         self._theme = "light" if theme == "light" else "dark"
         self._theme_actions[self._theme].setChecked(True)
         self.setStyleSheet(_style(self._theme == "dark"))
+        self.prediction_cards.set_theme(self._theme == "dark")
+        if self._snapshot:
+            self._display_estimates(self._snapshot)
+            self._display_history(self._snapshot)
         self._write("theme", self._theme)
 
     def set_transparency(self, percent: int) -> None:
@@ -612,11 +846,13 @@ def _theory(chances: dict[str, dict[str, float]]) -> str:
 
 def _style(dark: bool) -> str:
     if dark:
-        bg, card, raised, border = "#101827", "#1a2435", "#222f44", "#30415a"
-        ink, dim, accent, warning = "#f0f4ff", "#b8c6dc", "#7de0ce", "#ffd081"
+        bg, card, raised, border = "#0c111b", "#131c2a", "#1b293c", "#2a3a50"
+        ink, dim, accent, warning = "#f0f4ff", "#a1b1c8", "#7de0ce", "#ffd081"
+        prediction, prediction_border = "#102b30", "#285854"
     else:
         bg, card, raised, border = "#eef2f8", "#ffffff", "#e7edf8", "#ccd6e6"
         ink, dim, accent, warning = "#182640", "#536482", "#087969", "#805016"
+        prediction, prediction_border = "#e5f6f0", "#98cabb"
     return f"""
         QWidget#floatingResearch, QWidget#monitorBody, QScrollArea {{
             background: {bg}; color: {ink}; }}
@@ -624,14 +860,18 @@ def _style(dark: bool) -> str:
             font-family: 'Segoe UI', 'Helvetica Neue', sans-serif; font-size: 13px; }}
         QFrame#monitorCard {{
             background: {card}; border: 1px solid {border}; border-radius: 12px; }}
+        QFrame#monitorPrediction {{ background: {prediction};
+            border: 1px solid {prediction_border}; border-radius: 14px; }}
         QLabel {{ background: transparent; color: {ink}; font-size: 13px; }}
-        QLabel#monitorTitle {{ font-size: 24px; font-weight: 700; }}
+        QLabel#monitorTitle {{ font-size: 20px; font-weight: 700; }}
+        QLabel#monitorCaption {{ font-size: 11px; font-weight: 700; color: {dim}; }}
         QLabel#monitorSection {{ font-size: 14px; font-weight: 700; }}
+        QWidget#recentNumbers {{ background: transparent; }}
         QLabel#monitorHighlight {{ font-size: 16px; font-weight: 700; color: {accent}; }}
         QLabel#monitorChip {{
             color: {accent}; background: {raised}; border-radius: 8px; padding: 4px 8px; }}
         QLabel#monitorMuted {{ color: {dim}; }}
-        QLabel#monitorWarning {{ color: {warning}; }}
+        QLabel#monitorWarning {{ color: {warning}; font-size: 12px; }}
         QPushButton, QToolButton {{ color: {ink}; background: {raised}; border: 1px solid {border};
             border-radius: 7px; padding: 6px 11px; font-weight: 600; }}
         QToolButton {{ padding-right: 18px; }}
@@ -647,6 +887,12 @@ def _style(dark: bool) -> str:
         QTableWidget::item {{ padding: 0 6px; }}
         QHeaderView, QHeaderView::section {{ background: {raised}; color: {dim}; }}
         QHeaderView::section {{ border: none; padding: 4px 6px; font-weight: 600; }}
+        QTabWidget#monitorTabs, QTabBar, QStackedWidget {{ background: {bg}; color: {ink}; }}
+        QTabWidget#monitorTabs::pane {{ border: none; padding-top: 8px; background: {bg}; }}
+        QTabBar::tab {{ background: transparent; color: {dim}; padding: 9px 12px;
+            border-bottom: 2px solid {border}; font-weight: 600; }}
+        QTabBar::tab:selected {{ color: {accent}; border-bottom-color: {accent}; }}
+        QTabBar::tab:hover {{ color: {ink}; background: {raised}; }}
         QScrollBar:vertical {{ width: 10px; padding: 1px; background: {bg}; }}
         QScrollBar:horizontal {{ height: 10px; padding: 1px; background: {bg}; }}
         QScrollBar::handle {{ background: {border}; border-radius: 4px; min-height: 17px; }}

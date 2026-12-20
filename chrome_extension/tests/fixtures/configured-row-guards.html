@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>Controlled configured-row discovery guards</title>
+<!-- Synthetic outcomes. Non-history widgets and SVG content must never become records. -->
+<style>
+body{margin:0;font:14px sans-serif}.entry{display:flex;height:24px}.entry>span{width:140px}
+.hidden{display:none}.away{position:absolute;top:9000px}.noise>div{height:12px;display:flex}
+.noise span{width:100px}.dot{display:inline-block;width:10px;height:10px;background:#30a46c}
+.empty{height:20px;width:300px}
+</style>
+<svg id="sprite" width="0" height="0"></svg>
+<div class="noise"></div>
+<div class="history">
+  <div class="entry"><span>Period</span><span>Number</span><span>Big/Small</span><span>Color</span></div>
+  <section>
+    <div class="entry"><span>8101</span><span>5</span><span>Big</span><span>green + violet</span></div>
+    <div class="entry"><span>8102</span><span>Pending</span><span>Small</span><span>green</span></div>
+    <div class="entry"><span>8103</span><span>2</span><span>Small</span><span>Blue</span></div>
+    <div class="entry"><span>8104</span><span>8</span><span>Big</span><span>red</span></div>
+  </section><footer></footer>
+</div>
+<div class="empty"></div>
+<div class="hidden" id="hidden-rows"></div><div class="away" id="offscreen-rows"></div>
+<script>
+const sprite=document.querySelector('#sprite');
+const paths=document.createDocumentFragment();
+for(let i=0;i<21000;i++) paths.append(document.createElementNS('http://www.w3.org/2000/svg','path'));
+sprite.append(paths);
+for(let i=0;i<30;i++){
+  const row=document.createElement('div');row.innerHTML='<span>menu</span><span>button</span><span>menu</span><span>button</span>';
+  document.querySelector('.noise').append(row);
+}
+for(const id of ['hidden-rows','offscreen-rows']) for(let i=0;i<40;i++){
+  const row=document.createElement('div');row.className='entry';
+  row.innerHTML='<span>'+String(9000+i)+'</span><span>5</span><span>Big</span><span>green + violet</span>';
+  document.getElementById(id).append(row);
+}
+</script>
+<script src="../../extraction.js"></script><script src="harness.js"></script>

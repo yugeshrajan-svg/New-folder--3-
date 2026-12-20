@@ -35,9 +35,13 @@ def test_training_starts_by_itself_and_the_dashboard_shows_the_result(qtbot, tmp
     view = window.learning
     assert "Equal chances v1" in view.status.text()
     assert view.cards["all"][0].text() == "540"  # 90 rounds, 6 models
-    assert view.view_choice.count() == 6
-    for index in range(6):
-        view.view_choice.setCurrentIndex(index)
+    assert view.view_choice.count() == 1 + 19 + 6
+    view.view_choice.setCurrentIndex(view.view_choice.findData("lstm"))
+    assert view.score_table.rowCount() == view.streak_table.rowCount() == 0
+    for key in ("champion", "frequency", "selected_features", "selected_features-v1"):
+        view.view_choice.setCurrentIndex(view.view_choice.findData(key))
+        assert view.streak_table.rowCount() == 3
+        assert view.streak_scope.count() >= 2
         rights, wrongs = (cells(view.score_table, column) for column in (1, 2))
         assert [int(a) + int(b) for a, b in zip(rights, wrongs, strict=True)] == [90] * 3
         assert len(cells(view.finding_table, 0)) == 10
@@ -218,6 +222,7 @@ def test_collection_connection_shows_receiving_retry_and_last_contact(qtbot, tmp
     window = window_with(qtbot, tmp_path, 0, automatic=False)
     status = {
         "running": True,
+        "batches": 1,
         "last_contact": "2026-12-16T09:00:00+05:30",
         "last_error": "Local import failed. Retry.",
         "retryable_error": True,

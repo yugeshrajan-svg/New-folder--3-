@@ -13,6 +13,7 @@ from dataclasses import dataclass
 
 from .dataset_audit import classification_issues, expected_labels
 from .domain import ResultRecord
+from .periods import period_distance
 from .research_sequence import SequenceReport
 from .statistics import COLOUR_LABELS, SIZE_LABELS
 
@@ -75,11 +76,15 @@ class _Breaks:
 
     def __init__(self, sequence: SequenceReport):
         self.breaks, self.gaps, self.missing, self.sources, self.reversals = [], [], [], [], []
+        self.unquantified = []
         breaks = gaps = missing = sources = reversals = 0
+        unquantified = 0
         previous = None
         for item in sequence.items:
             if previous is not None and item.segment_id != previous.segment_id:
-                step = int(item.record.period_id) - int(previous.record.period_id)
+                distance = period_distance(previous.record.period_id, item.record.period_id)
+                unquantified += distance is None
+                step = distance if distance is not None else 1
                 breaks += 1
                 gaps += step > 1
                 missing += max(step - 1, 0)
@@ -91,6 +96,7 @@ class _Breaks:
                 (self.missing, missing),
                 (self.sources, sources),
                 (self.reversals, reversals),
+                (self.unquantified, unquantified),
             ):
                 values.append(value)
             previous = item
@@ -121,6 +127,8 @@ class _Breaks:
             parts.append(f"SPANS {_plural(sources, 'SOURCE CHANGE')}")
         if reversals:
             parts.append(f"SPANS {_plural(reversals, 'PERIOD REVERSAL')}")
+        if inside(self.unquantified):
+            parts.append(f"SPANS {_plural(inside(self.unquantified), 'UNQUANTIFIED BOUNDARY')}")
         return {
             "requested": requested,
             "records": records,
@@ -130,6 +138,7 @@ class _Breaks:
             "breaks": inside(self.breaks),
             "source_changes": sources,
             "period_reversals": reversals,
+            "unquantified_boundaries": inside(self.unquantified),
             "label": " · ".join(parts),
         }
 

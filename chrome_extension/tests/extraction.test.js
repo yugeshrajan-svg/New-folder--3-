@@ -38,7 +38,7 @@ test("event timestamps are preserved only when explicitly shown", () => {
 test("manifest has no website-wide access or browser-control privileges", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "../manifest.json"), "utf8"));
   assert.equal(manifest.manifest_version, 3);
-  assert.deepEqual(manifest.permissions, ["activeTab", "scripting", "storage"]);
+  assert.deepEqual(manifest.permissions, ["activeTab", "scripting", "storage", "alarms", "nativeMessaging"]);
   assert.deepEqual(manifest.host_permissions, ["http://127.0.0.1/*"]);
   assert.equal(manifest.content_scripts, undefined);
 });
@@ -52,4 +52,26 @@ test("game and completion fields come from visible cells and gaps keep exact per
   assert.equal(parser.classifyCells([seen[1], "8", "Red", "Big", "Pending", "wingo-30s"], mapping).status,
     "pending");
   assert.equal(parser.visibleGaps([...seen, seen[1]].map(period_id => ({period_id}))), "1");
+});
+
+
+test("date and series rollover never produces numeric backfill gaps", () => {
+  const {visibleGaps} = require("../extraction.js");
+  for (const [left, right] of [
+    ["20261218100052880", "20261219100050001"],
+    ["20261231100052880", "20270101100050001"],
+    ["20280229100052880", "20280301100050001"],
+    ["20261219100050001", "20261219100060001"],
+  ]) assert.equal(visibleGaps([{period_id: left}, {period_id: right}]), "0");
+  assert.equal(visibleGaps(["20261218100052878", "20261218100052880",
+    "20261219100050001", "20261219100050004"].map(period_id => ({period_id}))), "3");
+});
+
+test("recorded incident gap endpoints agree with the desktop count", () => {
+  const {visibleGaps} = require("../extraction.js");
+  const fixture = require("../../tests/fixtures/sync-period-gaps.json");
+  const total = fixture.gaps.reduce((count, pair) => count + BigInt(visibleGaps([
+    {period_id: pair.left}, {period_id: pair.right},
+  ])), 0n);
+  assert.equal(total.toString(), String(fixture.within_scope_missing));
 });

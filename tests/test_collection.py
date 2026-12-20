@@ -454,6 +454,36 @@ def test_health_provider_is_called_only_after_authorization_and_filters_private_
         instance.stop()
 
 
+def test_live_prediction_feed_is_authenticated_and_excludes_private_fields():
+    calls = []
+
+    def prediction():
+        calls.append(True)
+        return {
+            "period_id": "000124",
+            "number": 0,
+            "colour": "red+violet",
+            "size": "small",
+            "state": "ready",
+            "private_path": "local-only",
+            "source_token": TOKEN,
+        }
+
+    instance = CollectionBridge(lambda *_: {}, PAGE, port=0, prediction_provider=prediction).start()
+    try:
+        assert (
+            request(instance, method="GET", path="/health", headers={"Authorization": ""})[0] == 401
+        )
+        assert not calls
+        code, _, data = request(instance, method="GET", path="/health")
+        assert code == 200
+        assert data["prediction"]["number"] == 0
+        assert "private_path" not in data["prediction"]
+        assert "source_token" not in data["prediction"]
+    finally:
+        instance.stop()
+
+
 def test_retryable_collection_errors_clear_on_success(bridge):
     def fail(*_):
         raise ConnectionError("temporary local storage interruption")
@@ -571,6 +601,49 @@ def test_retry_recovers_features_after_interrupted_post_commit_refresh(tmp_path,
     assert repo.metrics().import_runs == 1
 
 
+def test_sync_counters_do_not_wait_for_a_blocked_prediction_report(tmp_path):
+    from threading import Event, Thread
+    from types import SimpleNamespace
+
+    from wingo_ai_research.database import HistoryRepository
+    from wingo_ai_research.integration import HistoryReceiver, SourceAuthorization
+
+    repo = HistoryRepository(tmp_path / "independent-health.sqlite3")
+    repo.initialize()
+    receiver = HistoryReceiver(repo, SourceAuthorization("test-feed", "Test feed", True))
+    entered, release, completed = Event(), Event(), Event()
+
+    def blocked_report():
+        entered.set()
+        release.wait(10)
+        raise RuntimeError("Controlled report interruption")
+
+    receiver._prediction_reader = SimpleNamespace(read=blocked_report)
+
+    def prediction():
+        try:
+            receiver.prediction_status()
+        except RuntimeError:
+            pass
+
+    def counters():
+        assert receiver.sync_status()["database_count"] == 0
+        completed.set()
+
+    forecast = Thread(target=prediction, daemon=True)
+    status = Thread(target=counters, daemon=True)
+    forecast.start()
+    try:
+        assert entered.wait(5)
+        status.start()
+        assert completed.wait(3), "Sync counters waited for unrelated prediction work"
+    finally:
+        release.set()
+        forecast.join(5)
+        if status.ident is not None:
+            status.join(5)
+
+
 def test_receiver_detects_missing_provenance_before_listening(tmp_path):
     import sqlite3
 
@@ -638,5 +711,164 @@ def test_demo_page_and_health_are_scoped_to_the_synthetic_loopback_listener():
         assert (
             request(instance, method="GET", path="/health", headers={"Authorization": ""})[0] == 401
         )
+    finally:
+        instance.stop()
+
+
+def test_repeated_health_probes_do_not_claim_collection_success(bridge):
+    for _ in range(3):
+        code, _, status = request(bridge, path="/health", payload={"version": 1})
+        assert code == 200
+        assert status["last_contact"] is not None
+        assert status["batches"] == status["rows_received"] == status["collection_requests"] == 0
+        assert status["last_collection"] is status["last_batch_at"] is None
+        assert status["collection_state"] == "waiting"
+    assert request(bridge)[0] == 200
+    assert bridge.status["collection_state"] == "recent"
+    from datetime import UTC, datetime, timedelta
+
+    with bridge._lock:
+        bridge._state["last_batch_at"] = (datetime.now(UTC) - timedelta(minutes=12)).isoformat()
+    code, _, status = request(bridge, path="/health", payload={"version": 1})
+    assert code == 200 and status["collection_state"] == "stale"
+    assert status["batches"] == status["collection_requests"] == 1
+
+
+def test_invalid_collection_attempt_is_visible_without_success_counters(bridge, caplog):
+    assert request(bridge, payload={"bad": "payload"})[0] == 400
+    status = bridge.status
+    assert status["collection_requests"] == 1 and status["batches"] == 0
+    assert status["collection_state"] == "waiting"
+    assert "HTTP 400" in caplog.text
+    assert bridge.token not in caplog.text
+
+
+def test_local_simulator_health_then_collection_and_exact_replay(tmp_path):
+    from datetime import UTC, datetime
+
+    from wingo_ai_research.database import HistoryRepository
+    from wingo_ai_research.integration import HistoryBatch, HistoryReceiver, SourceAuthorization
+    from wingo_ai_research.simulation import GAME, NAME, SOURCE, SyntheticHistory, simulated_page
+
+    recorded = HistoryRepository(tmp_path / "recorded.sqlite3")
+    recorded.initialize()
+    repository = HistoryRepository(tmp_path / "isolated.simulation.sqlite3")
+    receiver = HistoryReceiver(repository, SourceAuthorization(SOURCE, NAME, True, GAME))
+    receiver.check_connection()
+    now = [0]
+    feed = SyntheticHistory(repository, clock=lambda: now[0])
+
+    def receive(_page, rows, collected_at, envelope):
+        outcome = receiver.receive(
+            HistoryBatch(
+                rows, datetime.fromisoformat(collected_at), GAME, SOURCE, envelope["batch_id"]
+            ),
+            desktop_schedules=True,
+        )
+        return {
+            "inserted": outcome.insertion.inserted,
+            "duplicates": outcome.insertion.duplicates,
+            "replayed": outcome.replayed,
+        }
+
+    instance = CollectionBridge(
+        lambda *_: {},
+        None,
+        port=0,
+        on_envelope=receive,
+        game_id=GAME,
+        source_id=SOURCE,
+        demo_html=simulated_page(),
+        status_provider=receiver.sync_status,
+    ).start()
+    try:
+        assert request(instance, path="/health", payload={"version": 1})[2]["batches"] == 0
+        fields = ("period_id", "number", "colour", "size", "completed", "game_id")
+        payload = {
+            "version": 1,
+            "source_url": instance.allowed_url,
+            "game_id": GAME,
+            "source_id": SOURCE,
+            "batch_id": "simulator-first",
+            "collected_at": datetime.now(UTC).isoformat(),
+            "rows": [dict(zip(fields, row, strict=True)) for row in feed.snapshot()["rows"]],
+        }
+        code, _, first = request(instance, payload=payload)
+        assert code == 200 and first["counts"]["inserted"] == 8
+        code, _, replay = request(instance, payload=payload)
+        assert code == 200 and replay["replayed"]
+        now[0] = 31
+        payload = {
+            **payload,
+            "batch_id": "simulator-next",
+            "rows": [dict(zip(fields, row, strict=True)) for row in feed.snapshot()["rows"]],
+        }
+        assert request(instance, payload=payload)[0] == 200
+        code, _, health = request(instance, path="/health", payload={"version": 1})
+        assert code == 200 and health["collection_state"] == "recent"
+        assert health["batches"] == 3 and health["database_count"] == 10
+        assert health["latest_completed_period"] == "000110"
+        assert health["missing_periods"] == 0 and health["last_successful_sync"]
+        assert recorded.count_records() == 0
+        assert repository.metrics().import_runs == 2
+    finally:
+        instance.stop()
+
+
+def test_receiver_ingestion_continues_across_structured_date_rollover(tmp_path):
+    """Isolated synthetic outcomes on recorded period-boundary identifiers."""
+    from datetime import UTC, datetime
+
+    from wingo_ai_research.database import HistoryRepository
+    from wingo_ai_research.integration import HistoryBatch, HistoryReceiver, SourceAuthorization
+
+    repository = HistoryRepository(tmp_path / "date-rollover.sqlite3")
+    receiver = HistoryReceiver(
+        repository, SourceAuthorization("rollover", "Local fixture", True, "test")
+    )
+    receiver.check_connection()
+
+    def receive(_url, rows, collected_at, envelope):
+        outcome = receiver.receive(
+            HistoryBatch(
+                rows, datetime.fromisoformat(collected_at), "test", "rollover", envelope["batch_id"]
+            ),
+            desktop_schedules=True,
+        )
+        return {"inserted": outcome.insertion.inserted, "duplicates": outcome.insertion.duplicates}
+
+    instance = CollectionBridge(
+        lambda *_: {},
+        PAGE,
+        port=0,
+        on_envelope=receive,
+        game_id="test",
+        source_id="rollover",
+        status_provider=receiver.sync_status,
+    ).start()
+    try:
+        for identity, periods in [
+            ("before", ["20261218100052878", "20261218100052880"]),
+            ("after", ["20261219100050001", "20261219100050004"]),
+        ]:
+            code, _, result = request(
+                instance,
+                payload={
+                    "version": 1,
+                    "game_id": "test",
+                    "source_id": "rollover",
+                    "batch_id": identity,
+                    "source_url": PAGE,
+                    "collected_at": datetime.now(UTC).isoformat(),
+                    "rows": [{**ROW, "period_id": period} for period in periods],
+                },
+            )
+            assert code == 200 and result["counts"]["inserted"] == 2
+        code, _, health = request(instance, path="/health", payload={"version": 1})
+        assert code == 200 and health["batches"] == 2 and health["database_count"] == 4
+        assert health["missing_periods"] == 3
+        assert health["latest_completed_period"] == "20261219100050004"
+        assert health["last_error"] is health["sync_error"] is None
+        assert repository.detect_missing_periods().unquantified_boundaries == 1
     finally:
         instance.stop()

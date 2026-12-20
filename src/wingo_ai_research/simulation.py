@@ -79,7 +79,12 @@ def pairing_token(database: Path) -> str:
                 pass  # Another instance created the same workspace's credential.
         finally:
             os.unlink(temporary)
-    fd = os.open(target, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | os.O_NONBLOCK)
+    fd = os.open(
+        target,
+        os.O_RDONLY
+        | getattr(os, "O_NOFOLLOW", 0)
+        | getattr(os, "O_NONBLOCK", 0),
+    )
     with os.fdopen(fd, encoding="ascii") as stream:
         info = os.fstat(stream.fileno())
         if not stat.S_ISREG(info.st_mode) or (

@@ -1,0 +1,2 @@
+finished_at,trigger,status,records,new_rows,recalculated_rows,unchanged_rows,removed_rows,duplicates,conflicts,feature_count,duration_seconds,message
+2026-12-19T22:35:20+00:00,research,updated,60,60,0,0,0,0,0,618,0.02924399999938032,"60 new, 0 recalculated, 0 removed."

@@ -1,0 +1,175 @@
+﻿evidence,model,resolved,usable_for_matched_comparison,excluded_from_comparison
+Historical simulation,equal_chances-v1,1457,1395,62
+Historical simulation,frequency-v1,50,50,0
+Historical simulation,size_pattern-v1,50,50,0
+Historical simulation,markov_1-v1,50,50,0
+Historical simulation,markov_2-v1,50,50,0
+Historical simulation,selected_features-v1,50,50,0
+Historical simulation,frequency-v2,100,100,0
+Historical simulation,size_pattern-v2,100,100,0
+Historical simulation,markov_1-v2,100,100,0
+Historical simulation,markov_2-v2,100,100,0
+Historical simulation,selected_features-v2,100,100,0
+Historical simulation,frequency-v3,105,67,38
+Historical simulation,size_pattern-v3,105,67,38
+Historical simulation,markov_1-v3,105,67,38
+Historical simulation,markov_2-v3,105,67,38
+Historical simulation,selected_features-v3,105,67,38
+Historical simulation,frequency-v4,163,163,0
+Historical simulation,size_pattern-v4,163,163,0
+Historical simulation,markov_1-v4,163,163,0
+Historical simulation,markov_2-v4,163,163,0
+Historical simulation,selected_features-v4,163,163,0
+Historical simulation,bayesian-v1,163,163,0
+Historical simulation,frequency-v5,553,27,526
+Historical simulation,size_pattern-v5,553,27,526
+Historical simulation,markov_1-v5,553,27,526
+Historical simulation,markov_2-v5,553,27,526
+Historical simulation,selected_features-v5,553,27,526
+Historical simulation,bayesian-v2,553,27,526
+Historical simulation,online-v1,553,27,526
+Historical simulation,logistic_regression-v1,553,27,526
+Historical simulation,weighted_ensemble-v1,553,27,526
+Historical simulation,frequency-v6,102,87,15
+Historical simulation,size_pattern-v6,102,87,15
+Historical simulation,markov_1-v6,102,87,15
+Historical simulation,markov_2-v6,102,87,15
+Historical simulation,selected_features-v6,102,87,15
+Historical simulation,bayesian-v3,102,87,15
+Historical simulation,online-v2,102,87,15
+Historical simulation,logistic_regression-v2,102,87,15
+Historical simulation,weighted_ensemble-v2,102,87,15
+Historical simulation,frequency-v7,156,156,0
+Historical simulation,size_pattern-v7,156,156,0
+Historical simulation,markov_1-v7,156,156,0
+Historical simulation,markov_2-v7,156,156,0
+Historical simulation,selected_features-v7,156,156,0
+Historical simulation,bayesian-v4,156,156,0
+Historical simulation,online-v3,156,156,0
+Historical simulation,logistic_regression-v3,156,156,0
+Historical simulation,weighted_ensemble-v3,156,156,0
+Historical simulation,frequency-v8,157,157,0
+Historical simulation,size_pattern-v8,157,157,0
+Historical simulation,markov_1-v8,157,157,0
+Historical simulation,markov_2-v8,157,157,0
+Historical simulation,selected_features-v8,157,157,0
+Historical simulation,bayesian-v5,157,157,0
+Historical simulation,online-v4,157,157,0
+Historical simulation,logistic_regression-v4,157,157,0
+Historical simulation,weighted_ensemble-v4,157,157,0
+Live preview ledger (unvalidated),equal_chances-v1,348,167,181
+Live preview ledger (unvalidated),frequency-v1,0,0,0
+Live preview ledger (unvalidated),size_pattern-v1,0,0,0
+Live preview ledger (unvalidated),markov_1-v1,0,0,0
+Live preview ledger (unvalidated),markov_2-v1,0,0,0
+Live preview ledger (unvalidated),selected_features-v1,0,0,0
+Live preview ledger (unvalidated),frequency-v2,0,0,0
+Live preview ledger (unvalidated),size_pattern-v2,0,0,0
+Live preview ledger (unvalidated),markov_1-v2,0,0,0
+Live preview ledger (unvalidated),markov_2-v2,0,0,0
+Live preview ledger (unvalidated),selected_features-v2,0,0,0
+Live preview ledger (unvalidated),frequency-v3,0,0,0
+Live preview ledger (unvalidated),size_pattern-v3,0,0,0
+Live preview ledger (unvalidated),markov_1-v3,0,0,0
+Live preview ledger (unvalidated),markov_2-v3,0,0,0
+Live preview ledger (unvalidated),selected_features-v3,0,0,0
+Live preview ledger (unvalidated),frequency-v4,181,0,181
+Live preview ledger (unvalidated),size_pattern-v4,181,0,181
+Live preview ledger (unvalidated),markov_1-v4,181,0,181
+Live preview ledger (unvalidated),markov_2-v4,181,0,181
+Live preview ledger (unvalidated),selected_features-v4,348,167,181
+Live preview ledger (unvalidated),bayesian-v1,181,0,181
+Live preview ledger (unvalidated),frequency-v5,1,1,0
+Live preview ledger (unvalidated),size_pattern-v5,1,1,0
+Live preview ledger (unvalidated),markov_1-v5,1,1,0
+Live preview ledger (unvalidated),markov_2-v5,1,1,0
+Live preview ledger (unvalidated),selected_features-v5,1,1,0
+Live preview ledger (unvalidated),bayesian-v2,1,1,0
+Live preview ledger (unvalidated),online-v1,1,1,0
+Live preview ledger (unvalidated),logistic_regression-v1,1,1,0
+Live preview ledger (unvalidated),weighted_ensemble-v1,1,1,0
+Live preview ledger (unvalidated),frequency-v6,31,31,0
+Live preview ledger (unvalidated),size_pattern-v6,31,31,0
+Live preview ledger (unvalidated),markov_1-v6,31,31,0
+Live preview ledger (unvalidated),markov_2-v6,31,31,0
+Live preview ledger (unvalidated),selected_features-v6,31,31,0
+Live preview ledger (unvalidated),bayesian-v3,31,31,0
+Live preview ledger (unvalidated),online-v2,31,31,0
+Live preview ledger (unvalidated),logistic_regression-v2,31,31,0
+Live preview ledger (unvalidated),weighted_ensemble-v2,31,31,0
+Live preview ledger (unvalidated),frequency-v7,125,125,0
+Live preview ledger (unvalidated),size_pattern-v7,125,125,0
+Live preview ledger (unvalidated),markov_1-v7,125,125,0
+Live preview ledger (unvalidated),markov_2-v7,125,125,0
+Live preview ledger (unvalidated),selected_features-v7,125,125,0
+Live preview ledger (unvalidated),bayesian-v4,125,125,0
+Live preview ledger (unvalidated),online-v3,125,125,0
+Live preview ledger (unvalidated),logistic_regression-v3,125,125,0
+Live preview ledger (unvalidated),weighted_ensemble-v3,125,125,0
+Live preview ledger (unvalidated),frequency-v8,6,6,0
+Live preview ledger (unvalidated),size_pattern-v8,6,6,0
+Live preview ledger (unvalidated),markov_1-v8,6,6,0
+Live preview ledger (unvalidated),markov_2-v8,6,6,0
+Live preview ledger (unvalidated),selected_features-v8,6,6,0
+Live preview ledger (unvalidated),bayesian-v5,6,6,0
+Live preview ledger (unvalidated),online-v4,6,6,0
+Live preview ledger (unvalidated),logistic_regression-v4,6,6,0
+Live preview ledger (unvalidated),weighted_ensemble-v4,6,6,0
+Live champion estimate,equal_chances-v1,0,0,0
+Live champion estimate,frequency-v1,0,0,0
+Live champion estimate,size_pattern-v1,0,0,0
+Live champion estimate,markov_1-v1,0,0,0
+Live champion estimate,markov_2-v1,0,0,0
+Live champion estimate,selected_features-v1,0,0,0
+Live champion estimate,frequency-v2,0,0,0
+Live champion estimate,size_pattern-v2,0,0,0
+Live champion estimate,markov_1-v2,0,0,0
+Live champion estimate,markov_2-v2,0,0,0
+Live champion estimate,selected_features-v2,0,0,0
+Live champion estimate,frequency-v3,0,0,0
+Live champion estimate,size_pattern-v3,0,0,0
+Live champion estimate,markov_1-v3,0,0,0
+Live champion estimate,markov_2-v3,0,0,0
+Live champion estimate,selected_features-v3,0,0,0
+Live champion estimate,frequency-v4,0,0,0
+Live champion estimate,size_pattern-v4,0,0,0
+Live champion estimate,markov_1-v4,0,0,0
+Live champion estimate,markov_2-v4,0,0,0
+Live champion estimate,selected_features-v4,0,0,0
+Live champion estimate,bayesian-v1,0,0,0
+Live champion estimate,frequency-v5,0,0,0
+Live champion estimate,size_pattern-v5,0,0,0
+Live champion estimate,markov_1-v5,0,0,0
+Live champion estimate,markov_2-v5,0,0,0
+Live champion estimate,selected_features-v5,0,0,0
+Live champion estimate,bayesian-v2,0,0,0
+Live champion estimate,online-v1,0,0,0
+Live champion estimate,logistic_regression-v1,0,0,0
+Live champion estimate,weighted_ensemble-v1,0,0,0
+Live champion estimate,frequency-v6,0,0,0
+Live champion estimate,size_pattern-v6,0,0,0
+Live champion estimate,markov_1-v6,0,0,0
+Live champion estimate,markov_2-v6,0,0,0
+Live champion estimate,selected_features-v6,0,0,0
+Live champion estimate,bayesian-v3,0,0,0
+Live champion estimate,online-v2,0,0,0
+Live champion estimate,logistic_regression-v2,0,0,0
+Live champion estimate,weighted_ensemble-v2,0,0,0
+Live champion estimate,frequency-v7,0,0,0
+Live champion estimate,size_pattern-v7,0,0,0
+Live champion estimate,markov_1-v7,0,0,0
+Live champion estimate,markov_2-v7,0,0,0
+Live champion estimate,selected_features-v7,0,0,0
+Live champion estimate,bayesian-v4,0,0,0
+Live champion estimate,online-v3,0,0,0
+Live champion estimate,logistic_regression-v3,0,0,0
+Live champion estimate,weighted_ensemble-v3,0,0,0
+Live champion estimate,frequency-v8,0,0,0
+Live champion estimate,size_pattern-v8,0,0,0
+Live champion estimate,markov_1-v8,0,0,0
+Live champion estimate,markov_2-v8,0,0,0
+Live champion estimate,selected_features-v8,0,0,0
+Live champion estimate,bayesian-v5,0,0,0
+Live champion estimate,online-v4,0,0,0
+Live champion estimate,logistic_regression-v4,0,0,0
+Live champion estimate,weighted_ensemble-v4,0,0,0
