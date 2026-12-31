@@ -13,6 +13,15 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..method_comparison import METHODS
+
+VIEWS = (
+    ("champion", "Validated champion"),
+    ("selected_features", "Research Preview · Selected Features v4"),
+    ("per_category", "Bayesian + number model · one model per category"),
+    ("both", "Both research models · v4 + Bayesian"),
+)
+PANE_TITLES = {"selected_features": "Selected Features v4", "per_category": "Bayesian + number"}
 TARGETS = (("colour", "Exact colour"), ("size", "Big/Small"), ("number", "Number"))
 
 
@@ -20,8 +29,12 @@ def display(value):
     return "—" if value is None else str(value).title().replace("+", " + ")
 
 
+def share(value):
+    return "—" if value is None else f"{value:.1%}"
+
+
 class PreviewModeControl(QWidget):
-    requested = Signal(bool)
+    requested = Signal(str)
 
     def __init__(self):
         super().__init__()
@@ -35,8 +48,10 @@ class PreviewModeControl(QWidget):
             QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
         )
         self.choice.setMinimumContentsLength(12)
-        self.choice.addItems(["Validated champion", "Research Preview · Selected Features v4"])
-        self.choice.currentIndexChanged.connect(lambda index: self.requested.emit(index == 1))
+        self.choice.addItems([title for _, title in VIEWS])
+        self.choice.currentIndexChanged.connect(
+            lambda index: self.requested.emit(VIEWS[index][0])
+        )
         row.addWidget(self.choice, 1)
         box.addLayout(row)
         self.notice = QLabel()
@@ -45,9 +60,13 @@ class PreviewModeControl(QWidget):
         box.addWidget(self.notice)
         self.sync(False)
 
-    def sync(self, enabled):
+    def sync(self, view):
+        """Accept a view name, or a plain on/off for the original two modes."""
+        if isinstance(view, bool):
+            view = "selected_features" if view else "champion"
+        enabled = view != "champion"
         self.choice.blockSignals(True)
-        self.choice.setCurrentIndex(int(enabled))
+        self.choice.setCurrentIndex([key for key, _ in VIEWS].index(view))
         self.choice.blockSignals(False)
         self.notice.setText(
             "Unvalidated research estimates · estimated probabilities are not verified accuracy."
@@ -84,19 +103,12 @@ def fill(widget, rows):
             widget.setItem(i, j, item)
 
 
-class PreviewDetails(QScrollArea):
+class ModelDetails(QWidget):
+    """One model's last result, track record, streaks and recent predictions."""
+
     def __init__(self):
         super().__init__()
-        self.setWidgetResizable(True)
-        body = QWidget()
-        body.setObjectName("monitorBody")
-        self.setWidget(body)
-        self.page_layout = QVBoxLayout(body)
-        self.page_layout.setContentsMargins(8, 8, 8, 8)
-        self.page_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
-        self.details = QWidget()
-        self.page_layout.addWidget(self.details)
-        box = QVBoxLayout(self.details)
+        box = QVBoxLayout(self)
         box.setContentsMargins(0, 0, 0, 0)
         self.title = QLabel("Selected Features v4 · Research Preview (unvalidated)")
         self.title.setWordWrap(True)
@@ -108,6 +120,21 @@ class PreviewDetails(QScrollArea):
         self.last_table = table(["Category", "Predicted", "Actual", "Status"], 112)
         self.last_table.setMaximumHeight(125)
         box.addWidget(self.last_table)
+        box.addWidget(QLabel("Live track record · right so far beside the best constant guess"))
+        self.track = table(
+            ["Category", "Right", "Guessing", "Rounds", "Longest win", "Win streak now"], 112
+        )
+        self.track.setMaximumHeight(125)
+        box.addWidget(self.track)
+        self.compared = QLabel()
+        box.addWidget(self.compared)
+        self.comparison = table(
+            ["Method", "Category", "Right", "Guessing", "Rounds", "Worst loss run", "Verdict"], 280
+        )
+        self.comparison.horizontalHeader().setSectionResizeMode(
+            0, QHeaderView.ResizeMode.ResizeToContents
+        )
+        box.addWidget(self.comparison)
         box.addWidget(QLabel("Wrong streaks · completed nonzero runs; current shown separately"))
         self.streaks = table(["Category", "Min", "Max", "Average", "Current"], 112)
         self.streaks.setMaximumHeight(125)
@@ -126,7 +153,55 @@ class PreviewDetails(QScrollArea):
         for label in self.findChildren(QLabel):
             label.setWordWrap(True)
 
-    def render(self, payload):
+    def _render_comparison(self, comparison):
+        counted, needed = (comparison or {}).get("counted", 0), (comparison or {}).get("needed")
+        self.compared.setText(
+            "Side-by-side test on the same new rounds · "
+            + (f"{counted:,} of {needed:,} counted" if needed else "not started")
+            + " · the verdict comes at the end"
+        )
+        fill(
+            self.comparison,
+            [
+                (
+                    title,
+                    category,
+                    share(row["accuracy"]),
+                    share(row["chance"]),
+                    display(row["rounds"]),
+                    display(row["longest_loss"] if row["rounds"] else None),
+                    row["verdict"],
+                )
+                for key, category in TARGETS[:2]
+                for method, title in METHODS
+                for row in [comparison["targets"][key][method]]
+            ]
+            if comparison
+            else [],
+        )
+
+    def render(self, payload, *, show_comparison=True):
+        self.compared.setVisible(show_comparison)
+        self.comparison.setVisible(show_comparison)
+        self.title.setText(
+            f"{payload.get('title', 'Research Preview')} · Research Preview (unvalidated)"
+        )
+        track = payload.get("track", {})
+        fill(
+            self.track,
+            [
+                (
+                    title,
+                    share(track.get(key, {}).get("accuracy")),
+                    share(track.get(key, {}).get("chance")),
+                    display(track.get(key, {}).get("evaluated")),
+                    display(track.get(key, {}).get("longest_win")),
+                    display(track.get(key, {}).get("current_win")),
+                )
+                for key, title in TARGETS
+            ],
+        )
+        self._render_comparison(payload.get("comparison"))
         rows = payload.get("results", [])
         if rows:
             newest = rows[0]
@@ -187,3 +262,44 @@ class PreviewDetails(QScrollArea):
         )
         self.empty.setVisible(not rows)
         self.history.resizeRowsToContents()
+
+
+class PreviewDetails(QScrollArea):
+    """The details page: one model, or both models one under the other in "both"."""
+
+    def __init__(self):
+        super().__init__()
+        self.setWidgetResizable(True)
+        body = QWidget()
+        body.setObjectName("monitorBody")
+        self.setWidget(body)
+        self.page_layout = QVBoxLayout(body)
+        self.page_layout.setContentsMargins(8, 8, 8, 8)
+        self.page_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+        self.details = ModelDetails()
+        self.page_layout.addWidget(self.details)
+        self.second = ModelDetails()
+        self.second.hide()
+        self.page_layout.addWidget(self.second)
+
+    # The page's own widgets moved into ModelDetails; keep the old names pointing at the first.
+    title = property(lambda self: self.details.title)
+    issued = property(lambda self: self.details.issued)
+    last = property(lambda self: self.details.last)
+    last_table = property(lambda self: self.details.last_table)
+    track = property(lambda self: self.details.track)
+    compared = property(lambda self: self.details.compared)
+    comparison = property(lambda self: self.details.comparison)
+    streaks = property(lambda self: self.details.streaks)
+    history = property(lambda self: self.details.history)
+    empty = property(lambda self: self.details.empty)
+
+    def render(self, payload):
+        panes = payload.get("panes")
+        if panes:
+            self.details.render(panes["selected_features"])
+            # The method comparison is the same for both models: show it once.
+            self.second.render(panes["per_category"], show_comparison=False)
+        else:
+            self.details.render(payload)
+        self.second.setVisible(bool(panes))

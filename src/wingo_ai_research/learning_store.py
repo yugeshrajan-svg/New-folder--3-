@@ -297,6 +297,24 @@ class LearningStore:
                 ("on" if enabled else "off",),
             )
 
+    def preview_view(self) -> str:
+        """Which predictions the displays show; every view leaves the champion alone."""
+        if not self.preview_mode():
+            return "champion"
+        rows = self._select("SELECT value FROM learning_meta WHERE key='preview_view'")
+        return rows[0]["value"] if rows else "selected_features"
+
+    def set_preview_view(self, view: str) -> None:
+        if view not in ("champion", "selected_features", "per_category", "both"):
+            raise ValueError("Unknown display mode.")
+        if view != "champion":
+            self.initialize()
+            with self.writer() as connection, connection:
+                connection.execute(
+                    "INSERT OR REPLACE INTO learning_meta VALUES ('preview_view', ?)", (view,)
+                )
+        self.set_preview_mode(view != "champion")
+
     def automatic(self) -> bool:
         rows = self._select("SELECT value FROM learning_meta WHERE key='automatic'")
         return not rows or rows[0]["value"] == "on"
@@ -510,14 +528,24 @@ class LearningStore:
         return found
 
     def feature_snapshots(self) -> list[dict]:
-        """Every archived input snapshot once, with the predictions that share it."""
+        """Every (archived input snapshot, issuance time) pair, with the predictions sharing it.
+
+        Grouped by ``predicted_at`` as well as by the snapshot itself: two
+        predictions can share one identical archived snapshot (the same
+        training cycle producing it twice) while being issued at different
+        moments, and a late-import timing check depends on exactly when a
+        prediction was issued. Folding every distinct issuance time of a
+        shared snapshot into one group would let one member's worst-case
+        timing state decide the verdict for every other member, inflating a
+        single genuine mismatch into as many false ones as the group has.
+        """
         return self._select(
             "SELECT period_id, "
             "json_extract(input_snapshot, '$.feature_list') AS feature_list, "
             "json_extract(input_snapshot, '$.features_sha256') AS features_sha256, "
             "json_extract(input_snapshot, '$.catalogue_values') AS catalogue_values, "
-            "json_group_array(predicted_at) AS predicted_at, COUNT(*) AS predictions "
-            "FROM learning_predictions GROUP BY 1, 2, 3, 4"
+            "predicted_at, COUNT(*) AS predictions "
+            "FROM learning_predictions GROUP BY 1, 2, 3, 4, 5"
         )
 
     def counts(self) -> dict:

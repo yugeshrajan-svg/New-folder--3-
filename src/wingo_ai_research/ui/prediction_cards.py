@@ -45,6 +45,7 @@ class PredictionCards(QWidget):
         self.values = {}
         self.periods = {}
         self.probabilities = {}
+        self.models = {}
         self._payload = None
         self._latest = None
         self._estimate = None
@@ -70,6 +71,13 @@ class PredictionCards(QWidget):
             value.setMinimumHeight(48)
             value.setAccessibleName(f"Next predicted {target}")
             box.addWidget(value, 1)
+            model = QLabel()
+            model.setObjectName("predictionCaption")
+            model.setTextFormat(Qt.TextFormat.PlainText)
+            model.setWordWrap(True)
+            model.hide()
+            box.addWidget(model)
+            self.models[target] = model
             probability = QLabel()
             probability.setObjectName("predictionCaption")
             probability.setWordWrap(True)
@@ -172,6 +180,19 @@ class PredictionCards(QWidget):
             field.style().unpolish(field)
             field.style().polish(field)
             self.periods[target].set_period(view["period_id"])
+            name = view.get("models", {}).get(target)
+            record = view.get("track", {}).get(target, {})
+            # A model with no per-card name (v4) still shows its own track record.
+            self.models[target].setVisible(bool(name) or bool(record.get("evaluated")))
+            lines = [name] if name else []
+            if record.get("evaluated"):
+                lost, won = record["longest_loss"] or 0, record["longest_win"] or 0
+                lines += [
+                    f"Right {record['accuracy']:.1%} · guessing {record['chance']:.0%}",
+                    f"Lost in a row: {record['current_loss']} now, {lost} worst",
+                    f"Won in a row: {record['current_win']} now, {won} best",
+                ]
+            self.models[target].setText("\n".join(lines))
             score = view.get("probabilities", {}).get(target)
             self.probabilities[target].setVisible(self._payload is not None)
             self.probabilities[target].setText(
@@ -209,3 +230,38 @@ class PredictionCards(QWidget):
             QLabel#predictionValue[tone="red+violet"],
             QLabel#predictionValue[tone="green+violet"] {{ color: {violet}; }}
         """)
+
+
+class ModelCards(QWidget):
+    """Another model's three cards under that model's name, with its own state and reason."""
+
+    def __init__(self, *, dark=True, style="predictionHeading", status_style="predictionCaption"):
+        super().__init__()
+        box = QVBoxLayout(self)
+        box.setContentsMargins(0, 0, 0, 0)
+        box.setSpacing(4)
+        self.title = QLabel()
+        self.title.setObjectName(style)
+        self.title.setTextFormat(Qt.TextFormat.PlainText)
+        box.addWidget(self.title)
+        self.cards = PredictionCards(dark=dark)
+        self.cards.expired.connect(
+            lambda: self.status.setText("Expired preview · awaiting a fresh original result.")
+        )
+        box.addWidget(self.cards)
+        self.status = QLabel()
+        self.status.setObjectName(status_style)
+        self.status.setTextFormat(Qt.TextFormat.PlainText)
+        self.status.setWordWrap(True)
+        box.addWidget(self.status)
+
+    def display(self, title, payload):
+        self.title.setText(title)
+        self.cards.display_payload(payload)
+        self.status.setText(
+            f"{payload.get('state', 'waiting').title()} preview · "
+            + payload.get("reason", "Waiting for a fresh original result.")
+        )
+
+    def set_theme(self, dark):
+        self.cards.set_theme(dark)

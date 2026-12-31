@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 
 import numpy as np
@@ -37,8 +38,21 @@ def strongest_number(scores) -> int | None:
     return int(values.argmax())
 
 
-def record_next(learning: SelfLearning, batch: HistoricalBatch) -> None:
-    """Score only the successor of a fresh new collection. Never forecast a backfill."""
+def record_next(
+    learning: SelfLearning,
+    batch: HistoricalBatch,
+    *,
+    session_active: Callable[[], bool] | None = None,
+) -> None:
+    """Score only the successor of a fresh new collection. Never forecast a backfill.
+
+    ``session_active``, if given, is called with no arguments before anything
+    else; a stopped research session returning False skips scoring entirely,
+    so a closed session never produces a new estimate. It is optional and
+    defaults to always-allowed, so every existing caller is unaffected.
+    """
+    if session_active is not None and not session_active():
+        return
     expires = batch.collected_at + MAX_AGE
     if not batch.collected_at <= datetime.now(UTC) < expires:
         return
@@ -138,8 +152,21 @@ def record_next(learning: SelfLearning, batch: HistoricalBatch) -> None:
         )
 
 
-def read_estimates(store: LearningStore, latest: str) -> tuple[dict | None, tuple[dict, ...]]:
-    """Return the current estimate and the last ten independently matched outcomes."""
+def read_estimates(
+    store: LearningStore,
+    latest: str,
+    *,
+    session_active: Callable[[str], bool] | None = None,
+) -> tuple[dict | None, tuple[dict, ...]]:
+    """Return the current estimate and the last ten independently matched outcomes.
+
+    ``session_active``, if given, is called with the current estimate's
+    ``source_id``; a stopped or interrupted session makes an otherwise
+    unexpired estimate inactive, so a dashboard that only displays an active
+    estimate clears it through the same path it already uses for expiry. It
+    is optional and defaults to always-active, so every existing caller is
+    unaffected.
+    """
     if not store.exists():
         return None, ()
     with store.reader() as connection:
@@ -153,12 +180,24 @@ def read_estimates(store: LearningStore, latest: str) -> tuple[dict | None, tupl
             "AND NOT EXISTS (SELECT 1 FROM results WHERE period_id=e.period_id)",
             (next_period(latest), latest),
         ).fetchone()
-        completed = connection.execute(
-            "SELECT e.*, r.number AS actual_number FROM round_estimates e "
-            "JOIN results r USING (period_id) JOIN history_record_origin o USING (period_id) "
-            "JOIN history_receipts b ON b.import_run_id=o.import_run_id "
-            "WHERE b.source_id=e.source_id AND b.collected_at>e.estimated_at "
-            "AND r.imported_at>e.estimated_at ORDER BY e.rowid DESC LIMIT 10"
+        completed = tuple(
+            map(
+                dict,
+                connection.execute(
+                    "SELECT e.*, r.number AS actual_number FROM round_estimates e "
+                    "JOIN results r USING (period_id) JOIN history_record_origin o "
+                    "USING (period_id) JOIN history_receipts b "
+                    "ON b.import_run_id=o.import_run_id "
+                    "WHERE b.source_id=e.source_id AND b.collected_at>e.estimated_at "
+                    "AND r.imported_at>e.estimated_at ORDER BY e.rowid DESC LIMIT 10"
+                ),
+            )
         )
-        active = current and datetime.fromisoformat(current["expires_at"]) > datetime.now(UTC)
-        return dict(current) if active else None, tuple(map(dict, completed))
+    # The session check opens its own connection, so it waits until this read has ended:
+    # inside it, a committing writer would wait on this read and this read on the writer.
+    active = (
+        current
+        and datetime.fromisoformat(current["expires_at"]) > datetime.now(UTC)
+        and (session_active is None or session_active(current["source_id"]))
+    )
+    return dict(current) if active else None, completed

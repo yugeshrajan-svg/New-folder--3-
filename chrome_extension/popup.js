@@ -77,10 +77,23 @@ let intervalEdited = false;
 let livePanel = null;
 const liveContainer = optional("live-panel");
 if (liveContainer && globalThis.WinGoPanelUI) {
+  const ui = globalThis.WinGoPanelUI;
   const style = document.createElement("style");
-  style.textContent = globalThis.WinGoPanelUI.style;
+  let dark = true;
+  try { dark = globalThis.localStorage?.getItem("wingoTheme") !== "light"; } catch { /* ignore */ }
+  style.textContent = dark ? ui.darkStyle : ui.lightStyle;
   document.head.append(style);
-  livePanel = globalThis.WinGoPanelUI.create(document);
+  livePanel = ui.create(document);
+  if (!dark) {
+    livePanel.dataset.theme = "light";
+    const toggle = livePanel.querySelector(".wingo-theme-toggle");
+    toggle.textContent = "\u2600";
+    toggle.setAttribute("aria-label", "Switch to the dark theme");
+  }
+  livePanel.addEventListener("wingothemechange", event => {
+    style.textContent = event.detail.dark ? ui.darkStyle : ui.lightStyle;
+    try { globalThis.localStorage?.setItem("wingoTheme", event.detail.dark ? "dark" : "light"); } catch { /* ignore */ }
+  });
   liveContainer.append(livePanel);
 }
 field("interval").addEventListener("input", () => { intervalEdited = true; });

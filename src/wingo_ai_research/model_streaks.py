@@ -87,7 +87,9 @@ def describe(rows, target):
     return result
 
 
-def _input_verdicts(connection, table, outcomes, stamp, originals, origins):
+def _input_verdicts(
+    connection, table, outcomes, stamp, originals, origins, *, diagnostics=None, kinds=None
+):
     rows = connection.execute(f"""
         SELECT p.id, p.period_id, p.{stamp} AS predicted_at,
                json_extract(input_snapshot, '$.feature_list') AS feature_list,
@@ -104,12 +106,22 @@ def _input_verdicts(connection, table, outcomes, stamp, originals, origins):
         history = [r for p, r in originals.items() if not scope or origins.get(p, ())[:2] == scope]
         sequence = build_sequence((HistoryRepository._from_row(r) for r in history), order="period")
         stamps = {r["period_id"]: r["imported_at"] for r in history}
-        checks = feature_checks(items, sequence, stamps)
+        group_diagnostics = [] if diagnostics is not None else None
+        group_kinds = [] if kinds is not None else None
+        checks = feature_checks(
+            items, sequence, stamps, diagnostics=group_diagnostics, difference_kinds=group_kinds
+        )
         verdicts.update((item["id"], check) for item, check in zip(items, checks, strict=True))
+        if diagnostics is not None:
+            diagnostics.update(
+                (item["id"], reason) for item, reason in zip(items, group_diagnostics, strict=True)
+            )
+        if kinds is not None:
+            kinds.update((item["id"], kind) for item, kind in zip(items, group_kinds, strict=True))
     return verdicts
 
 
-def _streams(connection):
+def _streams(connection, *, row_log: list | None = None):
     tables = {r[0] for r in connection.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     origins = {}
     if {"history_record_origin", "history_receipts"} <= tables:
@@ -147,7 +159,7 @@ def _streams(connection):
         stamp = datetime.fromisoformat(original["imported_at"])
         earliest[scope] = min(earliest.get(scope, stamp), stamp)
 
-    def add(row, evidence, inputs=None):
+    def add(row, evidence, inputs=None, diagnosis=None, kind=None):
         period = row["period_id"]
         original = originals.get(period)
         if original is None:
@@ -205,6 +217,25 @@ def _streams(connection):
             reasons.append("archived inputs " + inputs)
         quality[evidence].update(reasons)
         comparable = not reasons
+        if row_log is not None:
+            row_log.append(
+                {
+                    "evidence": evidence,
+                    "prediction_id": row["id"] if "id" in row.keys() else None,
+                    "period_id": period,
+                    "model_id": row["model_id"],
+                    "source_id": source,
+                    "game_id": game,
+                    "training_cutoff": "training cutoff" in reasons,
+                    "timing": "historical timing" in reasons or "issue-time history" in reasons,
+                    "issued_before_checkpoint": "issued before checkpoint creation" in reasons,
+                    "feature_outcome": inputs,
+                    "feature_diagnosis": diagnosis,
+                    "feature_difference_kind": kind,
+                    "reasons": tuple(reasons),
+                    "comparable": bool(comparable),
+                }
+            )
         ledger = f"Synthetic simulator / {evidence}" if source == SIMULATOR_SOURCE else evidence
         streams[(ledger, source, game)].append(
             Observation(
@@ -219,24 +250,54 @@ def _streams(connection):
         )
 
     columns = ", ".join(f"p.predicted_{t}, o.actual_{t}, o.{t}_correct" for t in TARGETS)
+    diagnoses = {} if row_log is not None else None
+    kinds = {} if row_log is not None else None
     checks = _input_verdicts(
-        connection, "learning_predictions", "learning_results", "predicted_at", originals, origins
+        connection,
+        "learning_predictions",
+        "learning_results",
+        "predicted_at",
+        originals,
+        origins,
+        diagnostics=diagnoses,
+        kinds=kinds,
     )
     for row in connection.execute(
         f"SELECT p.id, p.model_id, p.period_id, p.role, p.predicted_at, o.evaluated_at, {columns} "
         "FROM learning_predictions p JOIN learning_results o ON o.prediction_id=p.id"
     ):
-        add(row, SIMULATION, checks[row["id"]])
+        add(
+            row,
+            SIMULATION,
+            checks[row["id"]],
+            diagnoses.get(row["id"]) if diagnoses else None,
+            kinds.get(row["id"]) if kinds else None,
+        )
     if "preview_forecasts" in tables:
+        diagnoses = {} if row_log is not None else None
+        kinds = {} if row_log is not None else None
         checks = _input_verdicts(
-            connection, "preview_forecasts", "preview_outcomes", "estimated_at", originals, origins
+            connection,
+            "preview_forecasts",
+            "preview_outcomes",
+            "estimated_at",
+            originals,
+            origins,
+            diagnostics=diagnoses,
+            kinds=kinds,
         )
         for row in connection.execute(
             "SELECT p.id, p.model_id, p.period_id, p.after_period, p.source_id, p.game_id, "
             f"p.estimated_at, {columns} "
             "FROM preview_forecasts p JOIN preview_outcomes o ON o.prediction_id=p.id"
         ):
-            add(row, PREVIEW, checks[row["id"]])
+            add(
+                row,
+                PREVIEW,
+                checks[row["id"]],
+                diagnoses.get(row["id"]) if diagnoses else None,
+                kinds.get(row["id"]) if kinds else None,
+            )
     if "round_estimates" in tables:
         for row in connection.execute(
             "SELECT p.* FROM round_estimates p JOIN results USING(period_id)"

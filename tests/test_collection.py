@@ -574,6 +574,38 @@ def test_receiver_starts_eligible_training_with_collected_history(tmp_path):
     assert TrainingFile(repo.path).latest()["state"] == "finished"
 
 
+def test_session_gate_rejects_a_batch_before_any_row_is_parsed_or_written(tmp_path):
+    from datetime import UTC, datetime
+
+    from pattern_helpers import history
+
+    from wingo_ai_research.database import HistoryRepository
+    from wingo_ai_research.integration import HistoryBatch, HistoryReceiver, SourceAuthorization
+
+    repo = HistoryRepository(tmp_path / "gated.sqlite3")
+    rows = [
+        {"period_id": row.period_id, "number": row.number, "colour": row.colour, "size": row.size}
+        for row in history([1, 2, 3])
+    ]
+    receiver = HistoryReceiver(
+        repo,
+        SourceAuthorization("test-feed", "Test feed", True, "game-1"),
+        session_gate=lambda: False,
+    )
+    with pytest.raises(PermissionError):
+        receiver.receive(HistoryBatch(rows, datetime(2026, 12, 16, tzinfo=UTC)))
+    assert not repo.path.is_file()  # nothing was written: rejected before any processing
+
+    # An absent gate, and one that allows, behave exactly as before: additive, off by default.
+    allowed = HistoryReceiver(
+        repo,
+        SourceAuthorization("test-feed", "Test feed", True, "game-1"),
+        session_gate=lambda: True,
+    )
+    accepted = allowed.receive(HistoryBatch(rows, datetime(2026, 12, 16, tzinfo=UTC)))
+    assert accepted.insertion.inserted == 3
+
+
 def test_retry_recovers_features_after_interrupted_post_commit_refresh(tmp_path, monkeypatch):
     from datetime import UTC, datetime
 

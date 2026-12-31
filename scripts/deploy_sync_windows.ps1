@@ -10,7 +10,7 @@ $install=[IO.Path]::GetFullPath($plan.install)
 $extension=[IO.Path]::GetFullPath($plan.extension)
 if($install -ne 'C:\Users\yuges\WinGoAIResearch-release\WinGoAIResearch' -or
    $extension -ne 'C:\Users\yuges\Downloads\wingo-ai-research-chrome-extension' -or
-   $plan.version -notin @('0.7.1','0.7.2')){throw 'Unexpected deployment targets or version'}
+   $plan.version -notin @('0.7.1','0.7.2','0.7.3')){throw 'Unexpected deployment targets or version'}
 
 function Assert-Child([string]$Path,[string]$Parent){
     $prefix=[IO.Path]::GetFullPath($Parent).TrimEnd('\')+'\'

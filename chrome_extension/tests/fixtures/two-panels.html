@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>LOCAL SIMULATION · Both research models, two panels</title>
+<style>body { font: 14px sans-serif; padding: 8px; } table { width: 100%; }</style>
+<table class="history"><thead><tr><th>Period</th><th>Number</th><th>Colour</th><th>Big/Small</th></tr></thead>
+<tbody><tr><td>000123</td><td>7</td><td>green</td><td>big</td></tr></tbody></table>
+<script src="../../extraction.js"></script>
+<script src="../../panel-ui.js"></script>
+<script>
+// Synthetic page and records only: every panel's closed root is collected, in order.
+const roots = [];
+let listener;
+const originalShadow = Element.prototype.attachShadow;
+Element.prototype.attachShadow = function (options) {
+  const root = originalShadow.call(this, options);
+  if (this.hasAttribute("data-wingo-floating-panel")) roots.push(root);
+  return root;
+};
+const record = {accuracy: 0.434, chance: 0.4, evaluated: 479, current_win: 0, longest_win: 7,
+  current_loss: 2, longest_loss: 7};
+const pane = (pane_title, model_name, number, colour, size) => ({mode: "research_preview",
+  validation: "unvalidated_research", model_name, pane_title, state: "ready",
+  period_id: "000124", after_period: "000123", number, colour, size,
+  probabilities: {number: .11, colour: .46, size: .52},
+  expires_at: new Date(Date.now() + 600000).toISOString(),
+  models: {}, track: {colour: record, size: record, number: record},
+  wrong_streaks: {}, results: [], last_result: null});
+const second = pane("Bayesian + number", "One model per category", 3, "green", "small");
+const first = pane("Selected Features v4", "Selected Features", 7, "green", "big");
+const served = {continue: true, running: true, connection: "Connected", prediction: {...first, second},
+  history: [{period_id: "000123", number: "7", colour: "green", size: "big"}]};
+globalThis.chrome = {runtime: {id: "fixture-extension",
+  onMessage: {addListener: callback => { listener = callback; }},
+  sendMessage: async message => message.type === "wingo:panel" ? served : {continue: true}}};
+</script>
+<script src="../../content.js"></script>
+<script>
+listener({type: "wingo:begin", session: {id: "test-session", url: location.href, demo: true,
+  selector: "table.history", layout: {mode: "auto"}, intervalSeconds: 2}},
+  {id: "fixture-extension"}, () => {});
+const result = {};
+const hosts = () => [...document.querySelectorAll("[data-wingo-floating-panel]")];
+const panelOf = root => root.querySelector(".wingo-panel");
+setTimeout(() => {
+  const [one, two] = [roots[0], roots[roots.length - 1]];
+  result.panels = hosts().length;
+  result.brands = [one, two].map(root => root.querySelector(".wingo-brand span").textContent);
+  result.numbers = [one, two].map(root => root.querySelector('[data-target="number"]').textContent);
+  const caption = one.querySelector('[data-model="colour"]');
+  result.firstTrack = !caption.hidden && caption.textContent.includes("right ");
+  result.secondHasHistory = two.querySelector(".wingo-history") !== null;
+  const [a, b] = hosts().map(host => host.getBoundingClientRect());
+  result.noOverlap = a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+  result.fits = [a, b].every(r => r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight);
+  result.sideBySide = b.right <= a.left;
+  result.rects = [a, b].map(r => [r.left, r.top, r.right, r.bottom].map(Math.round));
+  result.viewport = [innerWidth, innerHeight];
+  two.querySelector(".wingo-theme-toggle").click();
+  result.bothLight = [one, two].every(root => panelOf(root).dataset.theme === "light");
+  one.querySelector(".wingo-collapse-toggle").click();
+  result.onlyFirstCollapsed = panelOf(one).dataset.collapsed === "true" &&
+    panelOf(two).dataset.collapsed !== "true";
+  delete served.prediction.second;
+}, 400);
+setTimeout(() => {
+  result.secondRemoved = hosts().length === 1;
+  served.prediction.second = second;
+}, 1700);
+setTimeout(() => {
+  result.secondBack = hosts().length === 2;
+  listener({type: "wingo:stop", sessionId: "test-session"}, {id: "fixture-extension"}, () => {});
+  result.allRemoved = hosts().length === 0;
+  const output = document.createElement("pre");
+  output.id = "result";
+  output.textContent = JSON.stringify(result);
+  document.body.append(output);
+}, 3000);
+</script>

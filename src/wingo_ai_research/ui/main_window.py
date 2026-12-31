@@ -2,6 +2,7 @@
 
 import os
 import signal
+from collections import defaultdict
 from collections.abc import Callable
 from datetime import UTC, datetime
 from errno import EADDRINUSE
@@ -54,7 +55,16 @@ from ..collection import ContactMonitor
 from ..csv_import import CSVValidationReport
 from ..database import DatabaseError, HistoryRepository
 from ..floating_research import FloatingResearchReader
+from ..model_streaks import FULL, MATCHED, SIMULATION
 from ..service import ImportOutcome, ImportService, ValidationFailed
+from ..sessions import (
+    SessionStore,
+    close_session,
+    open_session,
+    reconcile_interruptions,
+    record_heartbeat,
+)
+from ..sessions import is_active as session_is_active
 from ..simulation import (
     ACCELERATED_INTERVAL,
     DISCOVERY_PORTS,
@@ -171,6 +181,11 @@ class MainWindow(QMainWindow):
         self._contact = ContactMonitor()
         self._interrupted = False
         self.repository = HistoryRepository(database_path)
+        self._sessions = SessionStore(self.repository)
+        self._session_id: str | None = None
+        self._session_scope: tuple[str, str | None] | None = None
+        self._last_heartbeat_contact: str | None = None
+        self._heartbeat_job = None
         self._receiver_marker = _receiver_marker(self.repository.path) if simulation else None
         self.service = ImportService(self.repository)
         self.thread_pool = QThreadPool(self)
@@ -211,7 +226,7 @@ class MainWindow(QMainWindow):
         self._floating_job = None
         self._preview_mode_job = None
         self._floating_timer = QTimer(self)
-        self._floating_timer.setInterval(2000)
+        self._floating_timer.setInterval(1000)
         self._floating_timer.timeout.connect(self._refresh_floating_dashboard)
         self._floating_timer.start()
         self._build_ui(database_path)
@@ -415,10 +430,19 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self.conflicts, "Conflicts")
         self._build_collection_tab()
         self._build_analysis_tab()
+        self._build_models_tab()
+        self._build_training_tab()
+        self._build_streaks_tab()
+        self._build_settings_tab()
         self._build_pattern_tab()
         self._build_feature_window()
         self._build_learning_window()
-        layout.addWidget(self.tabs, 1)
+        self._build_nav_rail()
+        body = QHBoxLayout()
+        body.setSpacing(10)
+        body.addWidget(self._nav_rail)
+        body.addWidget(self.tabs, 1)
+        layout.addLayout(body, 1)
         self.gap_help = _label(
             "Gaps count missing counters within a date and series. "
             "Date/series boundaries have unknown missing counts; no rounds are invented.",
@@ -451,6 +475,309 @@ class MainWindow(QMainWindow):
         panel.setup_button.clicked.connect(self._open_collection)
         panel.history_button.clicked.connect(self.return_to_history)
         panel.history_button.setVisible(self.simulation)
+
+    def _build_nav_rail(self):
+        self._nav_rail = QWidget()
+        self._nav_rail.setObjectName("navRail")
+        self._nav_rail.setFixedWidth(150)
+        nav = QVBoxLayout(self._nav_rail)
+        nav.setContentsMargins(6, 10, 6, 10)
+        nav.setSpacing(2)
+        self._nav_targets = {
+            "dashboard": self.history,
+            "models": self.models_tab,
+            "training": self.training_tab,
+            "streaks": self.streaks_tab,
+            "history": self.history,
+            "settings": self.settings_tab,
+        }
+        self._nav_buttons = {}
+        self._nav_key = "dashboard"
+        self._report_loading = False
+        self._report_loaded_at = None
+        self._report_notes = []
+        for page in (self.models_tab, self.training_tab, self.streaks_tab):
+            note = _label("", "muted")
+            note.hide()
+            page.layout().insertWidget(0, note)
+            self._report_notes.append(note)
+        for key, title in (
+            ("dashboard", "Dashboard"),
+            ("models", "AI Models"),
+            ("training", "Training"),
+            ("streaks", "Streak Analysis"),
+            ("history", "History"),
+            ("settings", "Settings"),
+        ):
+            button = QPushButton(title)
+            button.setObjectName("navButton")
+            button.setCheckable(True)
+            button.clicked.connect(lambda _checked=False, k=key: self.show_page(k))
+            nav.addWidget(button)
+            self._nav_buttons[key] = button
+        nav.addStretch()
+        self.tabs.tabBar().setVisible(False)
+        self.tabs.currentChanged.connect(self._sync_nav)
+        self.show_page("dashboard")
+
+    @Slot(str)
+    def show_page(self, key: str) -> None:
+        target = self._nav_targets.get(key)
+        if target is not None:
+            self._nav_key = key
+            self.tabs.setCurrentWidget(target)
+        self._sync_nav()
+        if key in ("models", "training", "streaks", "settings"):
+            self._load_report_pages()
+
+    def _load_report_pages(self) -> None:
+        """Read the report behind these pages, at most every ten minutes: it is slow to build."""
+        loaded = self._report_loaded_at
+        if self._report_loading or (loaded is not None and monotonic() - loaded < 600):
+            return
+        self._report_loading = True
+        self._note_report("Loading the saved results. This can take up to a minute.")
+        self.load_learning()
+
+    def _note_report(self, text: str) -> None:
+        for note in self._report_notes:
+            note.setText(text)
+            note.setVisible(bool(text))
+
+    def _report_failed(self, message: str) -> None:
+        self._report_loading = False
+        self._note_report("Could not load these results. Open the page again to retry.")
+        self._job_failure = None
+        self._job_failed(message)
+
+    def _sync_nav(self, *_) -> None:
+        current = self.tabs.currentWidget()
+        if current is self.preview_details:
+            current = self.history  # The dashboard's own cards, opened on the Predictions page.
+            self._nav_key = "dashboard"
+        # Dashboard and History share one page; only the entry that was chosen lights up.
+        if self._nav_targets.get(self._nav_key) is not current:
+            self._nav_key = next(
+                (key for key, page in self._nav_targets.items() if page is current), None
+            )
+        for key, button in self._nav_buttons.items():
+            button.setChecked(key == self._nav_key)
+
+    def _build_models_tab(self):
+        self.models_tab = panel = QWidget()
+        layout = QVBoxLayout(panel)
+        layout.addWidget(
+            _label(
+                "Every model family and checkpoint: training/validation status, accuracy by "
+                "target, evaluated rounds and streak ranges. The validated champion and the "
+                "research-preview checkpoint are marked; neither is ranked above the other "
+                "on historical accuracy alone.",
+                "muted",
+            )
+        )
+        controls = QHBoxLayout()
+        controls.addWidget(_label("Target"))
+        self.models_target_filter = QComboBox()
+        self.models_target_filter.addItem("All targets", None)
+        for target in ("number", "colour", "size"):
+            self.models_target_filter.addItem(target.title(), target)
+        self.models_target_filter.currentIndexChanged.connect(self._filter_models_table)
+        controls.addWidget(self.models_target_filter)
+        controls.addWidget(_label("Family"))
+        self.models_family_filter = QComboBox()
+        self.models_family_filter.addItem("All families", None)
+        self.models_family_filter.currentIndexChanged.connect(self._filter_models_table)
+        controls.addWidget(self.models_family_filter)
+        controls.addStretch()
+        self.open_ai_dashboard_button = QPushButton("Open full AI dashboard")
+        self.open_ai_dashboard_button.clicked.connect(self.show_learning)
+        controls.addWidget(self.open_ai_dashboard_button)
+        layout.addLayout(controls)
+        self.models_table = _table(
+            [
+                "Model",
+                "Version",
+                "Role",
+                "Number acc.",
+                "Colour acc.",
+                "Size acc.",
+                "Evaluated",
+                "Correct streak (min\u2013max)",
+                "Incorrect streak (min\u2013max)",
+                "Last trained",
+            ]
+        )
+        self.models_table.setSortingEnabled(True)
+        layout.addWidget(self.models_table, 1)
+        self._models_rows: list[tuple] = []
+        self.tabs.addTab(panel, "AI Models")
+
+    def _build_training_tab(self):
+        self.training_tab = panel = QWidget()
+        layout = QVBoxLayout(panel)
+        self.training_automatic = QCheckBox("Automatic training")
+        self.training_automatic.clicked.connect(self.set_automatic_training)
+        layout.addWidget(self.training_automatic)
+        status = QFrame()
+        status.setObjectName("card")
+        grid = QGridLayout(status)
+        self.training_status_label = _label("—", "metricSmall")
+        self.training_model_label = _label("—", "metricSmall")
+        self.training_eligible_label = _label("—", "metricSmall")
+        self.training_needed_label = _label("—", "metricSmall")
+        self.training_last_label = _label("—", "metricSmall")
+        self.training_resources_label = _label("—", "metricSmall")
+        for column, (caption, value) in enumerate(
+            (
+                ("Status", self.training_status_label),
+                ("Model being trained", self.training_model_label),
+                ("New eligible records", self.training_eligible_label),
+                ("Records needed next cycle", self.training_needed_label),
+                ("Last completed training", self.training_last_label),
+                ("Resource profile", self.training_resources_label),
+            )
+        ):
+            cell = QVBoxLayout()
+            cell.addWidget(_label(caption, "muted"))
+            cell.addWidget(value)
+            grid.addLayout(cell, column // 3, column % 3)
+        layout.addWidget(status)
+        buttons = QHBoxLayout()
+        self.training_pause_button = QPushButton("Pause training")
+        self.training_pause_button.clicked.connect(self.toggle_pause_training)
+        buttons.addWidget(self.training_pause_button)
+        self.training_manual_button = QPushButton("Train now")
+        self.training_manual_button.clicked.connect(self.toggle_training)
+        buttons.addWidget(self.training_manual_button)
+        buttons.addStretch()
+        self.open_training_details_button = QPushButton("Full training history && checkpoints")
+        self.open_training_details_button.clicked.connect(self.show_learning)
+        buttons.addWidget(self.open_training_details_button)
+        layout.addLayout(buttons)
+        layout.addWidget(_label("Checkpoint versions, resource usage and training history are " "available in the full AI dashboard.", "muted"))
+        layout.addStretch()
+        self.tabs.addTab(panel, "Training")
+
+    def _build_streaks_tab(self):
+        self.streaks_tab = panel = QWidget()
+        layout = QVBoxLayout(panel)
+        layout.addWidget(
+            _label(
+                "Per-model correct/incorrect streak ranges, current streak, totals, accuracy "
+                "and evaluation coverage.",
+                "muted",
+            )
+        )
+        controls = QHBoxLayout()
+        controls.addWidget(_label("Rounds"))
+        self.streaks_scope_filter = QComboBox()
+        self.streaks_scope_filter.addItem("Full history", "full")
+        self.streaks_scope_filter.addItem("Identical unseen periods (prospective)", "matched")
+        self.streaks_scope_filter.currentIndexChanged.connect(self._filter_streaks_tables)
+        controls.addWidget(self.streaks_scope_filter)
+        controls.addStretch()
+        layout.addLayout(controls)
+        self.streaks_target_tabs = QTabWidget()
+        self.streaks_tables: dict[str, QTableWidget] = {}
+        for target in ("number", "colour", "size"):
+            table = _table(
+                [
+                    "Model",
+                    "Evidence",
+                    "Min streak (correct)",
+                    "Max streak (correct)",
+                    "Avg streak (correct)",
+                    "Min streak (incorrect)",
+                    "Max streak (incorrect)",
+                    "Avg streak (incorrect)",
+                    "Current streak",
+                    "Correct",
+                    "Incorrect",
+                    "Accuracy",
+                    "Evaluated",
+                ]
+            )
+            self.streaks_tables[target] = table
+            self.streaks_target_tabs.addTab(table, target.title())
+        layout.addWidget(self.streaks_target_tabs, 1)
+        self._streaks_rows: dict = {}
+        self.tabs.addTab(panel, "Streak Analysis")
+
+    def _build_settings_tab(self):
+        self.settings_tab = panel = QWidget()
+        layout = QVBoxLayout(panel)
+
+        def group(title, description):
+            frame = QFrame()
+            frame.setObjectName("card")
+            box = QVBoxLayout(frame)
+            box.addWidget(_label(title, "sectionTitle"))
+            box.addWidget(_label(description, "muted"))
+            layout.addWidget(frame)
+            return box
+
+        chrome = group(
+            "Chrome connection",
+            "Pairing, port and the authorized history page used to collect rounds.",
+        )
+        self.settings_chrome_status = _label("—", "muted")
+        chrome.addWidget(self.settings_chrome_status)
+        open_chrome = QPushButton("Open Chrome connection setup")
+        open_chrome.clicked.connect(lambda: self._open_settings_target(self.collection_panel))
+        chrome.addWidget(open_chrome)
+
+        session = group(
+            "Session management",
+            "Start, stop and monitor the research session, and the floating dashboard.",
+        )
+        open_dashboard_page = QPushButton("Go to Dashboard")
+        open_dashboard_page.clicked.connect(lambda: self.show_page("dashboard"))
+        session.addWidget(open_dashboard_page)
+
+        training = group(
+            "Automatic training",
+            "Retrain automatically once enough new eligible records arrive.",
+        )
+        self.settings_automatic = QCheckBox("Automatic training")
+        self.settings_automatic.clicked.connect(self.set_automatic_training)
+        training.addWidget(self.settings_automatic)
+
+        resources = group(
+            "Resource profiles",
+            "CPU/GPU usage and concurrency limits used while training.",
+        )
+        open_resources = QPushButton("Open resource settings")
+        open_resources.clicked.connect(self.show_learning)
+        resources.addWidget(open_resources)
+
+        preferences = group(
+            "Model research preferences",
+            "Choose between the validated champion and the research-preview checkpoint.",
+        )
+        open_preferences = QPushButton("Go to Dashboard display mode")
+        open_preferences.clicked.connect(lambda: self.show_page("dashboard"))
+        preferences.addWidget(open_preferences)
+
+        appearance = group("Appearance", "Switch between the dark and light theme.")
+        theme_row = QHBoxLayout()
+        self.theme_dark_button = QPushButton("Dark")
+        self.theme_dark_button.setCheckable(True)
+        self.theme_dark_button.setChecked(True)
+        self.theme_dark_button.clicked.connect(lambda: self.set_app_theme("dark"))
+        self.theme_light_button = QPushButton("Light")
+        self.theme_light_button.setCheckable(True)
+        self.theme_light_button.clicked.connect(lambda: self.set_app_theme("light"))
+        theme_row.addWidget(self.theme_dark_button)
+        theme_row.addWidget(self.theme_light_button)
+        theme_row.addStretch()
+        appearance.addLayout(theme_row)
+
+        layout.addStretch()
+        self.tabs.addTab(panel, "Settings")
+
+    def _open_settings_target(self, widget) -> None:
+        self.tabs.setCurrentWidget(widget)
+        self._sync_nav()
 
     def _build_collection_tab(self):
         panel = QWidget()
@@ -797,6 +1124,177 @@ class MainWindow(QMainWindow):
         self.learning.raise_()
         self.learning.activateWindow()
 
+    def _show_report(self, report: dict) -> None:
+        """Feed one already-computed dashboard report to every view that shows it."""
+        self.learning.show_report(report)
+        self._last_report = report
+        self._report_loading = False
+        self._report_loaded_at = monotonic()
+        self._note_report("")
+        self._update_models_tab(report)
+        self._update_training_tab(report)
+        self._update_streaks_tab(report)
+        self._update_settings_tab(report)
+
+    def _update_models_tab(self, report: dict) -> None:
+        from ..research_preview import MODEL_ID as PREVIEW_MODEL_ID
+
+        self._models_rows = []
+        champion_id = report.get("champion") and report["champion"].get("model_id")
+        status_by_key = {entry["key"]: entry["status"] for entry in report.get("selector", [])}
+        streaks_by_model: dict[str, dict[str, dict]] = defaultdict(dict)
+        for row in report.get("streaks", {}).get("rows", []):
+            # One figure per model: historical simulation, or live rounds if it has none.
+            if row["scope"] == FULL and (
+                row["evidence"] == SIMULATION
+                or row["target"] not in streaks_by_model[row["model"]]
+            ):
+                streaks_by_model[row["model"]][row["target"]] = row
+        families = set()
+        for model in report.get("models", []):
+            model_id = model["model_id"]
+            per_target = streaks_by_model.get(model_id, {})
+            any_row = next(iter(per_target.values()), None)
+            role = []
+            if model_id == champion_id:
+                role.append("Validated champion")
+            if model_id == PREVIEW_MODEL_ID:
+                role.append("Research preview")
+            families.add(model["model_name"])
+
+            def pct(target):
+                row = per_target.get(target)
+                if not row or row.get("accuracy") is None:
+                    return "—"
+                return f"{row['accuracy'] * 100:.1f}%"
+
+            def streak_range(key):
+                row = per_target.get("number") or any_row
+                if not row or row.get(f"{key}_shortest") is None:
+                    return "—"
+                return f"{row[f'{key}_shortest']}\u2013{row[f'{key}_longest']}"
+
+            self._models_rows.append(
+                (
+                    model["model_name"],
+                    model_id,
+                    str(model["model_version"]),
+                    " · ".join(role) or status_by_key.get(model_id, "Unvalidated"),
+                    pct("number"),
+                    pct("colour"),
+                    pct("size"),
+                    str(any_row["evaluated"]) if any_row else "0",
+                    streak_range("correct"),
+                    streak_range("incorrect"),
+                    (model.get("created_at") or "—")[:19],
+                )
+            )
+        previous_family = self.models_family_filter.currentData()
+        self.models_family_filter.blockSignals(True)
+        self.models_family_filter.clear()
+        self.models_family_filter.addItem("All families", None)
+        for family in sorted(families):
+            self.models_family_filter.addItem(family, family)
+        if previous_family:
+            self.models_family_filter.setCurrentIndex(
+                max(0, self.models_family_filter.findData(previous_family))
+            )
+        self.models_family_filter.blockSignals(False)
+        self._filter_models_table()
+
+    def _filter_models_table(self, *_) -> None:
+        target = self.models_target_filter.currentData()
+        family = self.models_family_filter.currentData()
+        target_column = {None: None, "number": 3, "colour": 4, "size": 5}[target]
+        self.models_table.setSortingEnabled(False)
+        self.models_table.setRowCount(0)
+        for family_name, model_id, version, role, number, colour, size, *rest in self._models_rows:
+            if family and family_name != family:
+                continue
+            row_index = self.models_table.rowCount()
+            self.models_table.insertRow(row_index)
+            values = [family_name, version, role, number, colour, size, *rest]
+            for column, value in enumerate(values):
+                item = QTableWidgetItem(value)
+                if target_column is not None and column not in (0, 1, 2, target_column):
+                    item.setForeground(QColor("#6a7a8c"))
+                self.models_table.setItem(row_index, column, item)
+        self.models_table.setSortingEnabled(True)
+
+    def _update_training_tab(self, report: dict) -> None:
+        training = report.get("training", {})
+        self.training_automatic.setChecked(bool(training.get("automatic")))
+        self.training_status_label.setText(str(training.get("message") or training.get("status") or "—"))
+        job = training.get("job")
+        self.training_model_label.setText(job.get("challenger_id", "—") if job else "Idle")
+        self.training_eligible_label.setText(str(training.get("total_models", "—")))
+        self.training_needed_label.setText(str(training.get("rounds_needed") or "0"))
+        self.training_last_label.setText((training.get("last_trained_at") or "Never")[:19])
+        registry = report.get("registry", {})
+        resources = registry.get("resources", {})
+        profile_key = resources.get("profile")
+        profiles = resources.get("profiles", {})
+        self.training_resources_label.setText(profiles.get(profile_key, profile_key or "—"))
+        self.training_pause_button.setText(
+            "Resume training" if self.learning.pause_button.text() == "Resume" else "Pause training"
+        )
+
+    def _update_streaks_tab(self, report: dict) -> None:
+        self._streaks_rows = report.get("streaks", {})
+        self._filter_streaks_tables()
+
+    def _filter_streaks_tables(self, *_) -> None:
+        report = self._streaks_rows or {}
+        want_matched = self.streaks_scope_filter.currentData() == "matched"
+        grouped: dict[str, list] = defaultdict(list)
+        for row in report.get("rows", []):
+            is_matched = row["scope"] == MATCHED
+            if is_matched != want_matched:
+                continue
+            grouped[row["target"]].append(row)
+        for target, table in self.streaks_tables.items():
+            table.setSortingEnabled(False)
+            table.setRowCount(0)
+            for row in grouped.get(target, []):
+                index = table.rowCount()
+                table.insertRow(index)
+                accuracy = f"{row['accuracy'] * 100:.1f}%" if row.get("accuracy") is not None else "—"
+                values = [
+                    row["model"],
+                    row["evidence"],
+                    row.get("correct_shortest") if row.get("correct_shortest") is not None else "—",
+                    row.get("correct_longest") if row.get("correct_longest") is not None else "—",
+                    f"{row['correct_average']:.1f}" if row.get("correct_average") is not None else "—",
+                    row.get("incorrect_shortest") if row.get("incorrect_shortest") is not None else "—",
+                    row.get("incorrect_longest") if row.get("incorrect_longest") is not None else "—",
+                    f"{row['incorrect_average']:.1f}" if row.get("incorrect_average") is not None else "—",
+                    f"{row['current']} {row['current_length']}" if row.get("current") else "—",
+                    str(row.get("correct", "—")),
+                    str(row.get("incorrect", "—")),
+                    accuracy,
+                    str(row.get("evaluated", "—")),
+                ]
+                for column, value in enumerate(values):
+                    table.setItem(index, column, QTableWidgetItem(str(value)))
+            table.setSortingEnabled(True)
+
+    def _update_settings_tab(self, report: dict) -> None:
+        self.settings_automatic.setChecked(bool(report.get("training", {}).get("automatic")))
+        self.settings_chrome_status.setText(self.collection_status.text())
+
+    def set_app_theme(self, name: str) -> None:
+        from . import theme
+
+        dark = name != "light"
+        app = QApplication.instance()
+        if app is not None:
+            app.setStyleSheet(theme.stylesheet(dark))
+        self.summary.set_theme(dark)
+        self.theme_dark_button.setChecked(dark)
+        self.theme_light_button.setChecked(not dark)
+        if self._settings is not None:
+            self._settings.setValue("app/theme", "dark" if dark else "light")
+
     @Slot()
     def load_learning(self):
         self._pending_learning = self._busy
@@ -804,7 +1302,9 @@ class MainWindow(QMainWindow):
             return
         from ..learning_report import dashboard
 
-        self._run_job(lambda: dashboard(self.repository), self.learning.show_report)
+        self._run_job(
+            lambda: dashboard(self.repository), self._show_report, self._report_failed
+        )
 
     @Slot()
     def toggle_training(self):
@@ -853,7 +1353,7 @@ class MainWindow(QMainWindow):
             TrainingController(self.repository).rollback(champion["model_id"])
             return dashboard(self.repository)
 
-        self._run_job(execute, self.learning.show_report)
+        self._run_job(execute, self._show_report)
 
     @Slot()
     def _monitor_training(self):
@@ -988,7 +1488,7 @@ class MainWindow(QMainWindow):
             self._training_held = False
         # The refresh shows the saved choice in both windows and starts due training.
         self._pending_refresh = True
-        self._run_job(execute, self.learning.show_report)
+        self._run_job(execute, self._show_report)
 
     @Slot(int)
     def set_retraining_interval(self, rounds: int):
@@ -1000,7 +1500,7 @@ class MainWindow(QMainWindow):
             return dashboard(self.repository)
 
         self._pending_refresh = True
-        self._run_job(execute, self.learning.show_report)
+        self._run_job(execute, self._show_report)
 
     @Slot(object)
     def set_training_resources(self, values: dict):
@@ -1014,7 +1514,7 @@ class MainWindow(QMainWindow):
             LearningStore(self.repository).set_resources(asdict(Resources(**values)))
             return dashboard(self.repository)
 
-        self._run_job(execute, self.learning.show_report)
+        self._run_job(execute, self._show_report)
 
     @Slot()
     def choose_learning_export(self):
@@ -1119,6 +1619,10 @@ class MainWindow(QMainWindow):
         self.gap_help.setVisible(current is self.gaps)
         self.history_count.setVisible(current is self.history and not self._advanced_view)
         self._update_controls()
+        # Force the workspace to settle on this frame instead of a later, visibly delayed
+        # layout pass, since its visibility just changed with the summary card it hosts.
+        self.workspace.layout().activate()
+        self.workspace.updateGeometry()
 
     @Slot(bool)
     def _set_advanced_view(self, advanced: bool):
@@ -1186,6 +1690,9 @@ class MainWindow(QMainWindow):
         if snapshot.preview_mode:
             self.preview_details.render(snapshot.preview)
         self.preview_details.details.setVisible(snapshot.preview_mode)
+        self.preview_details.second.setVisible(
+            snapshot.preview_mode and bool(snapshot.preview.get("panes"))
+        )
         if (
             snapshot.preview_mode
             and not self._displayed_preview_mode
@@ -1204,8 +1711,8 @@ class MainWindow(QMainWindow):
         else:
             self.summary.show_estimate(snapshot)
 
-    @Slot(bool)
-    def _choose_preview_mode(self, enabled):
+    @Slot(str)
+    def _choose_preview_mode(self, view):
         if self._preview_mode_job is not None:
             return
         self.summary.mode_control.setEnabled(False)
@@ -1215,11 +1722,11 @@ class MainWindow(QMainWindow):
             from ..research_preview import initialize, seed_current
 
             store = self._floating_reader.learning.store
-            store.set_preview_mode(enabled)
-            if enabled:
+            store.set_preview_view(view)
+            if view != "champion":
                 initialize(store)
                 seed_current(store)
-            return enabled
+            return view
 
         job = _Job(configure)
         self._preview_mode_job = job
@@ -1704,7 +2211,7 @@ class MainWindow(QMainWindow):
             self.learning.outcome.setText(self.notice.text())
         elif scheduled and not self._training_held:
             self.start_training(manual=False)
-        self._pending_learning = self.learning.isVisible()
+        self._pending_learning = self._pending_learning or self.learning.isVisible()
         if gaps.ambiguous_numeric_ids:
             self.notice.setText(
                 f"{len(gaps.ambiguous_numeric_ids)} numeric period aliases have different leading "
@@ -1862,8 +2369,22 @@ class MainWindow(QMainWindow):
                 source_id = self.collection_source.text().strip() or source_identifier(
                     "chrome", allowed
                 )
+            # A prior crash leaves an open session with no "closed" event; flush it
+            # as an interruption before starting the new one, so it is never
+            # mistaken for the session that is starting now.
+            self._sessions.initialize()
+            reconcile_interruptions(self._sessions, source_id, game_id)
+            self._session_scope = (source_id, game_id)
+            self._session_id = open_session(self._sessions, source_id, game_id)
+            self._last_heartbeat_contact = None
+
+            def session_gate():
+                return session_is_active(self._sessions, source_id, game_id)
+
             receiver = HistoryReceiver(
-                self.repository, SourceAuthorization(source_id, name, True, game_id)
+                self.repository,
+                SourceAuthorization(source_id, name, True, game_id),
+                session_gate=session_gate,
             )
             checked = Event()
             imports = Lock()
@@ -1967,6 +2488,12 @@ class MainWindow(QMainWindow):
                         break
             self.collection_port.setText(bridge.address.rsplit(":", 1)[1])
         except (OSError, ValueError, RuntimeError) as exc:
+            if self._session_id is not None and self._session_scope is not None:
+                close_session(
+                    self._sessions, self._session_id, *self._session_scope, reason="start_failed"
+                )
+                self._session_id = None
+                self._session_scope = None
             self._start_failed(str(exc))
             return
         self._bridge = bridge
@@ -2055,10 +2582,14 @@ class MainWindow(QMainWindow):
         self._stop_listener()
         self._set_receiver_active(False)
 
-    def _stop_listener(self):
+    def _stop_listener(self, reason: str = "stopped"):
         self._sync_simulator = None
         if self._bridge is not None:
             self._bridge.stop()
+        if self._session_id is not None and self._session_scope is not None:
+            close_session(self._sessions, self._session_id, *self._session_scope, reason=reason)
+            self._session_id = None
+            self._session_scope = None
         self.collection_token.clear()
         self._reset_copy_button()
         suffix = (
@@ -2160,6 +2691,40 @@ class MainWindow(QMainWindow):
                 self.repository.integration_status, self._display_sync, self._database_failed
             )
 
+    def _record_session_activity(self, contact: str | None) -> None:
+        """Save the session's heartbeat off the UI thread; the database can be busy for seconds."""
+        if self._heartbeat_job is not None:
+            return
+        sessions, session_id, scope = self._sessions, self._session_id, self._session_scope
+        fresh = contact is not None and contact != self._last_heartbeat_contact
+        # Stamped now, so an event saved after Stop still sorts before the session's end.
+        moment = datetime.now(UTC)
+
+        def record():
+            if fresh:
+                record_heartbeat(
+                    sessions,
+                    session_id,
+                    *scope,
+                    idempotency_key=f"{session_id}:{contact}",
+                    when=moment,
+                )
+            reconcile_interruptions(sessions, *scope, when=moment)
+
+        def saved(_):
+            if fresh and self._session_id == session_id:
+                self._last_heartbeat_contact = contact
+
+        job = _Job(record)
+        self._heartbeat_job = job
+        job.signals.succeeded.connect(saved)
+        job.signals.finished.connect(self._heartbeat_finished)  # A failure retries next poll.
+        self._floating_pool.start(job)
+
+    @Slot()
+    def _heartbeat_finished(self):
+        self._heartbeat_job = None
+
     @Slot()
     def _poll_collection(self):
         self._update_controls()
@@ -2179,6 +2744,8 @@ class MainWindow(QMainWindow):
             self._restore_listener()
             return
         contact = status["last_contact"]
+        if self._session_id is not None and self._session_scope is not None:
+            self._record_session_activity(contact)
         label = (
             ("Chrome paired" if contact else "Local simulator connected")
             if self.simulation
@@ -2293,6 +2860,8 @@ class MainWindow(QMainWindow):
         geometry = self._setting("geometry", QByteArray(), QByteArray)
         if geometry:
             self.restoreGeometry(geometry)
+        if self._settings is not None:
+            self.set_app_theme(self._settings.value("app/theme", "dark"))
         if self.simulation:
             return
         self.collection_game.setText(self._setting("game", "", str))
@@ -2327,7 +2896,7 @@ class MainWindow(QMainWindow):
         if self._collection_inflight.is_set() or self._busy or self._training_job is not None:
             self._closing = True
         if self._bridge is not None:
-            self._stop_listener()
+            self._stop_listener(reason="window_closed")
         if self._collection_inflight.is_set():
             self.notice.setText("Saving an accepted batch. The window closes by itself.")
             event.ignore()
@@ -2356,67 +2925,6 @@ class MainWindow(QMainWindow):
             pool.waitForDone()
         if self._bridge is not None:
             self._bridge.stop()
-
-
-STYLE = """
-QWidget { background: #0d1523; color: #ecf3fc; font-family: 'Segoe UI'; font-size: 13px; }
-QLabel, QCheckBox, QWidget#recentNumbers, QWidget#sessionDetails, QWidget#commitControls {
-    background: transparent; }
-QLabel#title { font-size: 21px; font-weight: 700; }
-QLabel#sectionTitle { color: #e2efff; font-size: 15px; font-weight: 700; }
-QLabel#metric { font-size: 28px; font-weight: 700; color: #68e4ca; }
-QLabel#resultDetail, QLabel#metricSmall { font-size: 15px; font-weight: 600; }
-QLabel#eyebrow { color: #a9bfd5; font-size: 11px; font-weight: 700; }
-QLabel#muted { color: #acbed2; font-size: 12px; }
-QLabel#windowStatus { color: #68e4ca; font-weight: 600; }
-QLabel#windowStatus[warning="true"], QLabel#staleNotice { color: #ffd18a; font-weight: 600; }
-QLabel#sessionStatus, QLabel#modeBadge {
-    color: #c6d6e8; background: #25364e; border-radius: 6px; padding: 5px 9px; font-weight: 600; }
-QLabel#modeBadge { font-size: 10px; color: #b4caf9; background: #1d304d; }
-QLabel#sessionStatus[active="true"] { background: #153e39; color: #71e4c9; }
-QFrame#card, QWidget#collectionSetup {
-    background: #152235; border: 1px solid #293c53; border-radius: 12px; }
-QFrame#estimateCard { background: #112d33; border: 1px solid #25605f; border-radius: 12px; }
-QPushButton { background: #203149; border: 1px solid #354c66; padding: 8px 13px;
-              border-radius: 7px; font-weight: 600; }
-QPushButton#toolbarButton { padding: 5px 11px; font-size: 12px; }
-QPushButton:hover { background: #2a435e; border-color: #6687a7; }
-QPushButton:pressed { background: #142338; }
-QPushButton#primary { background: #54dec4; color: #072e2d; border-color: #64ead0; }
-QPushButton#primary:hover { background: #80f2d7; }
-QPushButton#primary:pressed { background: #36b59d; }
-QPushButton#stopSession { background: #422534; border-color: #894859; color: #ffacb7; }
-QPushButton#stopSession:hover { background: #592f3e; }
-QPushButton:disabled, QPushButton#primary:disabled {
-    color: #8599b0; background: #19283b; border-color: #293c53; }
-QLineEdit, QComboBox, QPlainTextEdit {
-    background: #101c2d; padding: 6px 8px; border: 1px solid #39526d;
-    border-radius: 6px; selection-background-color: #276578; }
-QLineEdit:disabled, QComboBox:disabled { color: #97abc0; }
-QPushButton:focus, QComboBox:focus, QLineEdit:focus, QPlainTextEdit:focus {
-    border-color: #6cebd1; }
-QTableWidget { background: #131f31; alternate-background-color: #162437; gridline-color: #263950;
-    border: 1px solid #293d55; border-radius: 8px; selection-background-color: #214d5b;
-    selection-color: #f4fcff; }
-QTableWidget#roundHistory::item { padding: 0 14px; }
-QTableWidget#roundHistory::item:hover { background: #20344a; }
-QHeaderView, QHeaderView::section { background: #203149; }
-QHeaderView::section { padding: 8px 12px; border: 0; font-weight: 600; color: #bdd0e5; }
-QTabWidget::pane { border: 0; }
-QTabBar::tab { background: #0d1523; color: #a6bbd3; padding: 9px 13px;
-               border-bottom: 2px solid #283950; font-weight: 600; }
-QTabBar::tab:hover { color: #e4efff; }
-QTabBar::tab:selected { color: #68e4ca; border-bottom: 2px solid #54dec4; }
-QCheckBox { spacing: 7px; }
-QProgressBar { border: 0; background: #192633; }
-QProgressBar::chunk { background: #54dec4; }
-QScrollBar:vertical { width: 11px; background: #101a29; }
-QScrollBar:horizontal { height: 11px; background: #101a29; }
-QScrollBar::handle { background: #435a74; border-radius: 5px; min-height: 22px; min-width: 22px; }
-QScrollBar::handle:hover { background: #6a87a7; }
-QScrollBar::add-line, QScrollBar::sub-line { height: 0; width: 0; }
-QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
-"""
 
 
 class Workspaces(QObject):
@@ -2490,7 +2998,10 @@ def launch(database_path: Path, *, start_simulator: bool = False) -> int:
     app.setApplicationName("WinGo AI Research")
     app.setOrganizationName("WinGo AI Research")
     app.setStyle("Fusion")
-    app.setStyleSheet(STYLE)
+    from . import theme as _theme
+
+    saved_theme = QSettings("WinGo AI Research", "WinGo AI Research").value("app/theme", "dark")
+    app.setStyleSheet(_theme.stylesheet(saved_theme != "light"))
     database_path = database_path.expanduser().resolve()
     database_path.parent.mkdir(parents=True, exist_ok=True)
     lock = QLockFile(str(database_path) + ".lock")

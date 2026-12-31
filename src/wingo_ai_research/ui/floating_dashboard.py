@@ -27,8 +27,8 @@ from PySide6.QtWidgets import (
 )
 
 from ..learning_report import model_title
-from .prediction_cards import PredictionCards
-from .preview_details import PreviewDetails, PreviewModeControl
+from .prediction_cards import ModelCards, PredictionCards
+from .preview_details import PANE_TITLES, PreviewDetails, PreviewModeControl
 from .round_summary import WARNING, app_icon, estimate_text, result_colours
 
 if TYPE_CHECKING:
@@ -316,12 +316,22 @@ class FloatingResearchDashboard(QWidget):
         self.prediction_cards = PredictionCards(dark=self._theme != "light")
         self.simple_estimate = self.prediction_cards.values["number"]
         self.prediction_cards.expired.connect(self._estimate_expired)
+        # In the "both" view each model's cards sit under that model's name.
+        self.first_title = _label(PANE_TITLES["selected_features"], "monitorCaption")
+        self.first_title.hide()
+        self.second = ModelCards(
+            dark=self._theme != "light", style="monitorCaption", status_style="monitorMuted"
+        )
+        self.second.hide()
         self.simple_model = _label(style="monitorMuted")
         self.simple_status = _label("Waiting for a completed round.")
         self.simple_warning = _label(WARNING, "monitorWarning")
+        layout.addWidget(self.first_title)
         layout.addWidget(self.prediction_cards)
         layout.addWidget(self.simple_status)
         layout.addWidget(self.simple_model)
+        # Below the first model's status and name, so those read as the first model's.
+        layout.addWidget(self.second)
         layout.addWidget(self.simple_warning)
         self.simple_warning.hide()  # The warning is always visible in the window footer.
         layout.addSpacing(4)
@@ -501,10 +511,17 @@ class FloatingResearchDashboard(QWidget):
             else "Waiting for history"
         )
         view = estimate_text(snapshot)
-        self.mode_control.sync(snapshot.preview_mode)
+        self.mode_control.sync(snapshot.preview.get("view", snapshot.preview_mode))
         self.simple_round.setText(f"Period  {view.period}")
+        panes = snapshot.preview.get("panes") if snapshot.preview_mode else None
+        self.first_title.setVisible(bool(panes))
+        self.second.setVisible(bool(panes))
+        if panes:
+            self.second.display(PANE_TITLES["per_category"], panes["per_category"])
         if snapshot.preview_mode:
-            self.prediction_cards.display_payload(snapshot.preview)
+            self.prediction_cards.display_payload(
+                panes["selected_features"] if panes else snapshot.preview
+            )
             self.estimate_state.setText(
                 snapshot.preview.get("state", "waiting").title() + " preview"
             )
@@ -812,6 +829,7 @@ class FloatingResearchDashboard(QWidget):
         self._theme_actions[self._theme].setChecked(True)
         self.setStyleSheet(_style(self._theme == "dark"))
         self.prediction_cards.set_theme(self._theme == "dark")
+        self.second.set_theme(self._theme == "dark")
         if self._snapshot:
             self._display_estimates(self._snapshot)
             self._display_history(self._snapshot)

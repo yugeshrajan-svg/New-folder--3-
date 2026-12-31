@@ -34,7 +34,7 @@ def test_pattern_tab_is_added_without_removing_existing_tabs(qtbot, tmp_path):
     titles = [window.tabs.tabText(index) for index in range(window.tabs.count())]
     assert titles[-1] == "Pattern Analysis"
     assert "Historical analysis" in titles
-    assert len(titles) == 8
+    assert len(titles) == 12
     assert not window.patterns.export_button.isEnabled()
 
 

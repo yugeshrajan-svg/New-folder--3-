@@ -188,6 +188,72 @@ test("Research Preview keeps its authoritative independent categories, scores an
   assert.equal(expired.prediction.probabilities.number, 0.11);
 });
 
+test("One model per category keeps each category's model and track record, and drops unsafe names", async () => {
+  const record = {accuracy: 0.434, chance: 0.4, evaluated: 479, current_win: 0, longest_win: 7,
+    current_loss: 2, longest_loss: 7};
+  const preview = {mode: "research_preview", validation: "unvalidated_research",
+    model_name: "One model per category", model_version: null, snapshot_id: 42,
+    models: {colour: "Bayesian v6", size: "<b>x</b>", number: "Big/Small pattern v9"},
+    track: {colour: record, size: {...record, accuracy: 9}, number: record},
+    state: "ready", period_id: "000124", after_period: "000123", number: 0, colour: "green", size: "big",
+    probabilities: {number: 0.11, colour: 0.46, size: 0.52},
+    expires_at: new Date(Date.now() + 30000).toISOString(),
+    wrong_streaks: {}, results: [], last_result: null};
+  const current = worker(undefined, {pairing: {running: true, protocol_version: 1,
+    game_id: "wingo-30s", source_id: "test-chrome", latest_completed_period: "000123", prediction: preview}});
+  await current.start();
+  await current.settle();
+  const read = await current.message({type: "wingo:panel", sessionId: current.session().id},
+    {tab: {id: 7}, frameId: 0, url: page});
+  assert.equal(read.prediction.state, "ready");
+  assert.equal(read.prediction.model_name, "One model per category");
+  assert.equal(read.prediction.colour, "green");
+  assert.equal(read.prediction.models.colour, "Bayesian v6");
+  assert.equal(read.prediction.models.number, "Big/Small pattern v9");
+  assert.equal(read.prediction.models.size, undefined);
+  assert.equal(read.prediction.track.colour.longest_loss, 7);
+  assert.equal(read.prediction.track.size.accuracy, null);
+});
+
+function readyPreview(model_name, model_version) {
+  const record = {accuracy: 0.434, chance: 0.4, evaluated: 479, current_win: 0, longest_win: 7,
+    current_loss: 2, longest_loss: 7};
+  return {mode: "research_preview", validation: "unvalidated_research", model_name, model_version,
+    snapshot_id: 42, models: {}, track: {colour: record, size: record, number: record},
+    state: "ready", period_id: "000124", after_period: "000123", number: 0, colour: "green", size: "big",
+    probabilities: {number: 0.11, colour: 0.46, size: 0.52},
+    expires_at: new Date(Date.now() + 30000).toISOString(),
+    wrong_streaks: {}, results: [], last_result: null};
+}
+
+async function panelRead(prediction) {
+  const current = worker(undefined, {pairing: {running: true, protocol_version: 1,
+    game_id: "wingo-30s", source_id: "test-chrome", latest_completed_period: "000123", prediction}});
+  await current.start();
+  await current.settle();
+  return current.message({type: "wingo:panel", sessionId: current.session().id},
+    {tab: {id: 7}, frameId: 0, url: page});
+}
+
+test("Both research models reach the panel as two validated panes", async () => {
+  const v4 = {...readyPreview("Selected Features", 4), number: 7, colour: "green", size: "big"};
+  const category = {...readyPreview("One model per category", null), number: 3, colour: "green",
+    size: "small", models: {colour: "Bayesian v6", size: "Bayesian v6", number: "Big/Small pattern v9"}};
+  const both = {...v4, view: "both", panes: {selected_features: v4, per_category: category}};
+  const read = await panelRead(both);
+  assert.equal(read.prediction.pane_title, "Selected Features v4");
+  assert.equal(read.prediction.number, 7);
+  assert.equal(read.prediction.second.pane_title, "Bayesian + number");
+  assert.equal(read.prediction.second.number, 3);
+  assert.equal(read.prediction.second.models.number, "Big/Small pattern v9");
+  assert.equal(read.prediction.track.colour.longest_loss, 7); // v4 keeps its track record now.
+  const broken = await panelRead({...both, panes: {selected_features: v4,
+    per_category: {model_name: "<b>x</b>"}}});
+  assert.equal(broken.prediction.number, 7);
+  assert.equal(broken.prediction.second, undefined);
+  assert.equal(broken.prediction.pane_title, undefined);
+});
+
 test("Research Preview uses the authoritative database latest period when a cached preview is stale", async () => {
   const preview = {mode: "research_preview", validation: "unvalidated_research",
     model_name: "Selected Features", model_version: 4, snapshot_id: 42,
@@ -306,6 +372,21 @@ test("in-flight response cannot overwrite a user's Stop status", async () => {
   assert.equal(current.session().status, "Stopped by user");
   assert.equal(current.pending().length, 1);
   assert.equal(current.session().token, "");
+});
+test("the next prediction is read while the desktop is still checking the batch", async () => {
+  let finish;
+  const current = worker(() => new Promise(resolve => { finish = resolve; }));
+  await current.start();
+  await current.batch();
+  while (!finish) await new Promise(resolve => setImmediate(resolve));
+  const before = current.healthRequests.length;
+  await current.message({type: "wingo:status"});
+  assert.equal(current.healthRequests.length, before + 1);
+  assert.equal(current.pending().length, 1); // Still waiting for its acknowledgement.
+  finish(response(JSON.parse(current.fetches[0][1].body)));
+  await current.settle();
+  assert.equal((current.pending() ?? []).length, 0);
+  assert.equal(current.session().running, true);
 });
 test("URL change and tab close stop collection", async () => {
   const current = worker();

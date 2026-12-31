@@ -6,11 +6,14 @@ import numpy as np
 import pytest
 from pattern_helpers import history, sequence
 
+from wingo_ai_research import dataset_governance as dg
 from wingo_ai_research.__main__ import main
 from wingo_ai_research.csv_import import parse_csv
 from wingo_ai_research.database import HistoryRepository
+from wingo_ai_research.feature_engine import CATALOGUE_VERSION
 from wingo_ai_research.learning_models import (
     FAMILIES,
+    LearningError,
     Model,
     build_rounds,
     design_columns,
@@ -100,6 +103,28 @@ def test_random_history_keeps_equal_chances_and_test_rounds_are_used_once(tmp_pa
     first, second = learning.store.runs()
     assert int(second["test_first_period"]) > int(first["test_last_period"])
     assert second["details"]["error_allowance"] < first["details"]["error_allowance"]
+
+
+def test_training_refuses_periods_inside_a_reserved_prospective_holdout(tmp_path):
+    learning = learning_on(tmp_path / "holdout.sqlite3", RANDOM[:300])
+    period_ids = sorted(
+        (record.period_id for record in learning.repository.fetch_records()), key=int
+    )
+    store = dg.GovernanceStore(learning.repository)
+    store.initialize()
+    dg.reserve_prospective_holdout(
+        store,
+        learning.repository,
+        dataset_version=dg.DEFAULT_DATASET_VERSION,
+        cutoff_period=period_ids[len(period_ids) // 2],
+        feature_catalogue_version=CATALOGUE_VERSION,
+    )
+    with pytest.raises(LearningError, match="holdout"):
+        learning.train()
+
+    # The same history trains normally when nothing has been reserved.
+    unreserved = learning_on(tmp_path / "no_holdout.sqlite3", RANDOM[:300])
+    assert unreserved.train().status in ("retained", "promoted")
 
 
 def test_real_pattern_is_promoted_and_rolled_back_when_it_stops(tmp_path):

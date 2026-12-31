@@ -145,7 +145,9 @@ def simulator(qtbot, tmp_path, settings):
 
 def test_stopping_saves_training_and_the_next_session_continues_it(qtbot, tmp_path, settings):
     window = simulator(qtbot, tmp_path, settings)
-    window.repository.import_records(history(NUMBERS), source_name="test")
+    # Clear of the simulator's own periods: "101" would be an alias of its "000101".
+    rows = history(NUMBERS, periods=range(100_001, 100_001 + len(NUMBERS)))
+    window.repository.import_records(rows, source_name="test")
     LearningStore(window.repository).set_automatic(True)
     window.refresh()
     qtbot.waitUntil(lambda: window._training_job is not None, timeout=20_000)

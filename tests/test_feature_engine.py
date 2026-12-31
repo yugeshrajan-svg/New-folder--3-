@@ -195,6 +195,35 @@ def test_catalogue_is_fixed_unique_and_covers_every_group():
     assert all(feature.description for feature in CATALOGUE)
 
 
+def test_persisted_feature_references_resolve_against_the_current_catalogue():
+    """A model checkpoint stores each selected column as a feature name, optionally
+    with '= label' (learning_models.column_name). If the catalogue ever renamed or
+    dropped a feature, an old checkpoint's stored names would silently stop
+    matching it; this locks in that every reference the engine can produce today
+    resolves, and that the check itself would actually catch a stale one."""
+    from wingo_ai_research.learning_models import column_name
+
+    by_name = {feature.name: feature for feature in CATALOGUE}
+
+    def resolves(stored_name: str) -> bool:
+        base, _, label = stored_name.partition(" = ")
+        feature = by_name.get(base)
+        if feature is None:
+            return False
+        return not label or (feature.labels is not None and label in feature.labels)
+
+    for position, feature in enumerate(CATALOGUE):
+        if feature.labels:
+            for code in range(len(feature.labels)):
+                assert resolves(column_name((position, code)))
+        else:
+            assert resolves(column_name((position, None)))
+
+    # The failure mode this guards against: a stale or renamed reference must not resolve.
+    assert not resolves("no_such_feature_w5")
+    assert not resolves(f"{CATALOGUE[0].name} = not_a_real_label")
+
+
 def test_features_are_blank_exactly_until_enough_history_exists():
     matrix = compute_features(tuple(history(np.random.default_rng(7).integers(0, 10, 25).tolist())))
     for column, feature in enumerate(CATALOGUE):

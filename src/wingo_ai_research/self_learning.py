@@ -22,6 +22,7 @@ import numpy as np
 
 from .adaptive_learning import ALL_MODELS, block_causes, learn_from_errors, review_causes
 from .database import HistoryRepository
+from .dataset_governance import DEFAULT_DATASET_VERSION, GovernanceStore, assert_not_used_for_tuning
 from .domain import ResultRecord
 from .error_budget import level as budget_level
 from .error_budget import rollback_ratio
@@ -235,6 +236,7 @@ class SelfLearning:
         self.repository = repository
         self.store = LearningStore(repository)
         self.work = TrainingFile(repository.path)
+        self.governance = GovernanceStore(repository)
 
     # --- champion -------------------------------------------------------------------------
 
@@ -1448,6 +1450,13 @@ class SelfLearning:
         errors = self._error_learning(sequence, boundary)
         if any(int(item["last_period"]) >= int(boundary) for item in errors["evidence"]):
             raise LearningError("Feedback from the test block would reach training.")
+        if self.governance.exists():
+            periods = [record.period_id for record in training.records]
+            periods += [sequence.items[index].record.period_id for index in range(first, last + 1)]
+            if assert_not_used_for_tuning(self.governance, DEFAULT_DATASET_VERSION, periods):
+                raise LearningError(
+                    "Training or test periods fall inside the reserved prospective holdout."
+                )
         feedback = errors["causes"]
         result = self._learn(
             training, eligible, plan.level, dataset, stop, stage, resources, feedback, device_update

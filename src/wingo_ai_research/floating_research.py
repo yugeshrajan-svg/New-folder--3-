@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from threading import Lock
+from time import monotonic
 
 from .database import HistoryRepository
 from .domain import ResultRecord
@@ -15,6 +16,8 @@ from .learning_report import model_title
 from .model_registry import registry_status
 from .round_estimates import read_estimates
 from .self_learning import LearningError, LearningUpdate, SelfLearning, training_sequence
+from .sessions import SessionStore
+from .sessions import is_active as session_is_active
 from .training_jobs import HELD_STATES, job_recovery, job_state
 
 _CHANCES = {
@@ -23,6 +26,8 @@ _CHANCES = {
 }
 _ACTIVE_JOBS = {"running", "pausing", "stopping", "saving", "limiting"} | HELD_STATES
 _INTERRUPTED_JOBS = {"recoverable", "failed", "lost"}
+# After a new round the status below the prediction waits at most this long for it.
+PREVIEW_FIRST_SECONDS = 10.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,6 +78,7 @@ class FloatingResearchReader:
     def __init__(self, repository: HistoryRepository):
         self.repository = repository
         self.learning = SelfLearning(repository)
+        self._sessions = SessionStore(repository)
         self._lock = Lock()
         self._history_key = self._sync_key = self._plan_key = self._score_key = None
         self._recent_results: tuple[ResultRecord, ...] = ()
@@ -90,6 +96,43 @@ class FloatingResearchReader:
         self._calibration: dict[str, dict] = {}
         self._verification: dict = {}
         self._review: dict | None = None
+        self._status = ("waiting", "", "")
+        self._behind_since: float | None = None
+        self._fast_key = None
+        self._fast_shown = False
+        self._fresh_preview: dict = {}
+
+    def _session_active(self, source_id: str) -> bool:
+        """True while no research session has ever been tracked for this
+        database (installations that have not adopted session tracking are
+        unaffected) or the session for ``source_id`` is open and not stale.
+        Sessions are saved with the paired game ID, so they are looked up with it."""
+        return not self._sessions.exists() or session_is_active(
+            self._sessions, source_id, self._sync.get("game_id")
+        )
+
+    def _preview_first(self, key) -> bool:
+        """After a new round, show its prediction before the slow status is rebuilt.
+
+        Rebuilding the history checks, training plan and scores takes seconds while the
+        new round is still being processed, but its prediction is saved within about
+        0.3 s. Until the prediction has been shown once, or ``PREVIEW_FIRST_SECONDS``
+        have passed, a refresh reads only the newest results and the prediction.
+        """
+        if self._history_key is None or key == self._history_key or key[0] is None:
+            self._behind_since = None
+            return False
+        if self._behind_since is None:
+            self._behind_since = monotonic()
+        if key != self._fast_key:
+            self._fast_key, self._fast_shown = key, False
+        if self._fast_shown or monotonic() - self._behind_since >= PREVIEW_FIRST_SECONDS:
+            self._behind_since = None
+            return False
+        self._recent_results = tuple(self.repository.fetch_records(limit=10, newest_first=True))
+        self._fresh_preview = self._preview()
+        self._fast_shown = self._fresh_preview.get("state") != "waiting"
+        return True
 
     def _read_history(self, key, exists: bool) -> None:
         if key == self._history_key:
@@ -181,66 +224,77 @@ class FloatingResearchReader:
                 file = None
             identity = (file.st_dev, file.st_ino) if file else None
             count, revision = self.repository.collection_revision() if file else (0, (0, 0))
-            self._read_history((identity, count), file is not None)
             if (identity, revision) != self._sync_key:
                 self._sync = self.repository.integration_status()
                 self._sync_key = identity, revision
+            preview_mode = self.learning.store.preview_mode()
+            if preview_mode and self._preview_first((identity, count)):
+                return self._snapshot(count, preview_mode, self._fresh_preview)
+            self._read_history((identity, count), file is not None)
             event, prediction, evaluated, automatic, interval = (
                 self.learning.store.monitoring_revision()
             )
             self._read_plan((identity, count, event, interval))
             self._read_scores((identity, prediction, evaluated, event))
-            state, detail, trigger = self._training_status(automatic)
-            sync = self._sync["last_sync"]
-            eligible = sum(row["status"] == "active" for row in self._registry)
-            current, history = None, ()
-            if self._recent_results:
-                current, history = read_estimates(
-                    self.learning.store, self._recent_results[0].period_id
-                )
-                if (
-                    not self._verification.get("verified")
-                    or self._sequence is None
-                    or (current and current["model_id"] != self._champion_id)
-                ):
-                    current = None
-            consecutive = (
-                self._sequence.items[-1].position_in_segment + 1
-                if self._sequence and self._sequence.items
-                else 0
+            self._status = self._training_status(automatic)
+            return self._snapshot(count, preview_mode, self._preview() if preview_mode else {})
+
+    def _snapshot(self, count: int, preview_mode: bool, preview: dict) -> FloatingSnapshot:
+        """The cached status with the newest results and prediction."""
+        state, detail, trigger = self._status
+        sync = self._sync["last_sync"]
+        eligible = sum(row["status"] == "active" for row in self._registry)
+        current, history = None, ()
+        if self._recent_results:
+            current, history = read_estimates(
+                self.learning.store,
+                self._recent_results[0].period_id,
+                session_active=self._session_active,
             )
-            preview_mode = self.learning.store.preview_mode()
-            return FloatingSnapshot(
-                preview_mode=preview_mode,
-                preview=self._preview() if preview_mode else {},
-                current_estimate=current,
-                estimate_history=history,
-                consecutive=consecutive,
-                champion_id=self._champion_id,
-                record_count=count,
-                recent_results=self._recent_results,
-                newly_collected=sync["inserted"] if sync else 0,
-                last_sync=sync["synchronized_at"] if sync else None,
-                collection_errors=tuple(row["message"] for row in self._sync["recent_errors"]),
-                champion=self._champion,
-                model_version=self._model_version,
-                training_status=state,
-                training_detail=detail,
-                registered_models=len(self._registry),
-                available_models=sum(row["status"] != "not installed" for row in self._registry),
-                eligible_models=eligible if self._sequence is not None else 0,
-                accuracy=self._accuracy,
-                calibration=self._calibration,
-                last_training=self._last_training,
-                next_trigger=trigger,
-                recent_evaluations=self._recent_evaluations,
-                theoretical_chances=_CHANCES,
-                verification=self._verification,
-                review=self._review,
-            )
+            if (
+                not self._verification.get("verified")
+                or self._sequence is None
+                or (current and current["model_id"] != self._champion_id)
+            ):
+                current = None
+        consecutive = (
+            self._sequence.items[-1].position_in_segment + 1
+            if self._sequence and self._sequence.items
+            else 0
+        )
+        return FloatingSnapshot(
+            preview_mode=preview_mode,
+            preview=preview,
+            current_estimate=current,
+            estimate_history=history,
+            consecutive=consecutive,
+            champion_id=self._champion_id,
+            record_count=count,
+            recent_results=self._recent_results,
+            newly_collected=sync["inserted"] if sync else 0,
+            last_sync=sync["synchronized_at"] if sync else None,
+            collection_errors=tuple(row["message"] for row in self._sync["recent_errors"]),
+            champion=self._champion,
+            model_version=self._model_version,
+            training_status=state,
+            training_detail=detail,
+            registered_models=len(self._registry),
+            available_models=sum(row["status"] != "not installed" for row in self._registry),
+            eligible_models=eligible if self._sequence is not None else 0,
+            accuracy=self._accuracy,
+            calibration=self._calibration,
+            last_training=self._last_training,
+            next_trigger=trigger,
+            recent_evaluations=self._recent_evaluations,
+            theoretical_chances=_CHANCES,
+            verification=self._verification,
+            review=self._review,
+        )
 
     def _preview(self) -> dict:
         from .research_preview import read_snapshot
 
         latest = self._recent_results[0].period_id if self._recent_results else None
-        return read_snapshot(self.learning.store, latest)
+        return read_snapshot(
+            self.learning.store, latest, session_active=self._session_active
+        )

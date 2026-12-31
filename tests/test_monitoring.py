@@ -183,7 +183,12 @@ def test_ai_dashboard_shows_health_and_refreshes_after_imports_and_training(qtbo
     window.learning_button.click()
     idle(qtbot, window)
     view = window.learning
-    assert view.views.tabText(1) == "Health and reliability"
+    health_tab = next(
+        index
+        for index in range(view.views.count())
+        if view.views.tabText(index) == "Health and reliability"
+    )
+    assert view.views.widget(health_tab) is not None
     assert view.health_cards["database"][0].text() == "Passed"
     assert view.health_table.rowCount() == 19
     assert view.diagnostics_button.isEnabled()

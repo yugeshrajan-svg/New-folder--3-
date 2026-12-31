@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WinGo AI Research — Displayed History",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "minimum_chrome_version": "120",
   "description": "Live colour, size and number estimates with authorized visible-history collection saved locally.",
   "permissions": ["activeTab", "scripting", "storage", "alarms", "nativeMessaging"],

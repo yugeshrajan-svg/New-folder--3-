@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import timedelta
 from pathlib import Path
@@ -62,7 +62,10 @@ class ImportService:
         source_name: str = "",
         allow_partial: bool = False,
         historical_batch: HistoricalBatch | None = None,
+        after_save: Callable[[], None] | None = None,
     ) -> ImportOutcome:
+        """``after_save`` runs once new rows are stored, before the slower derived work.
+        It must handle its own errors: the import is already durable."""
         if report.invalid_rows and not allow_partial:
             raise ValidationFailed(report)
         self.repository.initialize()
@@ -80,6 +83,8 @@ class ImportService:
                 insertion = self.repository.import_records(report.records, source_name=source_name)
         backup_path = None
         backup_warning = None
+        if after_save is not None and insertion.inserted and not replayed:
+            after_save()
         if insertion.inserted and not replayed:
             try:
                 backup_path = self.backups.ensure_backup(reason="post-import", max_age=backup_age)

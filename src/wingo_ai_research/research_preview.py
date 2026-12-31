@@ -9,16 +9,18 @@ from __future__ import annotations
 
 import json
 import logging
+from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import UTC, datetime
 from threading import Lock
 
 import numpy as np
 
+from . import live_bayesian, method_comparison
 from .domain import HistoricalBatch
 from .feature_engine import MAX_CONTEXT, MAX_LAG
-from .learning_metrics import LABELS, TARGETS
-from .learning_models import next_inputs
+from .learning_metrics import LABELS, REFERENCE, TARGETS
+from .learning_models import family_of, next_inputs
 from .learning_store import LearningStore
 from .periods import period_distance
 from .round_estimates import MAX_AGE, next_period
@@ -28,11 +30,22 @@ MODEL_ID = "selected_features-v4"
 MODEL_NAME = "Selected Features"
 MODEL_VERSION = 4
 NOTICE = "Research Preview · Unvalidated model estimates"
+# The user's pick for each category: the family with the shortest losing streaks in the
+# live rounds seen by 2026-12-21. A walk-forward check found no pick better than chance.
+CATEGORY_PICKS = {
+    "colour": live_bayesian.NAME,
+    "size": live_bayesian.NAME,
+    "number": "size_pattern",
+}
+CATEGORY_NAME = "One model per category"
 _LOG = logging.getLogger(__name__)
 _POOL = ThreadPoolExecutor(max_workers=1, thread_name_prefix="research-preview")
 _JOBS: dict[str, Future] = {}
 _JOB_LOCK = Lock()
 _FAILURE_KEY = "research_preview_failure"
+# In the "both" view Selected Features v4 keeps its own reason, apart from the
+# per-category models' reason under _FAILURE_KEY.
+_V4_FAILURE_KEY = "research_preview_failure_selected_features"
 
 
 def _exists(connection) -> bool:
@@ -253,13 +266,25 @@ def _record(store: LearningStore, batch: HistoricalBatch, context, model_id: str
         return None
 
 
-def _background(store, batch, context):
-    latest = {}
+def _newest_versions(store) -> dict[str, str]:
+    newest = {}
     for model_id, metadata in store.models().items():
-        name = metadata["model_name"]
-        if name not in latest or metadata["model_version"] > latest[name][1]:
-            latest[name] = model_id, metadata["model_version"]
-    for model_id, _ in latest.values():
+        name, version = metadata["model_name"], metadata["model_version"]
+        if name not in newest or version > newest[name][1]:
+            newest[name] = model_id, version
+    return {name: model_id for name, (model_id, _) in newest.items()}
+
+
+def _background(store, batch, context):
+    try:
+        live_bayesian.record(store, batch, context, batch.collected_at + MAX_AGE)
+    except Exception:
+        _LOG.exception("Live Bayesian estimate unavailable")
+    latest = _newest_versions(store)
+    # Picks shown per category go first, so they appear as early in the round as possible.
+    picks = set(CATEGORY_PICKS.values())
+    for name in sorted(latest, key=lambda name: name not in picks):
+        model_id = latest[name]
         if model_id == MODEL_ID:
             continue
         try:
@@ -270,43 +295,117 @@ def _background(store, batch, context):
             _LOG.exception("Research background estimate unavailable for %s", model_id)
 
 
-def record_failure(store: LearningStore, reason: str) -> None:
+def record_failure(store: LearningStore, reason: str, *, key: str = _FAILURE_KEY) -> None:
     """Persist the precise inference reason without changing preview settings."""
     initialize(store)
     with store.writer() as connection, connection:
         connection.execute(
             "INSERT OR REPLACE INTO learning_meta VALUES (?, ?)",
-            (_FAILURE_KEY, reason),
+            (key, reason),
         )
 
 
-def _clear_failure(store: LearningStore) -> None:
+def record_round_failure(store: LearningStore, reason: str) -> None:
+    """A reason that stops every model this round: in "both", both panes show it."""
+    record_failure(store, reason)
+    if store.preview_view() == "both":
+        record_failure(store, reason, key=_V4_FAILURE_KEY)
+
+
+def _clear_failure(store: LearningStore, *, key: str = _FAILURE_KEY) -> None:
     with store.writer() as connection, connection:
-        connection.execute("DELETE FROM learning_meta WHERE key=?", (_FAILURE_KEY,))
+        connection.execute("DELETE FROM learning_meta WHERE key=?", (key,))
+
+
+def _v4_outcome(store: LearningStore, reason: str | None) -> None:
+    """In "both", v4's own reason goes only to the v4 pane."""
+    if reason:
+        record_failure(store, reason, key=_V4_FAILURE_KEY)
+    else:
+        _clear_failure(store, key=_V4_FAILURE_KEY)
 
 
 def record_next(
-    store: LearningStore, batch: HistoricalBatch, *, background=True
+    store: LearningStore,
+    batch: HistoricalBatch,
+    *,
+    background=True,
+    session_active: Callable[[], bool] | None = None,
 ) -> str | None:
+    """``session_active``, if given, is called with no arguments before anything
+    else; a stopped research session returning False skips the preview entirely.
+    It is optional and defaults to always-allowed, so every existing caller is
+    unaffected."""
+    if session_active is not None and not session_active():
+        return None
     match_results(store)
     if not store.preview_mode():
         return None
     initialize(store)
     context, reason = _context(store, batch)
     if reason:
-        record_failure(store, reason)
+        record_round_failure(store, reason)
         return reason
     reason = _record(store, batch, context, MODEL_ID)
+    both = store.preview_view() == "both"
+    if both:
+        _v4_outcome(store, reason)
     if reason:
-        record_failure(store, reason)
+        if not both:
+            record_failure(store, reason)
         return reason
-    _clear_failure(store)
+    if store.preview_view() not in ("per_category", "both"):  # Those keep their models' reason.
+        _clear_failure(store)
     if background:
         key = str(store.repository.path)
         with _JOB_LOCK:
             if key not in _JOBS or _JOBS[key].done():
                 _JOBS[key] = _POOL.submit(_background, store, batch, context)
     return None
+
+
+def record_shown(
+    store: LearningStore,
+    batch: HistoricalBatch,
+    *,
+    session_active: Callable[[], bool] | None = None,
+) -> None:
+    """Issue only what the display shows, straight after a result is saved. ``record_next``
+    still runs after the slower checks and adds the other models."""
+    if (session_active is not None and not session_active()) or not store.preview_mode():
+        return
+    match_results(store)
+    initialize(store)
+    context, reason = _context(store, batch)
+    both = store.preview_view() == "both"
+    if reason and both:
+        record_failure(store, reason, key=_V4_FAILURE_KEY)
+    # "both" shows the per-category models too; v4 follows straight after, below.
+    per_category = both or store.preview_view() == "per_category"
+    if not reason and per_category:
+        reason = live_bayesian.record(store, batch, context, batch.collected_at + MAX_AGE)
+        for name, model_id in _newest_versions(store).items():
+            if name in CATEGORY_PICKS.values():
+                reason = _record(store, batch, context, model_id) or reason
+    elif not reason:
+        reason = _record(store, batch, context, MODEL_ID)
+    if reason:
+        record_failure(store, reason)
+    else:
+        _clear_failure(store)
+    if context is not None:
+        # The model not on show comes next (about 0.2 s), not after the slow checks, so
+        # Bayesian and Selected Features v4 are always ready together. Its reason stays
+        # out of the shown view's status; ``record_next`` tries it again if needed.
+        try:
+            if per_category:
+                shown = _record(store, batch, context, MODEL_ID)
+                if both:
+                    _v4_outcome(store, shown)
+            else:
+                live_bayesian.record(store, batch, context, batch.collected_at + MAX_AGE)
+        except Exception:
+            _LOG.exception("Early estimate for the model not on show unavailable")
 
 
 def wait_for_background(store: LearningStore, timeout=40) -> None:
@@ -359,6 +458,50 @@ def wrong_streaks(rows: list[dict], target: str) -> dict:
     )
 
 
+def track_record(rows: list[dict], target: str) -> dict:
+    """Share right beside the best constant guess, with winning and losing runs."""
+    flipped = [{**row, f"{target}_correct": not row[f"{target}_correct"]} for row in rows]
+    wins, losses = wrong_streaks(flipped, target), wrong_streaks(rows, target)
+    correct = sum(bool(row[f"{target}_correct"]) for row in rows)
+    return dict(
+        evaluated=len(rows),
+        correct=correct,
+        accuracy=correct / len(rows) if rows else None,
+        chance=float(max(REFERENCE[target])),
+        longest_win=wins["maximum"],
+        current_win=wins["current"],
+        longest_loss=losses["maximum"],
+        current_loss=losses["current"],
+    )
+
+
+def _combine(rows: dict[str, dict]) -> dict:
+    """One row from each category's own model, all for the same period."""
+    result = dict(rows["number"])
+    for target in ("colour", "size"):
+        for key in (
+            f"predicted_{target}",
+            f"{target}_probabilities",
+            f"actual_{target}",
+            f"{target}_correct",
+        ):
+            result[key] = rows[target][key]
+    result["estimated_at"] = max(row["estimated_at"] for row in rows.values())
+    result["expires_at"] = min(row["expires_at"] for row in rows.values())
+    return result
+
+
+def _family_title(name: str) -> str:
+    return live_bayesian.TITLE if name == live_bayesian.NAME else family_of(name).title
+
+
+def _title(model_id: str) -> str:
+    if model_id == live_bayesian.NAME:
+        return live_bayesian.TITLE
+    name, _, version = model_id.rpartition("-v")
+    return f"{family_of(name).title} v{version}"
+
+
 def _public(row: dict) -> dict:
     actual = row.get("actual_number") is not None
     probabilities = {}
@@ -398,7 +541,52 @@ def _public(row: dict) -> dict:
     )
 
 
-def read_snapshot(store: LearningStore, latest: str | None, *, source_id=None) -> dict:
+_COMPUTE = object()  # No comparison handed in: work it out.
+
+
+def read_snapshot(
+    store: LearningStore,
+    latest: str | None,
+    *,
+    source_id=None,
+    session_active: Callable[[str], bool] | None = None,
+) -> dict:
+    """``session_active``, if given, is called with the preview's own source id;
+    a stopped or interrupted session makes an otherwise unexpired estimate
+    read as expired, so the dashboard clears it through the same "ready" vs
+    "expired" state it already displays. Optional, defaults to always-active.
+
+    In the "both" view the result is the Selected Features v4 payload, so a reader
+    that knows one model still works, with each model's own payload under ``panes``."""
+    view = store.preview_view()
+    options = dict(source_id=source_id, session_active=session_active)
+    if view != "both":
+        return _read_view(store, latest, view, failure_key=_FAILURE_KEY, **options)
+    first = _read_view(
+        store, latest, "selected_features", failure_key=_V4_FAILURE_KEY, **options
+    )
+    shared = first["comparison"] if first["comparison"] is not None else _COMPUTE
+    second = _read_view(
+        store, latest, "per_category", failure_key=_FAILURE_KEY, comparison=shared, **options
+    )
+    return {
+        **first,
+        "view": "both",
+        "panes": {"selected_features": first, "per_category": second},
+    }
+
+
+def _read_view(
+    store: LearningStore,
+    latest: str | None,
+    view: str,
+    *,
+    source_id,
+    session_active,
+    failure_key: str,
+    comparison=_COMPUTE,
+) -> dict:
+    """One model's payload: ``view`` is "selected_features" or "per_category"."""
     payload = dict(
         mode="research_preview",
         model_name=MODEL_NAME,
@@ -417,7 +605,17 @@ def read_snapshot(store: LearningStore, latest: str | None, *, source_id=None) -
         results=[],
         last_result=None,
         wrong_streaks={key: wrong_streaks([], key) for key in TARGETS},
+        view="selected_features",
+        title=f"{MODEL_NAME} v{MODEL_VERSION}",
+        models={},
+        track={key: track_record([], key) for key in TARGETS},
+        comparison=None,
     )
+    per_category = view == "per_category"
+    if per_category:
+        payload.update(
+            view="per_category", model_name=CATEGORY_NAME, model_version=None, title=CATEGORY_NAME
+        )
     if not store.exists() or latest is None:
         return payload
     with store.reader() as connection:
@@ -442,7 +640,17 @@ def read_snapshot(store: LearningStore, latest: str | None, *, source_id=None) -
         if not origin or (source_id is not None and source_id != origin["source_id"]):
             payload["reason"] = "Waiting for an original result from this paired source."
             return payload
-        if not connection.execute(
+        if per_category:
+            trained = {
+                row[0] for row in connection.execute("SELECT model_name FROM learning_models")
+            }
+            missing = sorted(set(CATEGORY_PICKS.values()) - trained - {live_bayesian.NAME})
+            if missing:
+                payload["reason"] = "Not trained yet: " + ", ".join(
+                    family_of(name).title for name in missing
+                )
+                return payload
+        elif not connection.execute(
             "SELECT 1 FROM learning_models WHERE model_id=?", (MODEL_ID,)
         ).fetchone():
             payload["reason"] = (
@@ -451,22 +659,72 @@ def read_snapshot(store: LearningStore, latest: str | None, *, source_id=None) -
             return payload
         if not _exists(connection):
             return payload
+        payload["comparison"] = (
+            method_comparison.compare(
+                connection,
+                str(store.repository.path),
+                origin["source_id"],
+                origin["game_id"],
+                latest,
+            )
+            if comparison is _COMPUTE
+            else comparison
+        )
         failure = connection.execute(
-            "SELECT value FROM learning_meta WHERE key=?", (_FAILURE_KEY,)
+            "SELECT value FROM learning_meta WHERE key=?", (failure_key,)
         ).fetchone()
+        picked = CATEGORY_PICKS if per_category else {}
+        names = sorted(set(picked.values())) or ["selected_features"]
+        condition = (
+            f"m.model_name IN ({','.join('?' for _ in names)})" if picked else "p.model_id=?"
+        )
         rows = [
             dict(row)
             for row in connection.execute(
-                "SELECT p.id, p.period_id, p.after_period, p.estimated_at, p.expires_at, "
+                "SELECT p.id, p.model_id, m.model_name, p.period_id, p.after_period, "
+                "p.estimated_at, p.expires_at, "
                 "p.predicted_number, p.predicted_size, p.predicted_colour, p.number_probabilities, "
                 "p.size_probabilities, p.colour_probabilities, r.* "
-                "FROM preview_forecasts p LEFT JOIN preview_outcomes r "
-                "ON r.prediction_id=p.id WHERE p.source_id=? AND p.game_id=? AND p.model_id=? "
+                "FROM preview_forecasts p JOIN learning_models m ON m.model_id=p.model_id "
+                "LEFT JOIN preview_outcomes r "
+                f"ON r.prediction_id=p.id WHERE p.source_id=? AND p.game_id=? AND {condition} "
                 "ORDER BY LENGTH(p.period_id), p.period_id, p.id",
-                (origin["source_id"], origin["game_id"], MODEL_ID),
+                (origin["source_id"], origin["game_id"], *(names if picked else [MODEL_ID])),
             )
         ]
+        if live_bayesian.NAME in names:
+            rows += live_bayesian.rows(connection, origin["source_id"], origin["game_id"])
         rows.sort(key=lambda row: (int(row["period_id"]), row["id"]))
+        # Each category is scored on its own model's rows, across that model's versions.
+        # If two versions predicted one period, only the first forecast counts.
+        chosen = {key: rows for key in TARGETS}
+        if picked:
+            first: dict[tuple, dict] = {}
+            for row in rows:
+                first.setdefault((row["model_name"], row["period_id"]), row)
+            chosen = {
+                key: [row for (name, _), row in first.items() if name == picked[key]]
+                for key in TARGETS
+            }
+            periods = {key: {row["period_id"]: row for row in chosen[key]} for key in TARGETS}
+            rows = [
+                _combine({key: periods[key][period] for key in TARGETS})
+                for period in periods["number"]
+                if all(period in periods[key] for key in TARGETS)
+            ]
+            payload["models"] = {
+                key: _title(chosen[key][-1]["model_id"])
+                if chosen[key]
+                else _family_title(picked[key])
+                for key in TARGETS
+            }
+            payload["title"] = " · ".join(
+                f"{key.title()}: {payload['models'][key]}" for key in ("colour", "size", "number")
+            )
+        scored = {
+            key: [row for row in chosen[key] if row["actual_number"] is not None]
+            for key in TARGETS
+        }
         current = next(
             (
                 row
@@ -480,7 +738,8 @@ def read_snapshot(store: LearningStore, latest: str | None, *, source_id=None) -
         resolved = [row for row in rows if row["actual_number"] is not None]
         payload["results"] = [_public(row) for row in reversed(rows[-10:])]
         payload["last_result"] = _public(resolved[-1]) if resolved else None
-        payload["wrong_streaks"] = {key: wrong_streaks(resolved, key) for key in TARGETS}
+        payload["wrong_streaks"] = {key: wrong_streaks(scored[key], key) for key in TARGETS}
+        payload["track"] = {key: track_record(scored[key], key) for key in TARGETS}
         if current:
             payload.update(
                 {
@@ -490,13 +749,18 @@ def read_snapshot(store: LearningStore, latest: str | None, *, source_id=None) -
                 }
             )
             payload["snapshot_id"] = current["id"]
-            active = datetime.fromisoformat(current["expires_at"]) > datetime.now(UTC)
-            payload["state"] = "ready" if active else "expired"
-            payload["reason"] = (
-                "Waiting for the matching original result."
-                if active
-                else "Estimate expired · awaiting a fresh original result."
-            )
         elif failure:
             payload["reason"] = failure[0]
-        return payload
+    # The session check opens its own connection, so it waits until this read has ended:
+    # inside it, a committing writer would wait on this read and this read on the writer.
+    if current:
+        active = datetime.fromisoformat(current["expires_at"]) > datetime.now(UTC) and (
+            session_active is None or session_active(origin["source_id"])
+        )
+        payload["state"] = "ready" if active else "expired"
+        payload["reason"] = (
+            "Waiting for the matching original result."
+            if active
+            else "Estimate expired · awaiting a fresh original result."
+        )
+    return payload

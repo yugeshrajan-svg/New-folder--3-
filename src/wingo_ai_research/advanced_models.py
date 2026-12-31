@@ -486,14 +486,20 @@ def _context_codes(inputs: Inputs) -> list[np.ndarray]:
 
 def fit_bayesian(rounds: Rounds, settings: dict, level: int) -> dict:
     """Dirichlet prior on each table; tables are weighted by how well they predicted the data."""
+    rows = recent(rounds, settings, level)
+    return bayesian_state(_context_codes(rows.inputs), rows.outcomes.numbers, settings)
+
+
+def bayesian_state(contexts: list[np.ndarray], numbers: np.ndarray, settings: dict) -> dict:
+    """The fitted tables for rounds given as situation codes and their outcomes."""
     from scipy.special import gammaln
 
-    rows, prior = recent(rounds, settings, level), settings["strength"] / NUMBERS
+    prior = settings["strength"] / NUMBERS
     tables, evidence = [], []
-    for codes, (_, _, size, count) in zip(_context_codes(rows.inputs), _CONTEXTS, strict=True):
+    for codes, (_, _, size, count) in zip(contexts, _CONTEXTS, strict=True):
         known = codes >= 0
         counts = np.bincount(
-            codes[known] * NUMBERS + rows.outcomes.numbers[known],
+            codes[known] * NUMBERS + numbers[known],
             minlength=size**count * NUMBERS,
         ).reshape(-1, NUMBERS)
         totals = counts.sum(axis=1)

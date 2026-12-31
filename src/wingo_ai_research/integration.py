@@ -6,7 +6,7 @@ import hashlib
 import json
 import logging
 import sqlite3
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, replace
 from datetime import datetime
 from itertools import islice
@@ -63,14 +63,30 @@ def source_identifier(namespace: str, scope: str) -> str:
 
 
 class HistoryReceiver:
-    """Single intake path for authorized, completed results from local adapters."""
+    """Single intake path for authorized, completed results from local adapters.
 
-    def __init__(self, repository: HistoryRepository, authorization: SourceAuthorization):
+    ``session_gate``, if given, is called with no arguments before anything
+    else on every ``receive()``; a stopped research session returning False
+    rejects the batch outright, before any row is parsed or written. It is
+    optional and defaults to always-allowed, so every existing caller that
+    constructs a ``HistoryReceiver`` for something other than a live, session-
+    tracked collection (a CSV import, ``collect()``'s generic adapters) is
+    completely unaffected.
+    """
+
+    def __init__(
+        self,
+        repository: HistoryRepository,
+        authorization: SourceAuthorization,
+        *,
+        session_gate: Callable[[], bool] | None = None,
+    ):
         if authorization.authorized is not True:
             raise PermissionError("Confirm that you may collect this history first.")
         self.repository = repository
         self.authorization = authorization
         self.service = ImportService(repository)
+        self._session_gate = session_gate
         self._status_lock = Lock()
         self._prediction_lock = Lock()
         self._status_revision: tuple[int, tuple[int, int]] | None = None
@@ -181,6 +197,18 @@ class HistoryReceiver:
                     row[key] = value
             yield row
 
+    def _show_next(self, identity: HistoricalBatch) -> None:
+        """Predict the next round first, so the display does not wait for the checks."""
+        from .research_preview import record_shown
+
+        try:
+            record_shown(
+                SelfLearning(self.repository).store, identity, session_active=self._session_gate
+            )
+        except Exception:
+            # The same forecast is tried again after the checks, which reports the reason.
+            _LOG.exception("Could not prepare the early research preview")
+
     def receive(
         self,
         batch: HistoryBatch,
@@ -189,6 +217,10 @@ class HistoryReceiver:
         desktop_schedules: bool = False,
     ) -> ImportOutcome:
         """Save valid rows and refresh derived history. Desktop callers schedule through the UI."""
+        if self._session_gate is not None and not self._session_gate():
+            raise PermissionError(
+                "The research session is stopped; new collection is not accepted."
+            )
         try:
             source = self.authorization
             if batch.game_id is not None and batch.game_id != source.game_id:
@@ -231,6 +263,7 @@ class HistoryReceiver:
                 source_name=source.name,
                 allow_partial=True,
                 historical_batch=replace(identity, invalid_rows=report.invalid_rows),
+                after_save=lambda: self._show_next(identity),
             )
         except BatchIdentityConflict:
             self.record_error("identity")
@@ -266,7 +299,9 @@ class HistoryReceiver:
             and (outcome.learning_update.verification or {}).get("verified")
         ):
             try:
-                record_next(SelfLearning(self.repository), identity)
+                record_next(
+                    SelfLearning(self.repository), identity, session_active=self._session_gate
+                )
             except Exception:
                 # A model failure must not cause Chrome to resubmit a committed batch.
                 _LOG.exception("Could not prepare the next research estimate")
@@ -275,7 +310,7 @@ class HistoryReceiver:
         # Preview is independent of champion qualification and validation evidence.
         preview_store = None
         try:
-            from .research_preview import match_results, record_failure
+            from .research_preview import match_results, record_round_failure
             from .research_preview import record_next as record_preview
 
             preview_store = SelfLearning(self.repository).store
@@ -285,7 +320,7 @@ class HistoryReceiver:
                 and not outcome.replayed
                 and preview_store.preview_mode()
             ):
-                reason = record_preview(preview_store, identity)
+                reason = record_preview(preview_store, identity, session_active=self._session_gate)
                 if reason:
                     outcome = replace(
                         outcome,
@@ -295,7 +330,9 @@ class HistoryReceiver:
             _LOG.exception("Could not update the prospective research preview")
             if preview_store is not None:
                 try:
-                    record_failure(preview_store, f"Research inference unavailable: {exc}")
+                    record_round_failure(
+                        preview_store, f"Research inference unavailable: {exc}"
+                    )
                 except Exception:
                     _LOG.exception("Could not persist the research inference failure")
             outcome = replace(

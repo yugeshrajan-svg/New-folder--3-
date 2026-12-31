@@ -13,8 +13,8 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 from ..learning_report import model_title
 from ..prediction_view import prediction_payload, waiting_reason
 from ..round_estimates import next_period
-from .prediction_cards import PredictionCards
-from .preview_details import PreviewModeControl
+from .prediction_cards import ModelCards, PredictionCards
+from .preview_details import PANE_TITLES, PreviewModeControl
 
 if TYPE_CHECKING:
     from ..domain import ResultRecord
@@ -73,7 +73,7 @@ def estimate_text(snapshot: FloatingSnapshot) -> EstimateText:
         return EstimateText(
             str(number) if number is not None else "Waiting",
             preview.get("period_id") or "—",
-            "Selected Features v4 · Unvalidated Research Preview",
+            f"{preview.get('title', 'Research Preview')} · Unvalidated Research Preview",
             preview.get("reason", "Waiting for a fresh original result."),
         )
     latest = snapshot.latest_result
@@ -149,17 +149,27 @@ class RoundSummary(QWidget):
     def __init__(self):
         super().__init__()
         self._latest = None
+        self._records: tuple[ResultRecord, ...] = ()
+        self._dark = True
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(8)
         self.mode_control = PreviewModeControl()
         layout.addWidget(self.mode_control)
+        # In the "both" view each model's cards sit under that model's name.
+        self.first_title = label(PANE_TITLES["selected_features"], "eyebrow")
+        self.first_title.hide()
+        layout.addWidget(self.first_title)
         self.predictions = PredictionCards()
         self.predictions.expired.connect(self.clear_estimate)
         layout.addWidget(self.predictions)
         self.estimate = self.predictions.values["number"]
         self.explanation = label("Reading saved rounds…", "muted")
         layout.addWidget(self.explanation)
+        # Below the first model's status line, so that line reads as the first model's.
+        self.second = ModelCards(style="eyebrow", status_style="muted")
+        self.second.hide()
+        layout.addWidget(self.second)
         self.context = QWidget()
         context = QHBoxLayout(self.context)
         context.setContentsMargins(0, 0, 0, 0)
@@ -199,11 +209,12 @@ class RoundSummary(QWidget):
         if latest != self._latest:
             self._latest = latest
             self.predictions.clear(latest)
-        self.numbers.display(records)
+        self._records = tuple(records)
+        self.numbers.display(records, self._dark)
         if records:
             row = records[0]
             self.number.setText(str(row.number))
-            self.number.setStyleSheet(f"color: {result_colours(row.colour)[0]};")
+            self.number.setStyleSheet(f"color: {result_colours(row.colour, self._dark)[0]};")
             self.labels.setText(f"{row.size.title()}  ·  {row.colour.title().replace('+', ' + ')}")
             self.period.setText(f"Period  {row.period_id}")
         else:
@@ -219,10 +230,17 @@ class RoundSummary(QWidget):
     def show_estimate(self, snapshot: FloatingSnapshot) -> None:
         view = estimate_text(snapshot)
         self._latest = snapshot.latest_result.period_id if snapshot.latest_result else None
-        self.mode_control.sync(snapshot.preview_mode)
+        self.mode_control.sync(snapshot.preview.get("view", snapshot.preview_mode))
         self.context.setVisible(not snapshot.preview_mode)
+        panes = snapshot.preview.get("panes") if snapshot.preview_mode else None
+        self.first_title.setVisible(bool(panes))
+        self.second.setVisible(bool(panes))
+        if panes:
+            self.second.display(PANE_TITLES["per_category"], panes["per_category"])
         if snapshot.preview_mode:
-            self.predictions.display_payload(snapshot.preview)
+            self.predictions.display_payload(
+                panes["selected_features"] if panes else snapshot.preview
+            )
             self.explanation.setText(f"{view.model} · {view.status}")
             return
         self.predictions.display_champion(snapshot)
@@ -234,8 +252,16 @@ class RoundSummary(QWidget):
         self.estimate.setToolTip(f"Period {view.period}\n{view.model}\n{WARNING}")
         self.explanation.setToolTip(self.estimate.toolTip())
 
+    def set_theme(self, dark: bool) -> None:
+        self._dark = dark
+        self.predictions.set_theme(dark)
+        self.second.set_theme(dark)
+        self.numbers.display(self._records, dark)
+        if self._records:
+            self.number.setStyleSheet(f"color: {result_colours(self._records[0].colour, dark)[0]};")
+
     def clear_estimate(self):
-        if self.mode_control.choice.currentIndex() == 1 and self.predictions._payload is not None:
+        if self.mode_control.choice.currentIndex() > 0 and self.predictions._payload is not None:
             self.explanation.setText(
                 "Research Preview · Last stored estimate shown during delayed refresh or expiry."
             )

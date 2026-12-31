@@ -40,6 +40,7 @@ let privateOutbox;
 let requestInFlight;
 let delivery;
 let deliveryRequested;
+let deliveryPreview = null;
 let reconnecting;
 let lastPopupReconnect = 0;
 let panelRefresh;
@@ -151,10 +152,10 @@ function permanent(error) {
   return !(error instanceof ReceiverError) ||
     (error.code >= 400 && error.code < 500 && ![408, 429].includes(error.code));
 }
-async function request(session, path, payload) {
+async function request(session, path, payload, tracked = true) {
   const controller = new AbortController();
   const deadline = AbortSignal.timeout(REQUEST_TIMEOUT);
-  requestInFlight = {controller, id: session.id};
+  if (tracked) requestInFlight = {controller, id: session.id};
   try {
     let response;
     try {
@@ -184,6 +185,8 @@ async function request(session, path, payload) {
 function nonnegative(value) {
   return Number.isSafeInteger(value) && value >= 0 ? value : null;
 }
+
+const CATEGORY_NAME = "One model per category";
 
 function previewProjection(raw, period) {
   const targets = ["colour", "size", "number"];
@@ -217,8 +220,22 @@ function previewProjection(raw, period) {
       .map(key => [key, typeof row[key] === "number" && Number.isFinite(row[key]) && row[key] >= 0
         ? row[key] : null]));
   }
+  const perCategory = raw.model_name === CATEGORY_NAME;
+  const count = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
+  const models = {}, track = {};
+  for (const target of targets) {
+    const name = raw.models?.[target], row = raw.track?.[target];
+    if (perCategory && typeof name === "string" && /^[A-Za-z0-9 .()+\/-]{1,60}$/.test(name)) {
+      models[target] = name;
+    }
+    track[target] = {accuracy: probability(row?.accuracy), chance: probability(row?.chance),
+      evaluated: count(row?.evaluated), current_win: count(row?.current_win),
+      longest_win: count(row?.longest_win), current_loss: count(row?.current_loss),
+      longest_loss: count(row?.longest_loss)};
+  }
   const projection = {mode: "research_preview", validation: "unvalidated_research",
-    model_name: "Selected Features", model_version: 4,
+    model_name: perCategory ? CATEGORY_NAME : "Selected Features",
+    model_version: perCategory ? null : 4, models, track,
     notice: "Research Preview · Unvalidated model estimates", period_id: period,
     after_period: period ? (BigInt(period) - 1n).toString().padStart(period.length, "0") : null,
     number: null, colour: null, size: null, probabilities: {}, state: "waiting", expires_at: null,
@@ -244,16 +261,32 @@ function previewProjection(raw, period) {
   return projection;
 }
 
+const PANE_TITLES = {selected_features: "Selected Features v4", per_category: "Bayesian + number"};
+
+function knownPreview(raw) {
+  const known = raw?.model_name === "Selected Features" ? raw.model_version === 4
+    : raw?.model_name === CATEGORY_NAME;
+  return raw?.mode === "research_preview" && known && raw.validation === "unvalidated_research";
+}
+
 function panelPrediction(raw, latest) {
   let period = null;
   if (typeof latest === "string" && /^\d{1,64}$/.test(latest)) {
     const next = (BigInt(latest) + 1n).toString().padStart(latest.length, "0");
     if (next.length <= 64) period = next;
   }
-  if (raw?.mode === "research_preview" && raw.model_name === "Selected Features" &&
-      raw.model_version === 4 && raw.validation === "unvalidated_research") {
-    return previewProjection(raw, period);
+  // "Both research models": each pane is one model's own payload; both must check out,
+  // or the panel falls back to the single v4 payload the top level always carries.
+  // A stored projection carries the second pane as ``second`` and is projected again here.
+  const panes = raw?.view === "both" ? raw.panes
+    : raw?.second ? {selected_features: raw, per_category: raw.second} : null;
+  const first = panes?.selected_features, second = panes?.per_category;
+  if (knownPreview(first) && first.model_name === "Selected Features" &&
+      knownPreview(second) && second.model_name === CATEGORY_NAME) {
+    return {...previewProjection(first, period), pane_title: PANE_TITLES.selected_features,
+      second: {...previewProjection(second, period), pane_title: PANE_TITLES.per_category}};
   }
+  if (knownPreview(raw)) return previewProjection(raw, period);
   const waiting = {period_id: period, number: null, colour: null, size: null,
     expires_at: null, state: "waiting", reason: raw?.state === "waiting" &&
       typeof raw.reason === "string" ? raw.reason.slice(0, 180)
@@ -368,8 +401,8 @@ function layoutDiagnostics(raw) {
   }
   return diagnostics;
 }
-async function health(session) {
-  const data = await request(session, "/health", {version: 1});
+async function health(session, tracked = true) {
+  const data = await request(session, "/health", {version: 1}, tracked);
   if (data?.running !== true ||
       (data.protocol_version !== undefined && data.protocol_version !== 1)) {
     throw new ReceiverError("The desktop collection listener is not ready.", 400);
@@ -411,9 +444,25 @@ async function checkPairing(session) {
     connection: "Connected", error: "", retryAfter: 0});
 }
 
+// The receiver has the next prediction before it finishes checking a batch. Read it meanwhile;
+// any problem is left to the delivery itself.
+async function previewDuringDelivery(session) {
+  deliveryPreview ??= health(session, false).then(async pairing => {
+    if (pairing.game === session.game && pairing.source === session.source &&
+        pairing.version === session.version) {
+      await updateSession(session.id, {database: pairing.database, prediction: pairing.prediction});
+    }
+  }).catch(() => {}).finally(() => { deliveryPreview = null; });
+  await deliveryPreview;
+  return getSession();
+}
+
 async function freshPanelSession(session) {
+  if (session?.running && session.scope && delivery && session.connection === "Connected") {
+    return previewDuringDelivery(session);
+  }
   if (!session?.running || !session.scope || delivery || requestInFlight ||
-      Date.now() - session.checkedAt < 2000) return session;
+      Date.now() - session.checkedAt < 900) return session;
   panelRefresh ??= checkPairing(session).catch(async error => {
     if (permanent(error)) await stopSession("Collection stopped", {id: session.id, error: error.message});
     else await updateSession(session.id, {connection: "Retrying", prediction: null,

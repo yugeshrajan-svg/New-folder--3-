@@ -1,0 +1,540 @@
+{
+  "generated_at": "2026-12-21T09:54:42+00:00",
+  "production_database": "C:\\Users\\yuges\\AppData\\Local\\WinGo AI Research\\history.sqlite3",
+  "total_records": 2214,
+  "audit": {
+    "confirmed_defects": {
+      "conflicting_period_ids": [],
+      "numeric_aliases": [],
+      "integrity_check": [
+        "ok"
+      ],
+      "foreign_key_violations": 0
+    },
+    "flags": {
+      "duplicate_rows_within_file": 0,
+      "missing_periods": 3161,
+      "missing_ranges": [
+        {
+          "start": "20261218100052058",
+          "end": "20261218100052088",
+          "count": 31
+        },
+        {
+          "start": "20261218100052164",
+          "end": "20261218100052260",
+          "count": 97
+        },
+        {
+          "start": "20261218100052285",
+          "end": "20261218100052399",
+          "count": 115
+        },
+        {
+          "start": "20261218100052416",
+          "end": "20261218100052416",
+          "count": 1
+        },
+        {
+          "start": "20261218100052442",
+          "end": "20261218100052618",
+          "count": 177
+        },
+        {
+          "start": "20261218100052632",
+          "end": "20261218100052658",
+          "count": 27
+        },
+        {
+          "start": "20261218100052670",
+          "end": "20261218100052691",
+          "count": 22
+        },
+        {
+          "start": "20261218100052710",
+          "end": "20261218100052713",
+          "count": 4
+        },
+        {
+          "start": "20261218100052734",
+          "end": "20261218100052758",
+          "count": 25
+        },
+        {
+          "start": "20261218100052779",
+          "end": "20261218100052787",
+          "count": 9
+        },
+        {
+          "start": "20261218100052831",
+          "end": "20261218100052837",
+          "count": 7
+        },
+        {
+          "start": "20261218100052851",
+          "end": "20261218100052857",
+          "count": 7
+        },
+        {
+          "start": "20261218100052879",
+          "end": "20261218100052879",
+          "count": 1
+        },
+        {
+          "start": "20261219100050021",
+          "end": "20261219100050023",
+          "count": 3
+        },
+        {
+          "start": "20261219100050040",
+          "end": "20261219100050040",
+          "count": 1
+        },
+        {
+          "start": "20261219100050190",
+          "end": "20261219100050190",
+          "count": 1
+        },
+        {
+          "start": "20261219100050254",
+          "end": "20261219100050269",
+          "count": 16
+        },
+        {
+          "start": "20261219100050294",
+          "end": "20261219100050302",
+          "count": 9
+        },
+        {
+          "start": "20261219100050314",
+          "end": "20261219100050315",
+          "count": 2
+        },
+        {
+          "start": "20261219100050330",
+          "end": "20261219100050334",
+          "count": 5
+        },
+        {
+          "start": "20261219100050353",
+          "end": "20261219100050370",
+          "count": 18
+        },
+        {
+          "start": "20261219100050381",
+          "end": "20261219100050409",
+          "count": 29
+        },
+        {
+          "start": "20261219100050423",
+          "end": "20261219100050425",
+          "count": 3
+        },
+        {
+          "start": "20261219100050436",
+          "end": "20261219100050459",
+          "count": 24
+        },
+        {
+          "start": "20261219100050470",
+          "end": "20261219100050488",
+          "count": 19
+        },
+        {
+          "start": "20261219100050501",
+          "end": "20261219100050512",
+          "count": 12
+        },
+        {
+          "start": "20261219100050529",
+          "end": "20261219100050548",
+          "count": 20
+        },
+        {
+          "start": "20261219100050559",
+          "end": "20261219100050565",
+          "count": 7
+        },
+        {
+          "start": "20261219100050576",
+          "end": "20261219100050578",
+          "count": 3
+        },
+        {
+          "start": "20261219100050589",
+          "end": "20261219100050599",
+          "count": 11
+        },
+        {
+          "start": "20261219100050619",
+          "end": "20261219100050619",
+          "count": 1
+        },
+        {
+          "start": "20261219100050649",
+          "end": "20261219100050654",
+          "count": 6
+        },
+        {
+          "start": "20261219100050701",
+          "end": "20261219100050734",
+          "count": 34
+        },
+        {
+          "start": "20261219100050773",
+          "end": "20261219100050782",
+          "count": 10
+        },
+        {
+          "start": "20261219100050899",
+          "end": "20261219100050915",
+          "count": 17
+        },
+        {
+          "start": "20261219100050926",
+          "end": "20261219100050932",
+          "count": 7
+        },
+        {
+          "start": "20261219100050947",
+          "end": "20261219100051519",
+          "count": 573
+        },
+        {
+          "start": "20261219100051530",
+          "end": "20261219100051538",
+          "count": 9
+        },
+        {
+          "start": "20261219100051549",
+          "end": "20261219100051549",
+          "count": 1
+        },
+        {
+          "start": "20261219100051569",
+          "end": "20261219100051588",
+          "count": 20
+        },
+        {
+          "start": "20261219100051599",
+          "end": "20261219100051608",
+          "count": 10
+        },
+        {
+          "start": "20261219100051619",
+          "end": "20261219100051628",
+          "count": 10
+        },
+        {
+          "start": "20261219100051639",
+          "end": "20261219100051648",
+          "count": 10
+        },
+        {
+          "start": "20261219100051659",
+          "end": "20261219100051668",
+          "count": 10
+        },
+        {
+          "start": "20261219100051679",
+          "end": "20261219100051698",
+          "count": 20
+        },
+        {
+          "start": "20261219100051735",
+          "end": "20261219100051747",
+          "count": 13
+        },
+        {
+          "start": "20261219100051759",
+          "end": "20261219100051761",
+          "count": 3
+        },
+        {
+          "start": "20261219100051808",
+          "end": "20261219100051888",
+          "count": 81
+        },
+        {
+          "start": "20261219100051901",
+          "end": "20261219100051999",
+          "count": 99
+        },
+        {
+          "start": "20261219100052017",
+          "end": "20261219100052027",
+          "count": 11
+        },
+        {
+          "start": "20261219100052038",
+          "end": "20261219100052056",
+          "count": 19
+        },
+        {
+          "start": "20261219100052075",
+          "end": "20261219100052121",
+          "count": 47
+        },
+        {
+          "start": "20261219100052331",
+          "end": "20261219100052606",
+          "count": 276
+        },
+        {
+          "start": "20261219100052650",
+          "end": "20261219100052708",
+          "count": 59
+        },
+        {
+          "start": "20261219100052727",
+          "end": "20261219100052727",
+          "count": 1
+        },
+        {
+          "start": "20261219100052733",
+          "end": "20261219100052751",
+          "count": 19
+        },
+        {
+          "start": "20261219100052785",
+          "end": "20261219100052789",
+          "count": 5
+        },
+        {
+          "start": "20261219100052813",
+          "end": "20261219100052815",
+          "count": 3
+        },
+        {
+          "start": "20261219100052875",
+          "end": "20261219100052878",
+          "count": 4
+        },
+        {
+          "start": "20261220100050002",
+          "end": "20261220100050028",
+          "count": 27
+        },
+        {
+          "start": "20261220100050070",
+          "end": "20261220100050082",
+          "count": 13
+        },
+        {
+          "start": "20261220100050116",
+          "end": "20261220100050117",
+          "count": 2
+        },
+        {
+          "start": "20261220100050141",
+          "end": "20261220100050414",
+          "count": 274
+        },
+        {
+          "start": "20261220100050551",
+          "end": "20261220100050551",
+          "count": 1
+        },
+        {
+          "start": "20261220100050625",
+          "end": "20261220100051032",
+          "count": 408
+        },
+        {
+          "start": "20261220100051045",
+          "end": "20261220100051108",
+          "count": 64
+        },
+        {
+          "start": "20261220100051125",
+          "end": "20261220100051372",
+          "count": 248
+        },
+        {
+          "start": "20261220100051411",
+          "end": "20261220100051445",
+          "count": 35
+        },
+        {
+          "start": "20261220100051479",
+          "end": "20261220100051483",
+          "count": 5
+        }
+      ],
+      "unquantified_boundaries": 2
+    },
+    "total_records": 2214,
+    "unique_period_ids": 2214
+  },
+  "quarantine": {
+    "ruleset_version": "v1-conflicts-only",
+    "total_periods": 2214,
+    "quarantined_count": 0,
+    "quarantined_periods": [],
+    "note": "Computed, not yet applied to the production database (requires approval)."
+  },
+  "reconciliation": {
+    "Historical simulation": {
+      "total_rows": 13066,
+      "flagged_rows": 5121,
+      "comparable_rows": 7945,
+      "unique_flag_counts": {
+        "archived_inputs_differs": 5121,
+        "timing": 4176
+      },
+      "flag_co_occurrence": {
+        "archived_inputs_differs & timing": 4176
+      },
+      "archived_inputs_differs_breakdown": {
+        "value_mismatch": 5121
+      },
+      "differs_root_cause": {
+        "warmup_extension": 325,
+        "context_retraction": 4796
+      }
+    },
+    "Live preview ledger (unvalidated)": {
+      "total_rows": 4190,
+      "flagged_rows": 1267,
+      "comparable_rows": 2923,
+      "unique_flag_counts": {
+        "timing": 945,
+        "archived_inputs_differs": 322,
+        "issued_before_checkpoint": 132
+      },
+      "flag_co_occurrence": {
+        "archived_inputs_differs & issued_before_checkpoint": 132
+      },
+      "archived_inputs_differs_breakdown": {
+        "value_mismatch": 322
+      },
+      "differs_root_cause": {
+        "context_retraction": 322
+      }
+    }
+  },
+  "cross_check": {
+    "sql_grouped": {
+      "reproduced": 7945,
+      "unverifiable": 0,
+      "differs": 5121
+    },
+    "per_row": {
+      "reproduced": 7945,
+      "unverifiable": 0,
+      "differs": 5121
+    },
+    "agrees": true
+  },
+  "continuous_sequences": {
+    "count": 72,
+    "total_rounds": 2214,
+    "min_length": 1,
+    "max_length": 209
+  },
+  "model_preservation": {
+    "base_families": [
+      "equal_chances",
+      "frequency",
+      "markov_1",
+      "markov_2",
+      "selected_features",
+      "size_pattern"
+    ],
+    "advanced_families": [
+      "bayesian",
+      "catboost",
+      "extra_trees",
+      "gradient_boosting",
+      "gru",
+      "lightgbm",
+      "logistic_regression",
+      "lstm",
+      "online",
+      "random_forest",
+      "stacking_ensemble",
+      "weighted_ensemble",
+      "xgboost"
+    ],
+    "total_families": 19,
+    "feature_count": 618,
+    "feature_catalogue_version": "cc3566017263e89f",
+    "stored_checkpoints": 67,
+    "selected_features_v4_sha256": "388254e22b436724373e8f5bd95c29d7f50e62ba4801317eb0d9b437c6aecff2"
+  },
+  "feature_window_training_records": {
+    "note": "A feature with lookback window W is blank (NaN) for the first W rows of each continuous sequence, so usable training rows shrink as W grows.",
+    "window_sizes": [
+      5,
+      10,
+      20,
+      50,
+      100,
+      500
+    ],
+    "by_window": {
+      "5": {
+        "usable_training_rows": 1865,
+        "segments_long_enough": 68,
+        "segments_total": 72
+      },
+      "10": {
+        "usable_training_rows": 1525,
+        "segments_long_enough": 53,
+        "segments_total": 72
+      },
+      "20": {
+        "usable_training_rows": 1108,
+        "segments_long_enough": 28,
+        "segments_total": 72
+      },
+      "50": {
+        "usable_training_rows": 569,
+        "segments_long_enough": 10,
+        "segments_total": 72
+      },
+      "100": {
+        "usable_training_rows": 235,
+        "segments_long_enough": 5,
+        "segments_total": 72
+      },
+      "500": {
+        "usable_training_rows": 0,
+        "segments_long_enough": 0,
+        "segments_total": 72
+      }
+    }
+  },
+  "regression_suite": {
+    "command": "pytest tests/ -q",
+    "run_at": "2026-12-21T09:58:25Z..2026-12-21T10:21:59Z",
+    "duration_seconds": 1413.71,
+    "total": 793,
+    "passed": 792,
+    "failed": 1,
+    "skipped": 0,
+    "failures": [
+      {
+        "test": "tests/test_research_workflow.py::test_stopping_saves_training_and_the_next_session_continues_it",
+        "assertion": "assert 'failed' == 'finished'",
+        "status": "pre_existing_unrelated",
+        "note": "Reproduces identically (3/3 runs) on an unmodified main checkout with none of this phase's changes applied, confirmed via git stash. Not caused by Phase 2B work; left unmodified per instruction not to weaken assertions or suppress errors. Disclosed, not fixed."
+      }
+    ],
+    "fixed_this_phase": [
+      {
+        "test": "tests/test_monitoring.py::test_ai_dashboard_shows_health_and_refreshes_after_imports_and_training",
+        "root_cause": "Hardcoded tab index 1 for 'Health and reliability'; the 'Add Phases 3-7' commit inserted a 'Model streaks' tab before it, shifting it to index 2. Fixed to locate the tab by title instead of position.",
+        "affects_normal_operation": false
+      }
+    ],
+    "new_tests_added_this_phase": [
+      "tests/test_session_integration.py (5 tests: repeated sessions, window-close vs stop reason, transport interruption/reconnection, crash reclassification)",
+      "tests/test_sessions.py::test_midnight_rollover_does_not_by_itself_make_a_session_stale",
+      "tests/test_collection.py::test_session_gate_rejects_a_batch_before_any_row_is_parsed_or_written",
+      "tests/test_round_estimates.py::test_session_active_gates_new_estimates_and_clears_existing_ones",
+      "tests/test_research_preview.py::test_session_active_gates_preview_estimates_and_clears_existing_ones",
+      "tests/test_quality_reconciliation.py (2 tests: grouped-vs-per-row agreement on a shared feature snapshot)"
+    ]
+  }
+}

@@ -340,11 +340,93 @@ def _outcome(item: dict, expected: np.ndarray) -> str:
     return "reproduced" if same else "differs"
 
 
+# Sub-reasons for FEATURE_OUTCOMES == "differs"/"unverifiable", for root-cause reporting
+# only. Never used to decide a verdict: _outcome() above remains the sole source of truth
+# for whether a snapshot counts as reproduced, so this cannot silently change any result.
+DIAGNOSES = (
+    "no_catalogue_version",
+    "no_archived_digest",
+    "no_archived_values",
+    "archived_values_broken",
+    "shape_mismatch",
+    "digest_mismatch",
+    "value_mismatch",
+    "reproduced",
+)
+
+
+def diagnose(item: dict, expected: np.ndarray) -> str:
+    """Why ``_outcome`` returned what it did, for a human reading a reconciliation report.
+
+    One of ``DIAGNOSES``. Reruns the same steps as ``_outcome`` so the two can
+    never disagree about the verdict, only about how much detail is reported.
+    """
+    if item.get("feature_list") != CATALOGUE_VERSION:
+        return "no_catalogue_version"
+    if not item.get("features_sha256"):
+        return "no_archived_digest"
+    values = _stored_values(item.get("catalogue_values"))
+    if values is None:
+        return "reproduced" if _digest(expected) == item["features_sha256"] else "no_archived_values"
+    if values is _BROKEN:
+        return "archived_values_broken"
+    if values.shape != expected.shape:
+        return "shape_mismatch"
+    if _digest(values) != item["features_sha256"]:
+        return "digest_mismatch"
+    same = np.allclose(values, expected, rtol=1e-9, atol=1e-12, equal_nan=True)
+    return "reproduced" if same else "value_mismatch"
+
+
+DIFFERENCE_KINDS = (
+    "warmup_extension",  # every differing value: archived NaN, rebuilt a real number
+    "context_retraction",  # every differing value: archived a real number, rebuilt NaN
+    "value_revision",  # at least one differing value is non-NaN on both sides
+    "mixed",
+)
+
+
+def kind_of_difference(stored: np.ndarray, expected: np.ndarray) -> str | None:
+    """Classify a "value_mismatch" by its pattern, for root-cause reporting only.
+
+    ``warmup_extension`` means the archived snapshot had fewer completed prior
+    rounds in its unbroken run than the rebuild does now — a later import
+    connected what were two separate runs at prediction time, not a changed
+    value. ``value_revision`` means a position both sides had a real number for
+    changed, which only a corrected/conflicting record could cause. Returns
+    ``None`` when the two arrays do not actually differ (nothing to classify).
+    """
+    stored_nan = np.isnan(stored)
+    expected_nan = np.isnan(expected)
+    differing = ~np.isclose(
+        np.where(stored_nan, 0.0, stored),
+        np.where(expected_nan, 0.0, expected),
+        rtol=1e-9,
+        atol=1e-12,
+    ) | (stored_nan != expected_nan)
+    if not differing.any():
+        return None
+    d_stored_nan = stored_nan[differing]
+    d_expected_nan = expected_nan[differing]
+    only_warmup = bool(np.all(d_stored_nan & ~d_expected_nan))
+    only_retraction = bool(np.all(d_expected_nan & ~d_stored_nan))
+    if only_warmup:
+        return "warmup_extension"
+    if only_retraction:
+        return "context_retraction"
+    if bool(np.all(~d_stored_nan & ~d_expected_nan)):
+        return "value_revision"
+    return "mixed"
+
+
 def feature_checks(
     items: list[dict],
     sequence: SequenceReport,
     imported: dict[str, str],
     values: Callable[[list[int]], dict[int, str]] | None = None,
+    *,
+    diagnostics: list[str] | None = None,
+    difference_kinds: list[str | None] | None = None,
 ) -> list[str]:
     """Rebuild each prediction's 618 inputs and compare them with its archived snapshot.
 
@@ -354,7 +436,9 @@ def feature_checks(
     round added later does not count against it. Without stored values the
     digest of all 618 must match exactly; ``values`` loads the stored values of
     rows whose digest differs, by ``id``, to allow another processor's rounding.
-    Returns one of ``FEATURE_OUTCOMES`` per item.
+    Returns one of ``FEATURE_OUTCOMES`` per item. ``diagnostics``, if given, is
+    filled with one entry per item from ``diagnose()`` — reporting detail only,
+    never a second source of truth for the verdict itself.
     """
     history = _History(sequence, imported)
     plans = []
@@ -370,11 +454,27 @@ def feature_checks(
     for item, plan in zip(items, plans, strict=True):
         if plan is None:
             outcomes.append("unverifiable")
+            if diagnostics is not None:
+                diagnostics.append("no_catalogue_version")
+            if difference_kinds is not None:
+                difference_kinds.append(None)
             continue
         index, states = plan
-        found = {_outcome(item, history.at(index, late)) for late in states}
+        by_state = {late: _outcome(item, history.at(index, late)) for late in states}
+        found = set(by_state.values())
         # One archived snapshot can serve several predictions; the worst outcome counts.
-        outcomes.append(next(outcome for outcome in FEATURE_OUTCOMES[::-1] if outcome in found))
+        chosen = next(outcome for outcome in FEATURE_OUTCOMES[::-1] if outcome in found)
+        outcomes.append(chosen)
+        worst_late = next(late for late, outcome in by_state.items() if outcome == chosen)
+        if diagnostics is not None:
+            diagnostics.append(diagnose(item, history.at(index, worst_late)))
+        if difference_kinds is not None:
+            stored = _stored_values(item.get("catalogue_values"))
+            difference_kinds.append(
+                kind_of_difference(stored, history.at(index, worst_late))
+                if isinstance(stored, np.ndarray)
+                else None
+            )
     recheck = [
         index
         for index, (item, outcome) in enumerate(zip(items, outcomes, strict=True))
@@ -386,8 +486,17 @@ def feature_checks(
             {**items[index], "catalogue_values": stored.get(items[index]["id"])}
             for index in recheck
         ]
-        for index, outcome in zip(recheck, feature_checks(again, sequence, imported), strict=True):
-            outcomes[index] = outcome
+        again_diagnostics: list[str] | None = [] if diagnostics is not None else None
+        again_kinds: list[str | None] | None = [] if difference_kinds is not None else None
+        again_outcomes = feature_checks(
+            again, sequence, imported, diagnostics=again_diagnostics, difference_kinds=again_kinds
+        )
+        for position, index in enumerate(recheck):
+            outcomes[index] = again_outcomes[position]
+            if diagnostics is not None:
+                diagnostics[index] = again_diagnostics[position]
+            if difference_kinds is not None:
+                difference_kinds[index] = again_kinds[position]
     return outcomes
 
 

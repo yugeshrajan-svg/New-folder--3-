@@ -15,6 +15,19 @@ function state(number = 0) {
   }};
 }
 
+test("a pane title names its model in the panel header", () => {
+  const view = values({running: true, connection: "Connected", prediction: {
+    mode: "research_preview", validation: "unvalidated_research", pane_title: "Bayesian + number",
+    period_id: "000124", number: 3, colour: "green", size: "small", state: "ready",
+    probabilities: {colour: .4, size: .5, number: .1},
+    expires_at: new Date(Date.now() + 30000).toISOString()}});
+  assert.equal(view.paneTitle, "Bayesian + number");
+  assert.equal(values(state()).paneTitle, null);
+  const unknown = values({running: true, connection: "Connected", prediction: {
+    mode: "research_preview", validation: "unvalidated_research", pane_title: "<b>x</b>"}});
+  assert.equal(unknown.paneTitle, null);
+});
+
 test("three cards share the exact period and handle zero and overlapping violet", () => {
   const zero = values(state());
   assert.equal(zero.number, "0");
@@ -88,6 +101,47 @@ test("real floating panel isolates history, collapses, expires and stops cleanly
     assert.ok(path.resolve(profile).startsWith(path.resolve(os.tmpdir()) + path.sep));
     fs.rmSync(profile, {recursive: true, force: true});
   }
+});
+
+function twoPanels(width) {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "wingo-two-panels-"));
+  try {
+    const page = pathToFileURL(path.join(__dirname, "fixtures/two-panels.html")).href;
+    const dom = execFileSync(chrome, ["--headless", "--disable-gpu", "--no-first-run",
+      "--no-default-browser-check", "--user-data-dir=" + profile, `--window-size=${width},900`,
+      "--virtual-time-budget=5000", "--dump-dom", page],
+    {encoding: "utf8", timeout: 60000, stdio: ["ignore", "pipe", "ignore"]});
+    const match = /<pre id="result">([^]*?)<\/pre>/.exec(dom);
+    assert.ok(match, "the two-panel fixture completed");
+    return JSON.parse(match[1]);
+  } finally {
+    assert.ok(path.resolve(profile).startsWith(path.resolve(os.tmpdir()) + path.sep));
+    fs.rmSync(profile, {recursive: true, force: true});
+  }
+}
+
+test("Both research models open a second panel beside the first, each with its own model", {
+  skip: chrome ? false : "Chrome is not installed",
+}, () => {
+  const result = twoPanels(900);
+  assert.equal(result.panels, 2);
+  assert.deepEqual(result.brands, ["SELECTED FEATURES V4", "BAYESIAN + NUMBER"]);
+  assert.deepEqual(result.numbers, ["7", "3"]);
+  assert.equal(result.secondHasHistory, false);
+  for (const key of ["firstTrack", "sideBySide", "noOverlap", "fits", "bothLight",
+    "onlyFirstCollapsed", "secondRemoved", "secondBack", "allRemoved"]) {
+    assert.equal(result[key], true, key);
+  }
+});
+
+test("on a narrow window the second panel sits above the first and both stay on screen", {
+  skip: chrome ? false : "Chrome is not installed",
+}, () => {
+  const result = twoPanels(360);
+  assert.equal(result.panels, 2);
+  assert.equal(result.sideBySide, false);
+  assert.equal(result.noOverlap, true, "noOverlap");
+  assert.equal(result.fits, true, "fits");
 });
 
 test("real Preview panel keeps prediction history visible with no visible original rows", {
